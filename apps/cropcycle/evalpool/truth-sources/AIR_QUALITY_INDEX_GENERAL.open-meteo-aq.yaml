@@ -1,0 +1,33 @@
+version: '1'
+kind: miner
+id: 0
+slug: truth-open-meteo-air-quality
+protocol: generic
+name: Open-Meteo Air Quality (CAMS, current)
+description: Free, public, no-key air-quality API (Open-Meteo, Copernicus CAMS model data, CC BY 4.0). Returns the current US AQI, PM2.5, PM10 and ozone for a latitude and longitude.
+base_url: https://air-quality-api.open-meteo.com
+auth:
+  type: none
+endpoints:
+- path: /current-air-quality
+  external_path: /v1/air-quality?current=us_aqi,pm2_5,pm10,ozone
+  method: GET
+  description: Current air quality at a latitude and longitude. The answer holds current.us_aqi (US AQI, 0-500), current.pm2_5 and current.pm10 (micrograms per cubic metre) and current.ozone (micrograms per cubic metre). USE THIS for AIR_QUALITY_INDEX_GENERAL questions about the air quality index, PM2.5, PM10 or ozone at a named place. It takes coordinates, not a place name, so convert the place named in the question to the coordinates of its centre.
+  intents:
+  - AIR_QUALITY_INDEX_GENERAL
+  params:
+    query:
+      required:
+      - name: latitude
+        type: number
+        intents:
+        - '*'
+        description: "Latitude in decimal degrees, -90 to 90, of the place the question names. Use the city centre to 4 decimals (Delhi 28.6139, London 51.5074, Tokyo 35.6762). If the question gives 'lat,lon', use the first number."
+      - name: longitude
+        type: number
+        intents:
+        - '*'
+        description: "Longitude in decimal degrees, -180 to 180, of the place the question names. Use the city centre to 4 decimals (Delhi 77.2090, London -0.1278, Tokyo 139.6503). If the question gives 'lat,lon', use the second number."
+semantics:
+  supported_intents:
+  - AIR_QUALITY_INDEX_GENERAL

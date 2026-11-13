@@ -1,0 +1,15 @@
+{
+  "name": "SATELLITE_IMAGERY_ANALYSIS_CROP_HEALTH",
+  "description": "Query names a farm, field or cropland area and asks how healthy or vigorous the crop is, or how that changed, from satellite vegetation indices such as NDVI or EVI (Sentinel-2, Landsat, MODIS). Example: \"What does the latest Sentinel-2 NDVI say about crop vigour around Ames, Iowa, and is it above or below the same time last year?\" → SATELLITE_IMAGERY_ANALYSIS_CROP_HEALTH. Not: land-use change, construction or damage assessment of an area (SATELLITE_IMAGERY_ANALYSIS_GENERAL). Not: a ground-level photo of a leaf or plant (IMAGE_CAPTIONING_GENERAL). Not: weather or rainfall (WEATHER_FORECAST_GENERAL).",
+  "spec": {
+    "comparatorCode": 0,
+    "toleranceBps": 0,
+    "scale": 0,
+    "questionKeys": [],
+    "questionTemplate": "",
+    "label": "",
+    "fusion": "",
+    "responseFormat": "",
+    "truthParams": ""
+  }
+}

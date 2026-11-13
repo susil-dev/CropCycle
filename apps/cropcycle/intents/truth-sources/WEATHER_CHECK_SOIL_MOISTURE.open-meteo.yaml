@@ -1,0 +1,33 @@
+version: '1'
+kind: miner
+id: 0
+slug: truth-open-meteo-soil-moisture
+protocol: generic
+name: Open-Meteo (current soil moisture, 3 to 9 cm)
+description: Free, public, no-key weather API (Open-Meteo, CC BY 4.0 data). Returns the current volumetric soil moisture at 3 to 9 cm depth, in cubic metres of water per cubic metre of soil, for a latitude and longitude, from the best available national weather model (15 minute resolution).
+base_url: https://api.open-meteo.com
+auth:
+  type: none
+endpoints:
+- path: /current-soil-moisture
+  external_path: /v1/forecast?current=soil_moisture_3_to_9cm
+  method: GET
+  description: Current volumetric soil moisture at 3 to 9 cm depth (m3/m3, a fraction between 0 and 1) at a latitude and longitude, read from current.soil_moisture_3_to_9cm in the answer. USE THIS for WEATHER_CHECK_SOIL_MOISTURE. It takes coordinates, not a place name, so convert the city named in the question to the coordinates of its centre.
+  intents:
+  - WEATHER_CHECK_SOIL_MOISTURE
+  params:
+    query:
+      required:
+      - name: latitude
+        type: number
+        intents:
+        - '*'
+        description: "Latitude in decimal degrees, -90 to 90, of the place the question names. Use the city centre to 4 decimals (Des Moines 41.5868, Nairobi -1.2921, Ludhiana 30.9010). If the question gives 'lat,lon', use the first number."
+      - name: longitude
+        type: number
+        intents:
+        - '*'
+        description: "Longitude in decimal degrees, -180 to 180, of the place the question names. Use the city centre to 4 decimals (Des Moines -93.6250, Nairobi 36.8219, Ludhiana 75.8573). If the question gives 'lat,lon', use the second number."
+semantics:
+  supported_intents:
+  - WEATHER_CHECK_SOIL_MOISTURE

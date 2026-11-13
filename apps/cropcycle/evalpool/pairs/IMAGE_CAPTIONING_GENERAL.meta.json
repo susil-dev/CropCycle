@@ -1,0 +1,280 @@
+{
+  "intent": "IMAGE_CAPTIONING_GENERAL",
+  "built_at": "2026-11-12T00:37:59.135Z",
+  "generator": "scripts/evalpool-build-captions.ts",
+  "rows": 44,
+  "source": "Wikimedia Commons API; descriptions are Commons contributor text (CC BY-SA 4.0 unless the file says otherwise)",
+  "most_similar_prompts": {
+    "a": 6,
+    "b": 34,
+    "similarity": 0.794996299293326
+  },
+  "validation_ok": true,
+  "warnings": 0,
+  "files": [
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Cochliobolus_miyabeanus.jpg",
+      "category": "Diseases and disorders of Oryza",
+      "license": "CC BY 3.0 us",
+      "artist": "Donald Groth, Louisiana State University AgCenter"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Geaumannomyces_graminis_var._tritici_at_Triticum_aestivum_(03).jpg",
+      "category": "Diseases and disorders of Triticum aestivum",
+      "license": "CC BY 3.0 us",
+      "artist": "William M. Brown Jr., Bugwood.org"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Coffee_berry_borer1.jpg",
+      "category": "Diseases and disorders of Coffea",
+      "license": "CC BY-SA 3.0",
+      "artist": "L. Shyamal"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Ascochyta_sorghi.jpg",
+      "category": "Diseases and disorders of Sorghum bicolor",
+      "license": "Public domain",
+      "artist": "Clemson University - USDA Cooperative Extension Slide Series"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Discolored_rice_field.JPG",
+      "category": "Diseases and disorders of Oryza",
+      "license": "CC BY-SA 3.0",
+      "artist": "ChiefHira"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Falscher_Mehltau.jpg",
+      "category": "Pseudoperonospora cubensis",
+      "license": "CC BY-SA 3.0",
+      "artist": "Christian Hummert (Ixitixel)"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Coffee_leaves_with_rust_at_Fairview_Estate%2C_Kiambu%2C_KE.jpg",
+      "category": "Hemileia vastatrix",
+      "license": "CC BY-SA 4.0",
+      "artist": "Daniel Case"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Soybean_rust_sporulation.jpg",
+      "category": "Diseases and disorders of Glycine max",
+      "license": "CC BY 3.0 us",
+      "artist": "Florida Division of Plant Industry Archive"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Cercospora_apii.jpg",
+      "category": "Cercospora leaf spot",
+      "license": "CC0",
+      "artist": "Scot Nelson"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Cercospora_apii_hoste_symptones4.jpg",
+      "category": "Cercospora leaf spot",
+      "license": "CC BY 3.0 au",
+      "artist": "Sopa Pisawongprakarn, Department of Agriculture, Thailand"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:NRCSAR83004_-_Arkansas_(271)(NRCS_Photo_Gallery).jpg",
+      "category": "Diseases and disorders of Zea mays",
+      "license": "Public domain",
+      "artist": "Photo by Tim McCabe, USDA Natural Resources Conservation Service."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Rice_Sheath_Rot.jpg",
+      "category": "Diseases and disorders of Oryza",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jie-Hao Ou"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Silver_Scurf_H._solani.JPG",
+      "category": "Diseases and disorders of Solanum tuberosum",
+      "license": "CC BY-SA 4.0",
+      "artist": "A.J. Gevens"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Hypothenemus_entry.jpg",
+      "category": "Diseases and disorders of Coffea",
+      "license": "CC BY-SA 3.0",
+      "artist": "L. Shyamal"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Zwiebel_Halsf%C3%A4ule-Botrytis_aclada-1-DLR-NW-jk.jpg",
+      "category": "Botrytis",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jochen Kreiselmaier, Pflanzenschutzberater am Dienstleistungszentrum Ländlicher Raum Rheinland-Pfalz, DLR-Rheinpfalz inn Neustadt/Wstr."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Surface_Mold_Damage-Corn.jpg",
+      "category": "Diseases and disorders of Zea mays",
+      "license": "Public domain",
+      "artist": "U. S. Department of Agriculture"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Hemileia_vastatrix_-_coffee_leaf_rust.jpg",
+      "category": "Hemileia vastatrix",
+      "license": "CC BY-SA 3.0",
+      "artist": "Smartse"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Aceria_sheldoni_1.jpg",
+      "category": "Diseases and disorders of Citrus",
+      "license": "CC BY-SA 3.0",
+      "artist": "Giancarlo Dessì"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Beet_greens_with_damage_(8070455875).jpg",
+      "category": "Cercospora leaf spot",
+      "license": "CC BY 2.0",
+      "artist": "Dwight Sipler from Stow, MA, USA"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Blackleg_of_Potato_Stem_Wilt.png",
+      "category": "Diseases and disorders of Solanum tuberosum",
+      "license": "CC BY-SA 3.0",
+      "artist": "Amy Charkowski"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Mildew-back.JPG",
+      "category": "Plasmopara viticola",
+      "license": "CC BY-SA 3.0",
+      "artist": "Rude"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Schizaphis_graminum_adults_on_sorghum_bicolor.jpg",
+      "category": "Diseases and disorders of Sorghum bicolor",
+      "license": "CC BY 3.0 us",
+      "artist": "Alton N. Sparks, Jr., University of Georgia, Bugwood.org"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Zebra_chip_crisps.png",
+      "category": "Diseases and disorders of Solanum tuberosum",
+      "license": "Public domain",
+      "artist": "Joseph E. Munyaneza"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Bacterial_Blight_of_Soybean.jpg",
+      "category": "Diseases and disorders of Glycine max",
+      "license": "Attribution",
+      "artist": "Dean Malvick"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:5573619-PPT-powdery_mildew_(Leveillula_taurica).jpg",
+      "category": "Diseases and disorders of Capsicum",
+      "license": "CC BY 3.0",
+      "artist": "Dr. Parthasarathy Seethapathy, Amrita School of Agricultural Sciences, Bugwood.org"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:White_rust_symptoms.jpg",
+      "category": "Plant rust",
+      "license": "CC BY 3.0 us",
+      "artist": "Howard F. Schwartz, Colorado State University, Bugwood.org"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%86%D8%AF%D9%88%D8%B1%D8%A9_%D8%A3%D8%B5%D8%A7%D8%A8%D9%87%D8%A7_%D8%B5%D9%82%D9%8A%D8%B9.jpg",
+      "category": "Diseases and disorders of Solanum lycopersicum",
+      "license": "CC BY-SA 3.0",
+      "artist": "عمرو بن كلثوم"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Puccinia_hordei_G.H._Otth_5410689.jpg",
+      "category": "Diseases and disorders of Triticum aestivum",
+      "license": "CC BY 3.0 us",
+      "artist": "Donald Groth from United States Louisiana State University AgCenter"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Bitter_rot_on_a_Honeycrisp_apple.jpg",
+      "category": "Colletotrichum",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jesusistmeinhimmelunderde"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Tomaten_Abfallentsorgung-Feldhygine-DLR-NW-jk.jpg",
+      "category": "Diseases and disorders of Solanum lycopersicum",
+      "license": "CC BY 4.0",
+      "artist": "Jochen Kreiselmaier, Dienstleistungszentrum Ländlicher Raum, DLR-Rheinpfalz, in Neusdtadt/Wstr."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Downy_mildew_on_watermelon_2.jpg",
+      "category": "Pseudoperonospora cubensis",
+      "license": "CC BY 3.0",
+      "artist": "David B. Langston, University of Georgia, United States"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Phoma_a_cafet.jpg",
+      "category": "Diseases and disorders of Coffea",
+      "license": "CC BY-SA 4.0",
+      "artist": "Victor M. Vicente Selvas"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Porree_Lauchminierfliege-Adult-Zwiebel-DLR-NW-jk.jpg",
+      "category": "Diseases and disorders of Allium",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jochen Kreiselmaier, Pflanzenschutzberater am DLR-Rheinpfalz in Neustadt/Wstr."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Zwiebeln_Fusarium_oxysporium-Befall-3-DLR-NW-jk.jpg",
+      "category": "Fusarium oxysporum",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jochen Kreiselmaier, Pflanzenschutzberater, Dienstleistungszentrum Ländlicher Raum (DLR-Rheinpfalz) in Neustadt/Wstr."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Dry_maize_in_France_(summer_2016).jpg",
+      "category": "Diseases and disorders of Zea mays",
+      "license": "Public domain",
+      "artist": "Tangopaso"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Citrus_canker.JPG",
+      "category": "Diseases and disorders of Citrus",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mmacbeth"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Zwiebel_Schmutzfleckenkrankheit_(Colletotrichum_dematium_f._sp._circinans)_-_G-Bedlan%2C_Wien.jpg",
+      "category": "Colletotrichum",
+      "license": "CC BY-SA 4.0",
+      "artist": "Gerhard Bedlan, Univ.Doz. Dr.phil., Institut für Pflanzenschutz,3430 Tulln an der Donau, Österreich."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Citrus_greening01.JPG",
+      "category": "Diseases and disorders of Citrus",
+      "license": "CC0",
+      "artist": "Mmacbeth"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Wheat_leaf_rust_on_wheat.jpg",
+      "category": "Diseases and disorders of Triticum aestivum",
+      "license": "Public domain",
+      "artist": "James Kolmer"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:2510028-PPT-Leafminer_fly_(Genus_Liriomyza).jpg",
+      "category": "Diseases and disorders of Capsicum",
+      "license": "CC BY 3.0",
+      "artist": "David Riley, University of Georgia, Bugwood.org"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_anthracnose_-_5684779434.jpg",
+      "category": "Colletotrichum",
+      "license": "CC0",
+      "artist": "Plant pests and diseases"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Tomaten_Rhizoctonia_damping-off%2C_blight_and_rot_(Rhizoctonia_solani)%2C_J.G.K%C3%BChn.jpg",
+      "category": "Diseases and disorders of Solanum lycopersicum",
+      "license": "CC BY 3.0",
+      "artist": "University of Georgia Plant Pathology , University of Georgia, Bugwood.org J.G. Kühn"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:SPORULATION.jpg",
+      "category": "Pseudoperonospora cubensis",
+      "license": "CC BY-SA 4.0",
+      "artist": "Michelle Marks"
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Zwiebel_Bund_-2-_Frostschaden-min._9%C2%B0C-JS.jpg",
+      "category": "Diseases and disorders of Allium",
+      "license": "CC BY 4.0",
+      "artist": "Schlaghecken Josef"
+    }
+  ]
+}

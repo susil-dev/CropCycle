@@ -1,0 +1,3919 @@
+[
+  {
+    "id": "wheat",
+    "name": "Wheat (bread)",
+    "scientific": "Triticum aestivum",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 23,
+    "temp_abs_min": 5,
+    "temp_abs_max": 27,
+    "rain_opt_min": 750,
+    "rain_opt_max": 900,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1600,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 5.5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 250,
+    "gdd_base_c": 0,
+    "gdd_to_maturity": 1800,
+    "stages": [
+      {
+        "name": "Emergence and seedling",
+        "gdd_fraction": 0,
+        "description": "Sowing to emergence and first leaves; needs moist seedbed"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.1,
+        "description": "Side shoots form; winter types vernalise in the cold"
+      },
+      {
+        "name": "Stem elongation",
+        "gdd_fraction": 0.3,
+        "description": "Jointing to flag leaf; nitrogen and water demand peak"
+      },
+      {
+        "name": "Heading and flowering",
+        "gdd_fraction": 0.55,
+        "description": "Ear emerges and pollinates; sensitive to frost, heat and drought"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.65,
+        "description": "Grain fills and dries down; heat above about 30 C shortens it"
+      },
+      {
+        "name": "Ripening",
+        "gdd_fraction": 0.9,
+        "description": "Physiological maturity to harvest ripeness"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "mustard_rapeseed",
+      "chickpea",
+      "lentil",
+      "berseem",
+      "vetch"
+    ],
+    "key_pests": [
+      "yellow rust",
+      "leaf rust",
+      "stem rust",
+      "aphids",
+      "Fusarium head blight"
+    ],
+    "typical_yield_t_ha": 3.5,
+    "hs_code": "100199",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-wheat-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Triticum_aestivum.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "rice",
+    "name": "Rice (paddy)",
+    "scientific": "Oryza sativa",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 35,
+    "temp_abs_min": 10,
+    "temp_abs_max": 38,
+    "rain_opt_min": 1500,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 1000,
+    "rain_abs_max": 4000,
+    "ph_opt_min": 5,
+    "ph_opt_max": 8,
+    "ph_abs_min": 3.5,
+    "ph_abs_max": 9,
+    "soil_textures": [
+      "light",
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 80,
+    "cycle_days_max": 200,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 2000,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Nursery or direct seeding to transplant recovery"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.2,
+        "description": "Active tillering; standing water or saturated soil"
+      },
+      {
+        "name": "Panicle initiation",
+        "gdd_fraction": 0.45,
+        "description": "Panicle forms inside the stem; booting"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.6,
+        "description": "Heading and anthesis; sensitive to cold below 15 C and heat above 35 C"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.7,
+        "description": "Milk to dough stage"
+      },
+      {
+        "name": "Ripening",
+        "gdd_fraction": 0.9,
+        "description": "Grain hardens; drain the field before harvest"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "high",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "sunn_hemp",
+      "mung_bean",
+      "chickpea",
+      "lentil",
+      "field_pea"
+    ],
+    "key_pests": [
+      "rice blast",
+      "brown planthopper",
+      "stem borer",
+      "bacterial leaf blight",
+      "sheath blight"
+    ],
+    "typical_yield_t_ha": 4.7,
+    "hs_code": "100630",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Oryza_sativa.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "maize",
+    "name": "Maize (corn)",
+    "scientific": "Zea mays",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 33,
+    "temp_abs_min": 10,
+    "temp_abs_max": 47,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 400,
+    "rain_abs_max": 1800,
+    "ph_opt_min": 5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 150,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emerges, V1 to V5"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.15,
+        "description": "Rapid leaf and stalk growth, V6 to VT; nitrogen uptake accelerates"
+      },
+      {
+        "name": "Tasselling and silking",
+        "gdd_fraction": 0.5,
+        "description": "Pollination; the most drought- and heat-sensitive stage"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.6,
+        "description": "Blister to dent stage; kernels accumulate starch"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Black layer; grain moisture falls for harvest"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "common_bean",
+      "cowpea",
+      "pigeon_pea",
+      "soybean",
+      "squash",
+      "sweet_potato",
+      "sunn_hemp"
+    ],
+    "key_pests": [
+      "fall armyworm",
+      "maize stem borer",
+      "gray leaf spot",
+      "northern corn leaf blight",
+      "maize lethal necrosis"
+    ],
+    "typical_yield_t_ha": 5.9,
+    "hs_code": "100590",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-corn-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Zea_mays.html",
+      "https://www.fao.org/nr/water/cropinfo_maize.html"
+    ]
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "scientific": "Hordeum vulgare",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 20,
+    "temp_abs_min": 2,
+    "temp_abs_max": 40,
+    "rain_opt_min": 500,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 200,
+    "rain_abs_max": 2000,
+    "ph_opt_min": 6.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 6,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 240,
+    "gdd_base_c": 0,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.1,
+        "description": "Tillers form; winter types vernalise"
+      },
+      {
+        "name": "Stem elongation",
+        "gdd_fraction": 0.3,
+        "description": "Jointing to flag leaf"
+      },
+      {
+        "name": "Heading and flowering",
+        "gdd_fraction": 0.55,
+        "description": "Awns emerge; frost and heat sensitive"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.65,
+        "description": "Grain fills; matures earlier than wheat"
+      },
+      {
+        "name": "Ripening",
+        "gdd_fraction": 0.9,
+        "description": "Harvest ripeness; malting types need low grain protein"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "field_pea",
+      "vetch",
+      "alfalfa"
+    ],
+    "key_pests": [
+      "net blotch",
+      "barley yellow dwarf virus",
+      "aphids",
+      "powdery mildew",
+      "leaf rust"
+    ],
+    "typical_yield_t_ha": 3.0,
+    "hs_code": "100390",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-barley-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Hordeum_vulgare.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sorghum",
+    "name": "Sorghum",
+    "scientific": "Sorghum bicolor",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 24,
+    "temp_opt_max": 35,
+    "temp_abs_min": 10,
+    "temp_abs_max": 40,
+    "rain_opt_min": 500,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 3000,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 180,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1600,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.15,
+        "description": "Leaf and tiller growth; drought tolerance is highest here"
+      },
+      {
+        "name": "Panicle initiation and boot",
+        "gdd_fraction": 0.4,
+        "description": "Panicle forms; water stress cuts grain number"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.55,
+        "description": "Anthesis; heat above about 38 C causes sterility"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.65,
+        "description": "Milk to hard dough"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Black layer at the grain base"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "pigeon_pea",
+      "cowpea",
+      "groundnut",
+      "mung_bean",
+      "sunn_hemp"
+    ],
+    "key_pests": [
+      "sorghum shoot fly",
+      "stem borer",
+      "head bugs",
+      "anthracnose",
+      "striga (witchweed)"
+    ],
+    "typical_yield_t_ha": 1.5,
+    "hs_code": "100790",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Sorghum_bicolor.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "pearl_millet",
+    "name": "Pearl millet",
+    "scientific": "Pennisetum glaucum",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 25,
+    "temp_opt_max": 35,
+    "temp_abs_min": 12,
+    "temp_abs_max": 40,
+    "rain_opt_min": 400,
+    "rain_opt_max": 900,
+    "rain_abs_min": 200,
+    "rain_abs_max": 1700,
+    "ph_opt_min": 5,
+    "ph_opt_max": 6.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 120,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1400,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.2,
+        "description": "Basal tillers form"
+      },
+      {
+        "name": "Panicle initiation and boot",
+        "gdd_fraction": 0.45,
+        "description": "Panicle develops; water stress reduces grain number"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.6,
+        "description": "Protogynous flowering; vulnerable to downy mildew and ergot in wet spells"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.7,
+        "description": "Grain fills"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Grain hardens; harvest when heads are dry"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "cowpea",
+      "groundnut",
+      "pigeon_pea",
+      "mung_bean"
+    ],
+    "key_pests": [
+      "downy mildew",
+      "millet head miner",
+      "stem borer",
+      "ergot",
+      "striga (witchweed)"
+    ],
+    "typical_yield_t_ha": 0.9,
+    "hs_code": "100829",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 270,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://www.fao.org/4/y5031e/y5031e0a.htm"
+    ]
+  },
+  {
+    "id": "oats",
+    "name": "Oats",
+    "scientific": "Avena sativa",
+    "category": "cereal",
+    "family": "Poaceae",
+    "temp_opt_min": 16,
+    "temp_opt_max": 20,
+    "temp_abs_min": 5,
+    "temp_abs_max": 30,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 250,
+    "rain_abs_max": 1500,
+    "ph_opt_min": 5,
+    "ph_opt_max": 6,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "light",
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 100,
+    "cycle_days_max": 200,
+    "gdd_base_c": 0,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.1,
+        "description": "Tillers form"
+      },
+      {
+        "name": "Stem elongation",
+        "gdd_fraction": 0.3,
+        "description": "Jointing to flag leaf; nitrogen demand rises"
+      },
+      {
+        "name": "Heading and flowering",
+        "gdd_fraction": 0.55,
+        "description": "Panicle emerges; hot dry spells reduce yield"
+      },
+      {
+        "name": "Grain filling",
+        "gdd_fraction": 0.65,
+        "description": "Milk to dough"
+      },
+      {
+        "name": "Ripening",
+        "gdd_fraction": 0.9,
+        "description": "Harvest ripeness"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "field_pea",
+      "vetch",
+      "alfalfa"
+    ],
+    "key_pests": [
+      "crown rust",
+      "aphids",
+      "barley yellow dwarf virus",
+      "smut"
+    ],
+    "typical_yield_t_ha": 2.4,
+    "hs_code": "100490",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Avena_sativa.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "soybean",
+    "name": "Soybean",
+    "scientific": "Glycine max",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 33,
+    "temp_abs_min": 10,
+    "temp_abs_max": 38,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 450,
+    "rain_abs_max": 1800,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.4,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 75,
+    "cycle_days_max": 180,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1400,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "VE to first trifoliate"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.15,
+        "description": "Nodes and branches form; nodulation fixes nitrogen"
+      },
+      {
+        "name": "Flowering (R1-R2)",
+        "gdd_fraction": 0.35,
+        "description": "Flowers open; photoperiod-sensitive"
+      },
+      {
+        "name": "Pod set and seed fill (R3-R6)",
+        "gdd_fraction": 0.5,
+        "description": "Water stress here costs the most yield"
+      },
+      {
+        "name": "Maturity (R7-R8)",
+        "gdd_fraction": 0.85,
+        "description": "Leaves drop, pods turn mature colour"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "maize",
+      "sorghum",
+      "pigeon_pea",
+      "sugarcane"
+    ],
+    "key_pests": [
+      "soybean rust",
+      "soybean aphid",
+      "stink bugs",
+      "pod borer",
+      "frogeye leaf spot"
+    ],
+    "typical_yield_t_ha": 2.8,
+    "hs_code": "120190",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-soybean-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Glycine_max.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "chickpea",
+    "name": "Chickpea",
+    "scientific": "Cicer arietinum",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 29,
+    "temp_abs_min": 7,
+    "temp_abs_max": 35,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1800,
+    "ph_opt_min": 6,
+    "ph_opt_max": 8.5,
+    "ph_abs_min": 4.7,
+    "ph_abs_max": 9.5,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 180,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence; seed needs warm moist soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Branching; nodulation"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Flowers open; cold below about 15 C or frost stops pod set"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.6,
+        "description": "Pods fill; terminal drought and heat reduce seed size"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.88,
+        "description": "Leaves yellow and pods dry"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "mustard_rapeseed",
+      "barley",
+      "wheat"
+    ],
+    "key_pests": [
+      "Helicoverpa pod borer",
+      "Fusarium wilt",
+      "Ascochyta blight",
+      "aphids",
+      "dry root rot"
+    ],
+    "typical_yield_t_ha": 1.0,
+    "hs_code": "071320",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "lentil",
+    "name": "Lentil",
+    "scientific": "Lens culinaris",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 29,
+    "temp_abs_min": 5,
+    "temp_abs_max": 32,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 250,
+    "rain_abs_max": 2500,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.2,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 70,
+    "cycle_days_max": 240,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1300,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Slow early growth; weak competitor against weeds"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.5,
+        "description": "Flowers open"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.65,
+        "description": "Seeds fill; hot dry finish shortens it"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Plants and pods dry down"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "mustard_rapeseed",
+      "barley",
+      "wheat"
+    ],
+    "key_pests": [
+      "Fusarium wilt",
+      "Ascochyta blight",
+      "aphids",
+      "rust",
+      "Stemphylium blight"
+    ],
+    "typical_yield_t_ha": 1.2,
+    "hs_code": "071340",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "pigeon_pea",
+    "name": "Pigeon pea",
+    "scientific": "Cajanus cajan",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 38,
+    "temp_abs_min": 10,
+    "temp_abs_max": 45,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 400,
+    "rain_abs_max": 4000,
+    "ph_opt_min": 5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.4,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 120,
+    "cycle_days_max": 260,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 2500,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Slow early growth; weed control matters"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Branching, deep taproot develops"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.55,
+        "description": "Flowers open, often after rains end; podborers peak"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.7,
+        "description": "Pods fill"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Pods dry for harvest"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "sorghum",
+      "maize",
+      "pearl_millet",
+      "mung_bean",
+      "groundnut",
+      "cotton"
+    ],
+    "key_pests": [
+      "Helicoverpa pod borer",
+      "pod fly",
+      "Fusarium wilt",
+      "sterility mosaic disease",
+      "Phytophthora blight"
+    ],
+    "typical_yield_t_ha": 0.9,
+    "hs_code": "071360",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "mung_bean",
+    "name": "Mung bean (green gram)",
+    "scientific": "Vigna radiata",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 21,
+    "temp_opt_max": 36,
+    "temp_abs_min": 8,
+    "temp_abs_max": 40,
+    "rain_opt_min": 650,
+    "rain_opt_max": 900,
+    "rain_abs_min": 500,
+    "rain_abs_max": 1250,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.2,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 50,
+    "cycle_days_max": 120,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1100,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence in warm soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Leaves and branches; nodulation"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.5,
+        "description": "Flowers open; heat above 40 C drops flowers"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.65,
+        "description": "Pods fill; harvest in one or two pickings"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Pods blacken and dry"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "maize",
+      "sugarcane",
+      "pigeon_pea",
+      "cotton",
+      "sesame"
+    ],
+    "key_pests": [
+      "mungbean yellow mosaic virus",
+      "whitefly",
+      "Cercospora leaf spot",
+      "pod borer",
+      "powdery mildew"
+    ],
+    "typical_yield_t_ha": 0.7,
+    "hs_code": "071331",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "groundnut",
+    "name": "Groundnut (peanut)",
+    "scientific": "Arachis hypogaea",
+    "category": "oilseed",
+    "family": "Fabaceae",
+    "temp_opt_min": 22,
+    "temp_opt_max": 32,
+    "temp_abs_min": 10,
+    "temp_abs_max": 45,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 400,
+    "rain_abs_max": 4000,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 150,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 2000,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Branching; nodulation"
+      },
+      {
+        "name": "Flowering and pegging",
+        "gdd_fraction": 0.35,
+        "description": "Pegs enter the soil; needs loose, moist, calcium-rich pod zone"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.55,
+        "description": "Pods fill underground; drought here invites aflatoxin"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.88,
+        "description": "Inner shell shows dark veins; lift and dry promptly"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "pigeon_pea",
+      "pearl_millet",
+      "sorghum",
+      "sunflower"
+    ],
+    "key_pests": [
+      "early and late leaf spot",
+      "groundnut rust",
+      "aflatoxin (Aspergillus)",
+      "aphids",
+      "white grub"
+    ],
+    "typical_yield_t_ha": 1.7,
+    "hs_code": "120242",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 180,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Arachis_hypogaea.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "common_bean",
+    "name": "Common bean",
+    "scientific": "Phaseolus vulgaris",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 16,
+    "temp_opt_max": 25,
+    "temp_abs_min": 7,
+    "temp_abs_max": 32,
+    "rain_opt_min": 500,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 4300,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4,
+    "ph_abs_max": 9,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 150,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1200,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence; sensitive to waterlogging and crusting"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Trifoliate leaves; climbing types start to twine"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Flowers open; heat above 30 C or drought causes flower drop"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.6,
+        "description": "Pods fill"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Pods dry, leaves fall"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "maize",
+      "potato",
+      "banana",
+      "coffee_arabica",
+      "squash"
+    ],
+    "key_pests": [
+      "bean fly",
+      "angular leaf spot",
+      "bean rust",
+      "anthracnose",
+      "aphids"
+    ],
+    "typical_yield_t_ha": 0.9,
+    "hs_code": "071333",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Phaseolus_vulgaris.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "cowpea",
+    "name": "Cowpea",
+    "scientific": "Vigna unguiculata",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 35,
+    "temp_abs_min": 10,
+    "temp_abs_max": 40,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 400,
+    "rain_abs_max": 4100,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 8.8,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 150,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1400,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Vines or bush canopy develops; tolerates dry spells"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.5,
+        "description": "Flowers open; thrips and pod borers peak"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.65,
+        "description": "Pods fill"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Pods dry; pick in rounds"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "sorghum",
+      "pearl_millet",
+      "cassava",
+      "sugarcane"
+    ],
+    "key_pests": [
+      "aphids",
+      "pod borer (Maruca)",
+      "flower thrips",
+      "striga (witchweed)",
+      "cowpea mosaic"
+    ],
+    "typical_yield_t_ha": 0.6,
+    "hs_code": "071339",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Vigna_unguiculata.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "field_pea",
+    "name": "Field pea",
+    "scientific": "Pisum sativum",
+    "category": "pulse",
+    "family": "Fabaceae",
+    "temp_opt_min": 10,
+    "temp_opt_max": 24,
+    "temp_abs_min": 4,
+    "temp_abs_max": 30,
+    "rain_opt_min": 800,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 350,
+    "rain_abs_max": 2500,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "light",
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 140,
+    "gdd_base_c": 0,
+    "gdd_to_maturity": 1300,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence in cool soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Tendrils and nodes develop"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Flowers open; heat above 25-30 C reduces pod set"
+      },
+      {
+        "name": "Pod filling",
+        "gdd_fraction": 0.6,
+        "description": "Pods fill"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Vines and pods dry"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "oats",
+      "barley",
+      "mustard_rapeseed",
+      "wheat"
+    ],
+    "key_pests": [
+      "pea aphid",
+      "Ascochyta blight",
+      "powdery mildew",
+      "pea weevil",
+      "root rot"
+    ],
+    "typical_yield_t_ha": 1.8,
+    "hs_code": "071310",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "mustard_rapeseed",
+    "name": "Mustard / rapeseed (canola)",
+    "scientific": "Brassica napus / B. juncea",
+    "category": "oilseed",
+    "family": "Brassicaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 25,
+    "temp_abs_min": 5,
+    "temp_abs_max": 41,
+    "rain_opt_min": 500,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 400,
+    "rain_abs_max": 2800,
+    "ph_opt_min": 6.5,
+    "ph_opt_max": 7.6,
+    "ph_abs_min": 5.5,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 180,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1200,
+    "stages": [
+      {
+        "name": "Emergence and rosette",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence to rosette"
+      },
+      {
+        "name": "Stem elongation",
+        "gdd_fraction": 0.25,
+        "description": "Bolting; nitrogen and sulphur demand"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Yellow bloom; heat above 30 C and frost cause blasting"
+      },
+      {
+        "name": "Pod and seed fill",
+        "gdd_fraction": 0.6,
+        "description": "Pods fill; aphids and Sclerotinia are the risks"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.88,
+        "description": "Seed turns dark; swath or harvest"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "wheat",
+      "chickpea",
+      "lentil",
+      "field_pea",
+      "sugarcane"
+    ],
+    "key_pests": [
+      "mustard aphid",
+      "Alternaria blight",
+      "Sclerotinia stem rot",
+      "white rust",
+      "flea beetle"
+    ],
+    "typical_yield_t_ha": 2.0,
+    "hs_code": "120510",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 270,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-canola-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Brassica_napus.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "scientific": "Helianthus annuus",
+    "category": "oilseed",
+    "family": "Asteraceae",
+    "temp_opt_min": 17,
+    "temp_opt_max": 34,
+    "temp_abs_min": 5,
+    "temp_abs_max": 45,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1600,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 5.5,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 70,
+    "cycle_days_max": 200,
+    "gdd_base_c": 6.7,
+    "gdd_to_maturity": 1800,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "VE; tolerates light frost until about the 4-leaf stage"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Deep taproot; leaf area builds"
+      },
+      {
+        "name": "Bud and flowering (R1-R5)",
+        "gdd_fraction": 0.5,
+        "description": "Head forms and blooms; water stress here hits yield"
+      },
+      {
+        "name": "Seed fill (R6-R7)",
+        "gdd_fraction": 0.65,
+        "description": "Seeds and oil accumulate"
+      },
+      {
+        "name": "Maturity (R9)",
+        "gdd_fraction": 0.9,
+        "description": "Back of head turns brown; dry down in the field"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "groundnut",
+      "soybean",
+      "mung_bean",
+      "pigeon_pea"
+    ],
+    "key_pests": [
+      "downy mildew",
+      "head moth and Helicoverpa",
+      "Sclerotinia head rot",
+      "broomrape",
+      "birds"
+    ],
+    "typical_yield_t_ha": 1.9,
+    "hs_code": "120600",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 270,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://ndawn.ndsu.nodak.edu/help-sunflower-growing-degree-days.html",
+      "https://hort.purdue.edu/newcrop/duke_energy/Helianthus_annuus.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sesame",
+    "name": "Sesame",
+    "scientific": "Sesamum indicum",
+    "category": "oilseed",
+    "family": "Pedaliaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 30,
+    "temp_abs_min": 10,
+    "temp_abs_max": 40,
+    "rain_opt_min": 500,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1500,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 80,
+    "cycle_days_max": 140,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1800,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence in warm soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Leaf and branch growth"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Flowers open continuously; indeterminate"
+      },
+      {
+        "name": "Capsule filling",
+        "gdd_fraction": 0.6,
+        "description": "Capsules fill from the bottom up"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.88,
+        "description": "Lower leaves drop, capsules yellow; harvest before shattering"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "mung_bean",
+      "pigeon_pea",
+      "cowpea",
+      "groundnut"
+    ],
+    "key_pests": [
+      "sesame webworm",
+      "Phytophthora blight",
+      "Cercospora leaf spot",
+      "phyllody",
+      "gall midge"
+    ],
+    "typical_yield_t_ha": 0.5,
+    "hs_code": "120740",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton",
+    "scientific": "Gossypium hirsutum",
+    "category": "fibre",
+    "family": "Malvaceae",
+    "temp_opt_min": 22,
+    "temp_opt_max": 36,
+    "temp_abs_min": 15,
+    "temp_abs_max": 42,
+    "rain_opt_min": 750,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 450,
+    "rain_abs_max": 1500,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 5,
+    "ph_abs_max": 9.5,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 150,
+    "cycle_days_max": 200,
+    "gdd_base_c": 15.6,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence needs soil above about 18 C"
+      },
+      {
+        "name": "Squaring",
+        "gdd_fraction": 0.2,
+        "description": "Flower buds (squares) form"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.4,
+        "description": "Bloom; peak water demand"
+      },
+      {
+        "name": "Boll development",
+        "gdd_fraction": 0.55,
+        "description": "Bolls fill; bollworms and sucking pests peak"
+      },
+      {
+        "name": "Boll opening",
+        "gdd_fraction": 0.8,
+        "description": "Bolls crack open; stop irrigation, pick dry"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "mung_bean",
+      "cowpea",
+      "pigeon_pea",
+      "groundnut",
+      "sesame"
+    ],
+    "key_pests": [
+      "cotton bollworm",
+      "pink bollworm",
+      "whitefly",
+      "aphids",
+      "cotton leaf curl virus"
+    ],
+    "typical_yield_t_ha": 2.3,
+    "hs_code": "520100",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 720,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Gossypium_hirsutum.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sugarcane",
+    "name": "Sugarcane",
+    "scientific": "Saccharum officinarum",
+    "category": "sugar",
+    "family": "Poaceae",
+    "temp_opt_min": 24,
+    "temp_opt_max": 37,
+    "temp_abs_min": 15,
+    "temp_abs_max": 41,
+    "rain_opt_min": 1500,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 1000,
+    "rain_abs_max": 5000,
+    "ph_opt_min": 5,
+    "ph_opt_max": 8,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 9,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 210,
+    "cycle_days_max": 365,
+    "gdd_base_c": 16,
+    "gdd_to_maturity": 3200,
+    "stages": [
+      {
+        "name": "Germination and establishment",
+        "gdd_fraction": 0,
+        "description": "Setts sprout and root"
+      },
+      {
+        "name": "Tillering",
+        "gdd_fraction": 0.1,
+        "description": "Shoots multiply; sets final stalk number"
+      },
+      {
+        "name": "Grand growth",
+        "gdd_fraction": 0.3,
+        "description": "Fast stalk elongation; peak water and nitrogen demand"
+      },
+      {
+        "name": "Maturation and ripening",
+        "gdd_fraction": 0.75,
+        "description": "Sugar accumulates; cool dry weather and water restriction help"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "mung_bean",
+      "soybean",
+      "cowpea",
+      "onion",
+      "garlic",
+      "potato",
+      "mustard_rapeseed"
+    ],
+    "key_pests": [
+      "early shoot borer",
+      "red rot",
+      "smut",
+      "woolly aphid",
+      "white grub",
+      "ratoon stunting disease"
+    ],
+    "typical_yield_t_ha": 72.0,
+    "hs_code": "170114",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 730,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Saccharum_officinarum.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "scientific": "Solanum tuberosum",
+    "category": "root_tuber",
+    "family": "Solanaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 25,
+    "temp_abs_min": 7,
+    "temp_abs_max": 30,
+    "rain_opt_min": 500,
+    "rain_opt_max": 800,
+    "rain_abs_min": 250,
+    "rain_abs_max": 2000,
+    "ph_opt_min": 5,
+    "ph_opt_max": 6.2,
+    "ph_abs_min": 4.2,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 160,
+    "gdd_base_c": 7,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Sprouting and emergence",
+        "gdd_fraction": 0,
+        "description": "Sprouts emerge from seed tubers"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Haulm and stolons develop"
+      },
+      {
+        "name": "Tuber initiation",
+        "gdd_fraction": 0.35,
+        "description": "Tubers set; soil above about 20 C reduces set"
+      },
+      {
+        "name": "Tuber bulking",
+        "gdd_fraction": 0.5,
+        "description": "Tubers enlarge; even moisture needed; late blight risk is highest"
+      },
+      {
+        "name": "Maturation",
+        "gdd_fraction": 0.85,
+        "description": "Haulm dies back; skin sets"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "maize",
+      "common_bean",
+      "sugarcane",
+      "onion"
+    ],
+    "key_pests": [
+      "late blight",
+      "early blight",
+      "Colorado potato beetle",
+      "aphids (virus vectors)",
+      "potato tuber moth"
+    ],
+    "typical_yield_t_ha": 21.0,
+    "hs_code": "070190",
+    "shipping": "reefer",
+    "shelf_life_days": 150,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Solanum_tuberosum.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "cassava",
+    "name": "Cassava",
+    "scientific": "Manihot esculenta",
+    "category": "root_tuber",
+    "family": "Euphorbiaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 29,
+    "temp_abs_min": 10,
+    "temp_abs_max": 35,
+    "rain_opt_min": 1000,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 500,
+    "rain_abs_max": 5000,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 8,
+    "ph_abs_min": 4,
+    "ph_abs_max": 9,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 365,
+    "gdd_base_c": 12,
+    "gdd_to_maturity": 3800,
+    "stages": [
+      {
+        "name": "Sprouting",
+        "gdd_fraction": 0,
+        "description": "Stem cuttings sprout and root"
+      },
+      {
+        "name": "Canopy establishment",
+        "gdd_fraction": 0.1,
+        "description": "Leaf area builds; keep weeds down"
+      },
+      {
+        "name": "Storage root bulking",
+        "gdd_fraction": 0.3,
+        "description": "Roots bulk; cool or dry seasons slow growth"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.85,
+        "description": "Roots reach harvest size; can stay in the ground for months"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "cowpea",
+      "groundnut",
+      "maize",
+      "common_bean",
+      "mung_bean"
+    ],
+    "key_pests": [
+      "cassava mosaic disease",
+      "cassava brown streak disease",
+      "cassava mealybug",
+      "green mite",
+      "cassava bacterial blight"
+    ],
+    "typical_yield_t_ha": 11.0,
+    "hs_code": "071410",
+    "shipping": "bulk_dry",
+    "shelf_life_days": 180,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Manihot_esculenta.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sweet_potato",
+    "name": "Sweet potato",
+    "scientific": "Ipomoea batatas",
+    "category": "root_tuber",
+    "family": "Convolvulaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 28,
+    "temp_abs_min": 10,
+    "temp_abs_max": 38,
+    "rain_opt_min": 750,
+    "rain_opt_max": 1250,
+    "rain_abs_min": 500,
+    "rain_abs_max": 5000,
+    "ph_opt_min": 5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 80,
+    "cycle_days_max": 170,
+    "gdd_base_c": 15,
+    "gdd_to_maturity": 1200,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Vine cuttings root"
+      },
+      {
+        "name": "Vine growth",
+        "gdd_fraction": 0.15,
+        "description": "Canopy covers the ground"
+      },
+      {
+        "name": "Storage root bulking",
+        "gdd_fraction": 0.4,
+        "description": "Roots enlarge; avoid excess nitrogen"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.85,
+        "description": "Harvest before cold soils below about 12 C"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "common_bean",
+      "cowpea"
+    ],
+    "key_pests": [
+      "sweet potato weevil",
+      "sweet potato virus disease",
+      "vine borer",
+      "black rot"
+    ],
+    "typical_yield_t_ha": 12.0,
+    "hs_code": "071420",
+    "shipping": "reefer",
+    "shelf_life_days": 120,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Ipomoea_batatas.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "scientific": "Solanum lycopersicum",
+    "category": "vegetable",
+    "family": "Solanaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 27,
+    "temp_abs_min": 7,
+    "temp_abs_max": 35,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1300,
+    "rain_abs_min": 400,
+    "rain_abs_max": 1800,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.8,
+    "ph_abs_min": 5,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 70,
+    "cycle_days_max": 150,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1300,
+    "stages": [
+      {
+        "name": "Transplant establishment",
+        "gdd_fraction": 0,
+        "description": "Seedlings root in"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Leaves and trusses develop"
+      },
+      {
+        "name": "Flowering and fruit set",
+        "gdd_fraction": 0.4,
+        "description": "Fruit set fails above about 32 C day or below about 10 C night"
+      },
+      {
+        "name": "Fruit development",
+        "gdd_fraction": 0.55,
+        "description": "Fruit sizes up; even watering avoids blossom-end rot and cracking"
+      },
+      {
+        "name": "Ripening and harvest",
+        "gdd_fraction": 0.8,
+        "description": "Colour break and picking"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "onion",
+      "garlic",
+      "carrot",
+      "common_bean"
+    ],
+    "key_pests": [
+      "late blight",
+      "early blight",
+      "tomato leaf curl virus",
+      "whitefly",
+      "Tuta absoluta",
+      "fruit borer"
+    ],
+    "typical_yield_t_ha": 37.0,
+    "hs_code": "070200",
+    "shipping": "reefer",
+    "shelf_life_days": 14,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/tomato/"
+    ]
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "scientific": "Allium cepa",
+    "category": "vegetable",
+    "family": "Amaryllidaceae",
+    "temp_opt_min": 12,
+    "temp_opt_max": 25,
+    "temp_abs_min": 4,
+    "temp_abs_max": 30,
+    "rain_opt_min": 350,
+    "rain_opt_max": 600,
+    "rain_abs_min": 300,
+    "rain_abs_max": 2800,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 85,
+    "cycle_days_max": 175,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Seedlings establish"
+      },
+      {
+        "name": "Leaf growth",
+        "gdd_fraction": 0.2,
+        "description": "Leaves form; each leaf becomes one bulb ring"
+      },
+      {
+        "name": "Bulb initiation",
+        "gdd_fraction": 0.5,
+        "description": "Day length and temperature trigger bulbing"
+      },
+      {
+        "name": "Bulb bulking",
+        "gdd_fraction": 0.6,
+        "description": "Bulbs swell"
+      },
+      {
+        "name": "Maturity and curing",
+        "gdd_fraction": 0.9,
+        "description": "Tops fall over; stop irrigation and cure"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "high",
+    "intercrops": [
+      "carrot",
+      "tomato",
+      "cabbage",
+      "strawberry"
+    ],
+    "key_pests": [
+      "thrips",
+      "purple blotch",
+      "downy mildew",
+      "onion fly",
+      "Fusarium basal rot"
+    ],
+    "typical_yield_t_ha": 19.0,
+    "hs_code": "070310",
+    "shipping": "reefer",
+    "shelf_life_days": 120,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/onion-and-garlic/"
+    ]
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "scientific": "Brassica oleracea var. capitata",
+    "category": "vegetable",
+    "family": "Brassicaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 24,
+    "temp_abs_min": 7,
+    "temp_abs_max": 32,
+    "rain_opt_min": 500,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 300,
+    "rain_abs_max": 2500,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 5,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 200,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1100,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Transplants root in"
+      },
+      {
+        "name": "Leaf growth",
+        "gdd_fraction": 0.2,
+        "description": "Frame leaves expand"
+      },
+      {
+        "name": "Heading",
+        "gdd_fraction": 0.5,
+        "description": "Head forms; heat above 25 C gives loose heads"
+      },
+      {
+        "name": "Harvest maturity",
+        "gdd_fraction": 0.85,
+        "description": "Head firm and ready; split if left too long"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "onion",
+      "garlic",
+      "carrot",
+      "tomato"
+    ],
+    "key_pests": [
+      "diamondback moth",
+      "aphids",
+      "clubroot",
+      "black rot",
+      "cabbage looper"
+    ],
+    "typical_yield_t_ha": 25.0,
+    "hs_code": "070490",
+    "shipping": "reefer",
+    "shelf_life_days": 60,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/cole-crops/"
+    ]
+  },
+  {
+    "id": "chili_pepper",
+    "name": "Chili / pepper (Capsicum)",
+    "scientific": "Capsicum annuum",
+    "category": "vegetable",
+    "family": "Solanaceae",
+    "temp_opt_min": 17,
+    "temp_opt_max": 30,
+    "temp_abs_min": 8,
+    "temp_abs_max": 35,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1250,
+    "rain_abs_min": 500,
+    "rain_abs_max": 1700,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.8,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 7,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 180,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Transplant establishment",
+        "gdd_fraction": 0,
+        "description": "Seedlings root in; slow in cool soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Branching"
+      },
+      {
+        "name": "Flowering and fruit set",
+        "gdd_fraction": 0.45,
+        "description": "Flower drop above about 32 C or below about 15 C"
+      },
+      {
+        "name": "Fruit development and ripening",
+        "gdd_fraction": 0.6,
+        "description": "Green fruit, then colour; picked green or red"
+      },
+      {
+        "name": "Harvest and drying",
+        "gdd_fraction": 0.85,
+        "description": "Red fruit picked and dried"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "okra",
+      "onion",
+      "garlic",
+      "cowpea"
+    ],
+    "key_pests": [
+      "thrips",
+      "mites",
+      "anthracnose",
+      "leaf curl virus",
+      "bacterial spot",
+      "fruit borer"
+    ],
+    "typical_yield_t_ha": 2.0,
+    "hs_code": "090421",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 270,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/pepper/"
+    ]
+  },
+  {
+    "id": "okra",
+    "name": "Okra",
+    "scientific": "Abelmoschus esculentus",
+    "category": "vegetable",
+    "family": "Malvaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 30,
+    "temp_abs_min": 12,
+    "temp_abs_max": 35,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 300,
+    "rain_abs_max": 2500,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.7,
+    "soil_textures": [
+      "light",
+      "medium",
+      "heavy",
+      "organic"
+    ],
+    "cycle_days_min": 50,
+    "cycle_days_max": 180,
+    "gdd_base_c": 12,
+    "gdd_to_maturity": 1100,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seeds need warm soil above about 18 C"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.3,
+        "description": "Plant grows"
+      },
+      {
+        "name": "Flowering and first pods",
+        "gdd_fraction": 0.5,
+        "description": "Pods ready 4-6 days after flowering"
+      },
+      {
+        "name": "Continuous harvest",
+        "gdd_fraction": 0.65,
+        "description": "Pick pods every second day while tender"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "chili_pepper",
+      "cowpea",
+      "onion",
+      "maize"
+    ],
+    "key_pests": [
+      "yellow vein mosaic virus",
+      "fruit and shoot borer",
+      "whitefly",
+      "jassids",
+      "powdery mildew"
+    ],
+    "typical_yield_t_ha": 8.0,
+    "hs_code": "070999",
+    "shipping": "air_fresh",
+    "shelf_life_days": 7,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "scientific": "Daucus carota",
+    "category": "vegetable",
+    "family": "Apiaceae",
+    "temp_opt_min": 15,
+    "temp_opt_max": 24,
+    "temp_abs_min": 3,
+    "temp_abs_max": 30,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 400,
+    "rain_abs_max": 4000,
+    "ph_opt_min": 5.8,
+    "ph_opt_max": 6.8,
+    "ph_abs_min": 4.2,
+    "ph_abs_max": 8.7,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 40,
+    "cycle_days_max": 150,
+    "gdd_base_c": 4,
+    "gdd_to_maturity": 1200,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Slow, needs a moist seedbed"
+      },
+      {
+        "name": "Leaf growth",
+        "gdd_fraction": 0.2,
+        "description": "Foliage builds"
+      },
+      {
+        "name": "Root bulking",
+        "gdd_fraction": 0.45,
+        "description": "Root thickens; colour best at 15-21 C"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.85,
+        "description": "Harvest size reached"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "onion",
+      "garlic",
+      "tomato",
+      "cabbage"
+    ],
+    "key_pests": [
+      "carrot rust fly",
+      "Alternaria leaf blight",
+      "aphids",
+      "root-knot nematode",
+      "Cercospora leaf spot"
+    ],
+    "typical_yield_t_ha": 30.0,
+    "hs_code": "070610",
+    "shipping": "reefer",
+    "shelf_life_days": 90,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/carrot/"
+    ]
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "scientific": "Allium sativum",
+    "category": "vegetable",
+    "family": "Amaryllidaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 30,
+    "temp_abs_min": 7,
+    "temp_abs_max": 35,
+    "rain_opt_min": 750,
+    "rain_opt_max": 1600,
+    "rain_abs_min": 500,
+    "rain_abs_max": 2700,
+    "ph_opt_min": 6,
+    "ph_opt_max": 6.6,
+    "ph_abs_min": 5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 120,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1400,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Cloves root and sprout; many types vernalise in cool weather"
+      },
+      {
+        "name": "Leaf growth",
+        "gdd_fraction": 0.3,
+        "description": "Leaves develop"
+      },
+      {
+        "name": "Bulb initiation",
+        "gdd_fraction": 0.55,
+        "description": "Bulbing triggered by long days"
+      },
+      {
+        "name": "Bulb bulking",
+        "gdd_fraction": 0.65,
+        "description": "Bulbs fill"
+      },
+      {
+        "name": "Maturity and curing",
+        "gdd_fraction": 0.9,
+        "description": "Lower leaves yellow; cure in shade"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "cabbage",
+      "carrot",
+      "tomato",
+      "strawberry",
+      "potato"
+    ],
+    "key_pests": [
+      "white rot",
+      "purple blotch",
+      "thrips",
+      "garlic rust",
+      "stem and bulb nematode"
+    ],
+    "typical_yield_t_ha": 17.0,
+    "hs_code": "070320",
+    "shipping": "reefer",
+    "shelf_life_days": 180,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/onion-and-garlic/"
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "scientific": "Musa acuminata",
+    "category": "fruit",
+    "family": "Musaceae",
+    "temp_opt_min": 23,
+    "temp_opt_max": 33,
+    "temp_abs_min": 12,
+    "temp_abs_max": 42,
+    "rain_opt_min": 1200,
+    "rain_opt_max": 3600,
+    "rain_abs_min": 650,
+    "rain_abs_max": 5000,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4,
+    "ph_abs_max": 8.4,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 365,
+    "gdd_base_c": 14,
+    "gdd_to_maturity": 3300,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Planting to rapid leaf emission"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.1,
+        "description": "Pseudostem grows; leaf emission rate follows temperature"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.7,
+        "description": "Bunch emerges; cold below 12 C or wind damage is costly"
+      },
+      {
+        "name": "Bunch filling",
+        "gdd_fraction": 0.75,
+        "description": "Fingers fill"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.95,
+        "description": "Fingers full-round; cut green for export"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "coffee_arabica",
+      "common_bean",
+      "cowpea",
+      "ginger",
+      "turmeric"
+    ],
+    "key_pests": [
+      "Fusarium wilt (TR4)",
+      "black sigatoka",
+      "banana weevil",
+      "Xanthomonas wilt",
+      "burrowing nematode"
+    ],
+    "typical_yield_t_ha": 22.0,
+    "hs_code": "080390",
+    "shipping": "reefer",
+    "shelf_life_days": 21,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/banana/infos"
+    ]
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "scientific": "Mangifera indica",
+    "category": "fruit",
+    "family": "Anacardiaceae",
+    "temp_opt_min": 24,
+    "temp_opt_max": 30,
+    "temp_abs_min": 8,
+    "temp_abs_max": 48,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 300,
+    "rain_abs_max": 2600,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 150,
+    "cycle_days_max": 365,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1800,
+    "stages": [
+      {
+        "name": "Flower induction",
+        "gdd_fraction": 0,
+        "description": "Cool dry spell triggers flowering"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.15,
+        "description": "Panicles open; rain or fog at bloom spreads anthracnose and powdery mildew"
+      },
+      {
+        "name": "Fruit set and growth",
+        "gdd_fraction": 0.3,
+        "description": "Fruitlets drop heavily; then fruit sizes up"
+      },
+      {
+        "name": "Ripening and harvest",
+        "gdd_fraction": 0.8,
+        "description": "Pick mature-green for shipping"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "cowpea",
+      "mung_bean",
+      "turmeric",
+      "ginger",
+      "sunn_hemp"
+    ],
+    "key_pests": [
+      "anthracnose",
+      "mango hopper",
+      "powdery mildew",
+      "fruit fly",
+      "mango malformation"
+    ],
+    "typical_yield_t_ha": 9.0,
+    "hs_code": "080450",
+    "shipping": "reefer",
+    "shelf_life_days": 21,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/mango/"
+    ]
+  },
+  {
+    "id": "grape",
+    "name": "Grape",
+    "scientific": "Vitis vinifera",
+    "category": "fruit",
+    "family": "Vitaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 30,
+    "temp_abs_min": 10,
+    "temp_abs_max": 38,
+    "rain_opt_min": 700,
+    "rain_opt_max": 850,
+    "rain_abs_min": 400,
+    "rain_abs_max": 1200,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 160,
+    "cycle_days_max": 270,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Budburst",
+        "gdd_fraction": 0,
+        "description": "Buds break; spring frost is the main risk"
+      },
+      {
+        "name": "Shoot growth and flowering",
+        "gdd_fraction": 0.2,
+        "description": "Canopy grows; flowering and fruit set"
+      },
+      {
+        "name": "Berry growth",
+        "gdd_fraction": 0.4,
+        "description": "Green berries enlarge"
+      },
+      {
+        "name": "Veraison and ripening",
+        "gdd_fraction": 0.65,
+        "description": "Colour change; sugar accumulates"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.95,
+        "description": "Pick at target sugar and acid"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "vetch",
+      "field_pea",
+      "mustard_rapeseed",
+      "buckwheat"
+    ],
+    "key_pests": [
+      "powdery mildew",
+      "downy mildew",
+      "black rot",
+      "botrytis bunch rot",
+      "grape berry moth",
+      "phylloxera"
+    ],
+    "typical_yield_t_ha": 11.0,
+    "hs_code": "080610",
+    "shipping": "reefer",
+    "shelf_life_days": 42,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/grape/"
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "scientific": "Malus domestica",
+    "category": "fruit",
+    "family": "Rosaceae",
+    "temp_opt_min": 14,
+    "temp_opt_max": 27,
+    "temp_abs_min": 8,
+    "temp_abs_max": 33,
+    "rain_opt_min": 700,
+    "rain_opt_max": 2500,
+    "rain_abs_min": 500,
+    "rain_abs_max": 3200,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 320,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1700,
+    "stages": [
+      {
+        "name": "Bud break and bloom",
+        "gdd_fraction": 0,
+        "description": "Spring frost at bloom can destroy the crop"
+      },
+      {
+        "name": "Fruit set",
+        "gdd_fraction": 0.1,
+        "description": "Pollination and fruit drop"
+      },
+      {
+        "name": "Fruit growth",
+        "gdd_fraction": 0.3,
+        "description": "Fruit enlarges; scab and codling moth pressure"
+      },
+      {
+        "name": "Maturation",
+        "gdd_fraction": 0.8,
+        "description": "Starch converts to sugar; colour develops"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.95,
+        "description": "Pick at maturity index"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "vetch",
+      "alfalfa",
+      "buckwheat"
+    ],
+    "key_pests": [
+      "apple scab",
+      "codling moth",
+      "fire blight",
+      "powdery mildew",
+      "woolly apple aphid"
+    ],
+    "typical_yield_t_ha": 20.0,
+    "hs_code": "080810",
+    "shipping": "reefer",
+    "shelf_life_days": 150,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/apple/"
+    ]
+  },
+  {
+    "id": "orange",
+    "name": "Orange (sweet orange)",
+    "scientific": "Citrus sinensis",
+    "category": "fruit",
+    "family": "Rutaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 30,
+    "temp_abs_min": 13,
+    "temp_abs_max": 38,
+    "rain_opt_min": 1200,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 450,
+    "rain_abs_max": 2700,
+    "ph_opt_min": 5,
+    "ph_opt_max": 6,
+    "ph_abs_min": 4,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 365,
+    "gdd_base_c": 13,
+    "gdd_to_maturity": 2800,
+    "stages": [
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0,
+        "description": "Spring bloom; frost kills flowers and young fruit"
+      },
+      {
+        "name": "Fruit set and growth",
+        "gdd_fraction": 0.1,
+        "description": "Fruit drop then cell division and enlargement"
+      },
+      {
+        "name": "Fruit enlargement",
+        "gdd_fraction": 0.4,
+        "description": "Fruit sizes up; steady water needed"
+      },
+      {
+        "name": "Maturation",
+        "gdd_fraction": 0.8,
+        "description": "Sugar rises, acid falls; colour in cool nights"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.95,
+        "description": "Pick at juice and sugar standard"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "cowpea",
+      "mung_bean",
+      "sunn_hemp",
+      "vetch"
+    ],
+    "key_pests": [
+      "citrus greening (HLB)",
+      "Asian citrus psyllid",
+      "citrus canker",
+      "leaf miner",
+      "Phytophthora root rot"
+    ],
+    "typical_yield_t_ha": 20.0,
+    "hs_code": "080510",
+    "shipping": "reefer",
+    "shelf_life_days": 56,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/orange/infos"
+    ]
+  },
+  {
+    "id": "coffee_arabica",
+    "name": "Coffee (arabica)",
+    "scientific": "Coffea arabica",
+    "category": "beverage",
+    "family": "Rubiaceae",
+    "temp_opt_min": 14,
+    "temp_opt_max": 28,
+    "temp_abs_min": 10,
+    "temp_abs_max": 34,
+    "rain_opt_min": 1400,
+    "rain_opt_max": 2300,
+    "rain_abs_min": 750,
+    "rain_abs_max": 4200,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 8.4,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 210,
+    "cycle_days_max": 330,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 2400,
+    "stages": [
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0,
+        "description": "Blossom after a dry spell and first rain; frost and heat damage it"
+      },
+      {
+        "name": "Fruit set and expansion",
+        "gdd_fraction": 0.1,
+        "description": "Cherries expand"
+      },
+      {
+        "name": "Fruit filling",
+        "gdd_fraction": 0.4,
+        "description": "Bean fills; berry borer enters"
+      },
+      {
+        "name": "Ripening",
+        "gdd_fraction": 0.8,
+        "description": "Cherries turn red"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.95,
+        "description": "Selective picking of ripe cherries"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "banana",
+      "common_bean",
+      "cowpea",
+      "sunn_hemp"
+    ],
+    "key_pests": [
+      "coffee leaf rust",
+      "coffee berry borer",
+      "coffee berry disease",
+      "leaf miner",
+      "nematodes"
+    ],
+    "typical_yield_t_ha": 0.9,
+    "hs_code": "090111",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Coffea_arabica.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/coffee/infos"
+    ]
+  },
+  {
+    "id": "tea",
+    "name": "Tea",
+    "scientific": "Camellia sinensis",
+    "category": "beverage",
+    "family": "Theaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 30,
+    "temp_abs_min": 8,
+    "temp_abs_max": 35,
+    "rain_opt_min": 1400,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 1000,
+    "rain_abs_max": 4500,
+    "ph_opt_min": 4.5,
+    "ph_opt_max": 5.5,
+    "ph_abs_min": 4,
+    "ph_abs_max": 6,
+    "soil_textures": [
+      "light",
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 240,
+    "cycle_days_max": 365,
+    "gdd_base_c": 12.5,
+    "gdd_to_maturity": 3000,
+    "stages": [
+      {
+        "name": "Pruning and recovery",
+        "gdd_fraction": 0,
+        "description": "Bushes are pruned and regrow"
+      },
+      {
+        "name": "Flush growth",
+        "gdd_fraction": 0.2,
+        "description": "New shoots grow"
+      },
+      {
+        "name": "Plucking",
+        "gdd_fraction": 0.4,
+        "description": "Two leaves and a bud picked in rounds; slows in cool or dry seasons"
+      },
+      {
+        "name": "Winter dormancy or dry-season rest",
+        "gdd_fraction": 0.9,
+        "description": "Growth slows; prepare for pruning"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "sunn_hemp",
+      "cowpea"
+    ],
+    "key_pests": [
+      "blister blight",
+      "tea mosquito bug",
+      "red spider mite",
+      "looper caterpillars",
+      "grey blight"
+    ],
+    "typical_yield_t_ha": 1.6,
+    "hs_code": "090240",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 540,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Camellia_sinensis.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "turmeric",
+    "name": "Turmeric",
+    "scientific": "Curcuma longa",
+    "category": "spice",
+    "family": "Zingiberaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 28,
+    "temp_abs_min": 18,
+    "temp_abs_max": 32,
+    "rain_opt_min": 1000,
+    "rain_opt_max": 2000,
+    "rain_abs_min": 800,
+    "rain_abs_max": 3000,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 5.5,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 270,
+    "cycle_days_max": 300,
+    "gdd_base_c": 15,
+    "gdd_to_maturity": 3000,
+    "stages": [
+      {
+        "name": "Sprouting",
+        "gdd_fraction": 0,
+        "description": "Rhizome pieces sprout after pre-monsoon planting"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.15,
+        "description": "Leaves and tillers grow"
+      },
+      {
+        "name": "Rhizome initiation",
+        "gdd_fraction": 0.4,
+        "description": "Rhizomes start to form"
+      },
+      {
+        "name": "Rhizome bulking",
+        "gdd_fraction": 0.55,
+        "description": "Rhizomes bulk; leaf spot and rot pressure"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Leaves yellow and dry; dig rhizomes"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "banana",
+      "maize",
+      "pigeon_pea",
+      "mango"
+    ],
+    "key_pests": [
+      "rhizome rot",
+      "leaf blotch",
+      "leaf spot (Colletotrichum)",
+      "shoot borer",
+      "rhizome scale"
+    ],
+    "typical_yield_t_ha": 4.0,
+    "hs_code": "091030",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.indianspices.com/sites/default/files/cultivation_practices-turmeric.pdf",
+      "https://agritech.tnau.ac.in/horticulture/horti_spice%20crops_turmeric.html"
+    ]
+  },
+  {
+    "id": "ginger",
+    "name": "Ginger",
+    "scientific": "Zingiber officinale",
+    "category": "spice",
+    "family": "Zingiberaceae",
+    "temp_opt_min": 19,
+    "temp_opt_max": 29,
+    "temp_abs_min": 13,
+    "temp_abs_max": 35,
+    "rain_opt_min": 1400,
+    "rain_opt_max": 3000,
+    "rain_abs_min": 700,
+    "rain_abs_max": 4000,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.3,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 270,
+    "cycle_days_max": 365,
+    "gdd_base_c": 15,
+    "gdd_to_maturity": 3000,
+    "stages": [
+      {
+        "name": "Sprouting",
+        "gdd_fraction": 0,
+        "description": "Seed rhizome pieces sprout; slow and wet-soil sensitive"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.15,
+        "description": "Pseudostems grow"
+      },
+      {
+        "name": "Rhizome initiation",
+        "gdd_fraction": 0.4,
+        "description": "Rhizomes form"
+      },
+      {
+        "name": "Rhizome bulking",
+        "gdd_fraction": 0.55,
+        "description": "Rhizomes bulk; rot and wilt risk is highest in wet soil"
+      },
+      {
+        "name": "Maturity",
+        "gdd_fraction": 0.9,
+        "description": "Leaves yellow and dry; dig rhizomes"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "banana",
+      "pigeon_pea",
+      "mango"
+    ],
+    "key_pests": [
+      "rhizome rot (Pythium)",
+      "bacterial wilt",
+      "shoot borer",
+      "leaf spot",
+      "root-knot nematode"
+    ],
+    "typical_yield_t_ha": 8.0,
+    "hs_code": "091011",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.indianspices.com/sites/default/files/cultivation_practices-ginger.pdf",
+      "https://agritech.tnau.ac.in/horticulture/horti_spice%20crops_ginger_season.html"
+    ]
+  },
+  {
+    "id": "alfalfa",
+    "name": "Alfalfa (lucerne)",
+    "scientific": "Medicago sativa",
+    "category": "forage",
+    "family": "Fabaceae",
+    "temp_opt_min": 24,
+    "temp_opt_max": 26,
+    "temp_abs_min": 5,
+    "temp_abs_max": 40,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1200,
+    "rain_abs_min": 350,
+    "rain_abs_max": 2700,
+    "ph_opt_min": 6.5,
+    "ph_opt_max": 7.5,
+    "ph_abs_min": 5.5,
+    "ph_abs_max": 8,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 100,
+    "cycle_days_max": 210,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1800,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Seedlings establish; weak competitor"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.2,
+        "description": "Rapid regrowth after each cut"
+      },
+      {
+        "name": "Bud to early flower",
+        "gdd_fraction": 0.4,
+        "description": "Cut at bud to 10 percent bloom for quality"
+      },
+      {
+        "name": "Cutting cycles",
+        "gdd_fraction": 0.6,
+        "description": "Repeated cuts every 28-35 days while it grows"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": true,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "oats",
+      "barley"
+    ],
+    "key_pests": [
+      "alfalfa weevil",
+      "pea aphid",
+      "Phytophthora root rot",
+      "leafhoppers",
+      "Verticillium wilt"
+    ],
+    "typical_yield_t_ha": 8.0,
+    "hs_code": "121490",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Medicago_sativa.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "berseem",
+    "name": "Berseem clover (Egyptian clover)",
+    "scientific": "Trifolium alexandrinum",
+    "category": "forage",
+    "family": "Fabaceae",
+    "temp_opt_min": 16,
+    "temp_opt_max": 27,
+    "temp_abs_min": 3,
+    "temp_abs_max": 35,
+    "rain_opt_min": 450,
+    "rain_opt_max": 900,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1700,
+    "ph_opt_min": 6.5,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.9,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 90,
+    "cycle_days_max": 270,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1700,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Sown into moist soil in autumn or winter"
+      },
+      {
+        "name": "First cut",
+        "gdd_fraction": 0.3,
+        "description": "First cut around 50-60 days after sowing"
+      },
+      {
+        "name": "Regrowth cuts",
+        "gdd_fraction": 0.5,
+        "description": "Repeat cuts every 25-35 days"
+      },
+      {
+        "name": "Seed or termination",
+        "gdd_fraction": 0.85,
+        "description": "Left for seed or incorporated as green manure"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "medium",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "oats",
+      "mustard_rapeseed",
+      "barley"
+    ],
+    "key_pests": [
+      "stem rot (Sclerotinia)",
+      "aphids",
+      "Egyptian alfalfa weevil",
+      "root rot",
+      "dodder"
+    ],
+    "typical_yield_t_ha": 10.0,
+    "hs_code": "121490",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 270,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "sunn_hemp",
+    "name": "Sunn hemp (cover crop)",
+    "scientific": "Crotalaria juncea",
+    "category": "cover",
+    "family": "Fabaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 29,
+    "temp_abs_min": 4,
+    "temp_abs_max": 40,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 400,
+    "rain_abs_max": 4300,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 5,
+    "ph_abs_max": 8.4,
+    "soil_textures": [
+      "medium"
+    ],
+    "cycle_days_min": 60,
+    "cycle_days_max": 160,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1400,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Fast germination in warm soil"
+      },
+      {
+        "name": "Rapid growth",
+        "gdd_fraction": 0.2,
+        "description": "Tall dense stand suppresses weeds and fixes nitrogen"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.65,
+        "description": "Terminate at flowering for best green manure value"
+      },
+      {
+        "name": "Seed set",
+        "gdd_fraction": 0.9,
+        "description": "Seed pods form; do not allow seed set if volunteers are unwanted"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": false,
+    "drought_tolerance": "high",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "sorghum",
+      "cotton",
+      "rice",
+      "sugarcane"
+    ],
+    "key_pests": [
+      "rattlebox moth (Utetheisa)",
+      "pod borer (Etiella)",
+      "Fusarium wilt"
+    ],
+    "typical_yield_t_ha": 6.0,
+    "hs_code": "120929",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/duke_energy/Crotalaria_juncea.html",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "vetch",
+    "name": "Hairy vetch (cover crop)",
+    "scientific": "Vicia villosa",
+    "category": "cover",
+    "family": "Fabaceae",
+    "temp_opt_min": 12,
+    "temp_opt_max": 22,
+    "temp_abs_min": 2,
+    "temp_abs_max": 28,
+    "rain_opt_min": 700,
+    "rain_opt_max": 900,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1700,
+    "ph_opt_min": 6,
+    "ph_opt_max": 7,
+    "ph_abs_min": 4.9,
+    "ph_abs_max": 8.2,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 135,
+    "cycle_days_max": 255,
+    "gdd_base_c": 4,
+    "gdd_to_maturity": 1300,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Autumn or early-spring sowing; slow start"
+      },
+      {
+        "name": "Winter or cool-season growth",
+        "gdd_fraction": 0.25,
+        "description": "Frost-hardy vines grow slowly"
+      },
+      {
+        "name": "Spring regrowth",
+        "gdd_fraction": 0.5,
+        "description": "Rapid growth and nitrogen fixation"
+      },
+      {
+        "name": "Flowering and termination",
+        "gdd_fraction": 0.8,
+        "description": "Terminate at early flower to release nitrogen"
+      }
+    ],
+    "nitrogen_fixer": true,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "oats",
+      "barley",
+      "wheat",
+      "maize"
+    ],
+    "key_pests": [
+      "aphids",
+      "Sitona weevil",
+      "Ascochyta blight",
+      "root rot"
+    ],
+    "typical_yield_t_ha": 4.0,
+    "hs_code": "120929",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm"
+    ]
+  },
+  {
+    "id": "buckwheat",
+    "name": "Buckwheat (catch crop)",
+    "scientific": "Fagopyrum esculentum",
+    "category": "cover",
+    "family": "Polygonaceae",
+    "temp_opt_min": 17,
+    "temp_opt_max": 27,
+    "temp_abs_min": 7,
+    "temp_abs_max": 40,
+    "rain_opt_min": 700,
+    "rain_opt_max": 1000,
+    "rain_abs_min": 400,
+    "rain_abs_max": 1300,
+    "ph_opt_min": 5,
+    "ph_opt_max": 6.5,
+    "ph_abs_min": 4.4,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 55,
+    "cycle_days_max": 85,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1100,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Emerges in 3-5 days in warm soil"
+      },
+      {
+        "name": "Vegetative growth",
+        "gdd_fraction": 0.25,
+        "description": "Fast canopy; suppresses weeds"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.45,
+        "description": "Long bloom; good for pollinators; heat above 30 C hurts seed set"
+      },
+      {
+        "name": "Seed fill and maturity",
+        "gdd_fraction": 0.7,
+        "description": "Seed ripens unevenly"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "field_pea",
+      "oats",
+      "vetch"
+    ],
+    "key_pests": [
+      "aphids",
+      "flea beetles",
+      "Cercospora leaf spot",
+      "powdery mildew"
+    ],
+    "typical_yield_t_ha": 1.0,
+    "hs_code": "100810",
+    "shipping": "bagged_dry",
+    "shelf_life_days": 365,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://hort.purdue.edu/newcrop/afcm/buckwheat.html"
+    ]
+  },
+  {
+    "id": "peach",
+    "name": "Peach",
+    "scientific": "Prunus persica",
+    "category": "fruit",
+    "family": "Rosaceae",
+    "temp_opt_min": 20,
+    "temp_opt_max": 33,
+    "temp_abs_min": 7,
+    "temp_abs_max": 35,
+    "rain_opt_min": 900,
+    "rain_opt_max": 1100,
+    "rain_abs_min": 750,
+    "rain_abs_max": 1600,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.3,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 7.5,
+    "soil_textures": [
+      "light",
+      "medium"
+    ],
+    "cycle_days_min": 240,
+    "cycle_days_max": 270,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1700,
+    "stages": [
+      {
+        "name": "Bloom",
+        "gdd_fraction": 0,
+        "description": "Early bloom; spring frost is the main risk"
+      },
+      {
+        "name": "Fruit set and pit hardening",
+        "gdd_fraction": 0.1,
+        "description": "Fruit drop then pit hardens"
+      },
+      {
+        "name": "Fruit growth",
+        "gdd_fraction": 0.4,
+        "description": "Final swell"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.9,
+        "description": "Pick at firmness and colour index"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "vetch",
+      "buckwheat",
+      "alfalfa"
+    ],
+    "key_pests": [
+      "peach leaf curl",
+      "brown rot",
+      "oriental fruit moth",
+      "bacterial spot",
+      "aphids"
+    ],
+    "typical_yield_t_ha": 13.0,
+    "hs_code": "080930",
+    "shipping": "reefer",
+    "shelf_life_days": 21,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/peach/infos"
+    ]
+  },
+  {
+    "id": "squash",
+    "name": "Squash / pumpkin",
+    "scientific": "Cucurbita pepo",
+    "category": "vegetable",
+    "family": "Cucurbitaceae",
+    "temp_opt_min": 17,
+    "temp_opt_max": 30,
+    "temp_abs_min": 6,
+    "temp_abs_max": 40,
+    "rain_opt_min": 600,
+    "rain_opt_max": 1500,
+    "rain_abs_min": 300,
+    "rain_abs_max": 2800,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.8,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.3,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 40,
+    "cycle_days_max": 100,
+    "gdd_base_c": 10,
+    "gdd_to_maturity": 1100,
+    "stages": [
+      {
+        "name": "Emergence",
+        "gdd_fraction": 0,
+        "description": "Seedling emergence in warm soil"
+      },
+      {
+        "name": "Vine growth",
+        "gdd_fraction": 0.2,
+        "description": "Vines or bush canopy grows"
+      },
+      {
+        "name": "Flowering and fruit set",
+        "gdd_fraction": 0.4,
+        "description": "Male then female flowers; needs bees"
+      },
+      {
+        "name": "Fruit growth and harvest",
+        "gdd_fraction": 0.6,
+        "description": "Summer squash picked young; winter types left to mature"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": false,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "maize",
+      "common_bean",
+      "cowpea",
+      "onion"
+    ],
+    "key_pests": [
+      "powdery mildew",
+      "squash bug",
+      "squash vine borer",
+      "cucumber beetle",
+      "downy mildew",
+      "mosaic virus"
+    ],
+    "typical_yield_t_ha": 17.0,
+    "hs_code": "070993",
+    "shipping": "reefer",
+    "shelf_life_days": 60,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/squash/infos"
+    ]
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "scientific": "Fragaria x ananassa",
+    "category": "fruit",
+    "family": "Rosaceae",
+    "temp_opt_min": 11,
+    "temp_opt_max": 24,
+    "temp_abs_min": 6,
+    "temp_abs_max": 28,
+    "rain_opt_min": 600,
+    "rain_opt_max": 900,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1700,
+    "ph_opt_min": 6,
+    "ph_opt_max": 6.8,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 8.2,
+    "soil_textures": [
+      "medium",
+      "organic"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 270,
+    "gdd_base_c": 5,
+    "gdd_to_maturity": 1500,
+    "stages": [
+      {
+        "name": "Establishment",
+        "gdd_fraction": 0,
+        "description": "Transplants root in"
+      },
+      {
+        "name": "Vegetative growth and dormancy",
+        "gdd_fraction": 0.2,
+        "description": "Crowns grow; winter chill sets flower buds"
+      },
+      {
+        "name": "Flowering",
+        "gdd_fraction": 0.5,
+        "description": "Bloom; frost damage to flowers"
+      },
+      {
+        "name": "Fruiting",
+        "gdd_fraction": 0.65,
+        "description": "Fruit swells and ripens; wet weather invites gray mold"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "low",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "medium",
+    "intercrops": [
+      "garlic",
+      "onion",
+      "common_bean"
+    ],
+    "key_pests": [
+      "gray mold (Botrytis)",
+      "two-spotted spider mite",
+      "anthracnose",
+      "leaf scorch",
+      "spotted wing drosophila"
+    ],
+    "typical_yield_t_ha": 22.0,
+    "hs_code": "081010",
+    "shipping": "air_fresh",
+    "shelf_life_days": 7,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://plantvillage.psu.edu/topics/strawberry/infos"
+    ]
+  },
+  {
+    "id": "cherry",
+    "name": "Cherry (sweet and sour)",
+    "scientific": "Prunus avium",
+    "category": "fruit",
+    "family": "Rosaceae",
+    "temp_opt_min": 18,
+    "temp_opt_max": 28,
+    "temp_abs_min": 6,
+    "temp_abs_max": 40,
+    "rain_opt_min": 500,
+    "rain_opt_max": 900,
+    "rain_abs_min": 300,
+    "rain_abs_max": 1500,
+    "ph_opt_min": 5.5,
+    "ph_opt_max": 6.5,
+    "ph_abs_min": 4.5,
+    "ph_abs_max": 7,
+    "soil_textures": [
+      "medium",
+      "heavy"
+    ],
+    "cycle_days_min": 180,
+    "cycle_days_max": 240,
+    "gdd_base_c": 4,
+    "gdd_to_maturity": 750,
+    "stages": [
+      {
+        "name": "Bloom",
+        "gdd_fraction": 0,
+        "description": "Early bloom; spring frost and rain at bloom hurt fruit set"
+      },
+      {
+        "name": "Fruit set and growth",
+        "gdd_fraction": 0.15,
+        "description": "Fruit sizes up quickly"
+      },
+      {
+        "name": "Colour change and ripening",
+        "gdd_fraction": 0.65,
+        "description": "Rain near harvest causes cracking"
+      },
+      {
+        "name": "Harvest",
+        "gdd_fraction": 0.9,
+        "description": "Pick firm, fully coloured fruit"
+      }
+    ],
+    "nitrogen_fixer": false,
+    "frost_tolerant": true,
+    "drought_tolerance": "medium",
+    "waterlogging_tolerance": "low",
+    "ozone_sensitivity": "low",
+    "intercrops": [
+      "vetch",
+      "buckwheat",
+      "alfalfa"
+    ],
+    "key_pests": [
+      "cherry fruit fly",
+      "powdery mildew",
+      "brown rot",
+      "bacterial canker",
+      "spotted wing drosophila"
+    ],
+    "typical_yield_t_ha": 5.5,
+    "hs_code": "080929",
+    "shipping": "air_fresh",
+    "shelf_life_days": 14,
+    "sources": [
+      "https://github.com/cropmodels/Recocrop",
+      "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "https://ipm.ucanr.edu/agriculture/cherry/"
+    ]
+  }
+]

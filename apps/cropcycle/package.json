@@ -1,0 +1,29 @@
+{
+  "name": "cropcycle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CropCycle: a farming agent that plans, monitors and sells a crop by buying intelligence from Telegraph (H2, Resources & Agriculture)",
+  "type": "module",
+  "scripts": {
+    "cc": "tsx src/cli.ts",
+    "serve": "tsx src/server.ts",
+    "daily": "tsx src/cli.ts daily",
+    "test": "CROPCYCLE_RETRY_MS=0 tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.30.0",
+    "@x402/fetch": "^2.30.0",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.5",
+    "viem": "^2.57.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

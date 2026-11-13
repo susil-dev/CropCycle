@@ -1,0 +1,19 @@
+{
+  "name": "WEATHER_CHECK_SOIL_TEMPERATURE",
+  "description": "Query names a specific, resolvable city and asks for the CURRENT soil temperature there, measured at about 6 cm depth: the layer that decides whether seeds germinate and roots grow. Example: \"What is the soil temperature in Ludhiana right now?\" → WEATHER_CHECK_SOIL_TEMPERATURE. Not: air temperature (WEATHER_CHECK_TEMPERATURE). Not: soil moisture or wetness (WEATHER_CHECK_SOIL_MOISTURE). Not: a forecast for a future window (WEATHER_FORECAST_GENERAL). Not: a question with no resolvable location.",
+  "spec": {
+    "comparatorCode": 1,
+    "toleranceBps": 30,
+    "scale": 10,
+    "questionKeys": [
+      "Des Moines",
+      "Nairobi",
+      "Ludhiana"
+    ],
+    "questionTemplate": "What is the current soil temperature at 6 cm depth in {key}, in degrees Celsius?",
+    "label": "WEATHER_CHECK_SOIL_TEMPERATURE soil temperature at 6 cm",
+    "fusion": "",
+    "responseFormat": "{\"fields\":[{\"name\":\"soil_temperature_c\",\"description\":\"Current soil temperature at 6 cm depth in {key}, in degrees Celsius\",\"type\":\"number\",\"unit\":\"degrees Celsius\",\"range\":[-60,80],\"scored\":true}]}",
+    "truthParams": "{}"
+  }
+}

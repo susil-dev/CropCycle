@@ -1,0 +1,2788 @@
+[
+  {
+    "id": "tomato_late_blight",
+    "crop": "tomato",
+    "name": "Tomato late blight",
+    "pathogen": "Phytophthora infestans",
+    "kind": "oomycete",
+    "symptoms": [
+      "Large, water-soaked grey-green patches on leaves that turn brown, with white fuzzy growth underneath in humid weather",
+      "Dark, greasy-looking lesions on stems and petioles",
+      "Firm brown blotches on green or ripe fruit",
+      "Plants can collapse within days in cool wet weather"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant certified disease-free transplants and resistant varieties where available",
+        "Water at the base in the morning; avoid overhead irrigation and long leaf wetness",
+        "Space and stake plants for airflow; remove and bury or bag infected plants",
+        "Destroy volunteer tomatoes and potatoes nearby, and rotate away from Solanaceae for 2-3 years"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides can give limited protection when used preventively alongside cultural control"
+      ],
+      "chemical": [
+        "Protectant fungicides such as mancozeb or chlorothalonil, applied before infection and renewed after rain",
+        "Oomycete-active fungicides (for example cymoxanil, phenylamide or CAA groups), tank-mixed with a protectant and rotated between modes of action to slow resistance",
+        "Copper-based fungicide where permitted, including in organic systems",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Tomato___Late_blight"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/late-blight/",
+      "https://gd.eppo.int/taxon/PHYTIN",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_early_blight",
+    "crop": "tomato",
+    "name": "Tomato early blight",
+    "pathogen": "Alternaria solani",
+    "kind": "fungal",
+    "symptoms": [
+      "Dark brown spots with concentric rings (a target pattern) on older, lower leaves",
+      "Yellowing around spots, then leaf drop from the bottom up",
+      "Dark sunken, leathery lesions at the stem end of fruit"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate away from tomato, potato and other Solanaceae for at least 2 years",
+        "Mulch and stake to keep leaves off the soil; water at the base",
+        "Remove lower infected leaves and crop debris after harvest",
+        "Keep plants well fed with balanced nitrogen and potassium; stressed plants are more susceptible"
+      ],
+      "biological": [
+        "Bacillus subtilis or Trichoderma-based biofungicides used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or mancozeb at first symptoms",
+        "Strobilurin (QoI) or SDHI fungicides, rotated between modes of action to slow resistance",
+        "Copper-based fungicide where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Early_blight"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/early-blight/",
+      "https://gd.eppo.int/taxon/ALTESO",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_bacterial_spot",
+    "crop": "tomato",
+    "name": "Tomato bacterial spot",
+    "pathogen": "Xanthomonas euvesicatoria, X. perforans and related species",
+    "kind": "bacterial",
+    "symptoms": [
+      "Small, dark, water-soaked spots on leaves that become angular and brown, often with a yellow halo",
+      "Raised, scabby spots on green fruit",
+      "Spots can run together and leaves drop, exposing fruit to sunscald"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 32,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use clean seed and disease-free transplants",
+        "Avoid working in wet fields and overhead irrigation, which splash and spread the bacteria",
+        "Rotate away from tomato and pepper for at least a year and destroy crop residue",
+        "Control volunteer plants and weeds that host the bacteria"
+      ],
+      "biological": [
+        "Bacteriophage or Bacillus-based products are available in some countries; evidence of control is mixed"
+      ],
+      "chemical": [
+        "Copper-based bactericide, often with mancozeb, applied preventively; copper-tolerant strains are common so do not rely on copper alone",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Bacterial_spot"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/tomato/infos",
+      "https://gd.eppo.int/taxon/XANTEU",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/"
+    ]
+  },
+  {
+    "id": "tomato_leaf_mold",
+    "crop": "tomato",
+    "name": "Tomato leaf mold",
+    "pathogen": "Passalora fulva (Fulvia fulva)",
+    "kind": "fungal",
+    "symptoms": [
+      "Pale green or yellow spots on the upper leaf surface",
+      "Olive-green to brown velvety mould on the underside of the spots",
+      "Leaves curl, dry and drop; mostly a greenhouse and tunnel disease"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 25,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Ventilate tunnels and greenhouses and keep relative humidity below about 85 percent",
+        "Space plants wide and prune lower leaves for airflow",
+        "Water at the base and avoid wetting leaves late in the day",
+        "Use resistant varieties; remove infected leaves and clean the structure between crops"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or mancozeb; strobilurin or SDHI fungicides rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Leaf_Mold"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/leaf-mold/",
+      "https://gd.eppo.int/taxon/FULVFU",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_septoria_leaf_spot",
+    "crop": "tomato",
+    "name": "Tomato Septoria leaf spot",
+    "pathogen": "Septoria lycopersici",
+    "kind": "fungal",
+    "symptoms": [
+      "Many small circular spots with dark borders and grey-white centres that show tiny black dots",
+      "Starts on lower leaves after fruit set, then moves up",
+      "Heavy leaf loss exposes fruit to sunscald"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 27,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate away from Solanaceae for 2-3 years and remove crop debris",
+        "Mulch, stake and water at the base to stop soil splash",
+        "Remove infected lower leaves early and avoid working wet plants",
+        "Control nightshade and other solanaceous weeds"
+      ],
+      "biological": [
+        "Bacillus subtilis or Trichoderma-based products used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or mancozeb started at first spots and repeated through wet weather",
+        "Copper-based fungicide where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Septoria_leaf_spot"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/septoria-leaf-spot/",
+      "https://gd.eppo.int/taxon/SEPTLY",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_spider_mites",
+    "crop": "tomato",
+    "name": "Tomato two-spotted spider mite",
+    "pathogen": "Tetranychus urticae",
+    "kind": "pest",
+    "symptoms": [
+      "Fine yellow stippling on the upper leaf surface",
+      "Fine webbing on the underside of leaves and between shoot tips in heavy infestations",
+      "Leaves bronze, dry and drop; worst in hot dry spells and dusty fields"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Keep plants well watered and reduce dust on roads and rows",
+        "Avoid broad-spectrum insecticides that kill natural enemies of mites",
+        "Remove heavily infested leaves and weeds that carry mites",
+        "Wash plants with a strong jet of water in small plantings"
+      ],
+      "biological": [
+        "Release predatory mites such as Phytoseiulus persimilis",
+        "Neem oil or insecticidal soap sprays with good leaf-underside coverage"
+      ],
+      "chemical": [
+        "Miticides from selective groups, rotated between modes of action (IRAC groups) to slow resistance",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Spider_mites Two-spotted_spider_mite"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/spider-mites/",
+      "https://gd.eppo.int/taxon/TETRUR",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_target_spot",
+    "crop": "tomato",
+    "name": "Tomato target spot",
+    "pathogen": "Corynespora cassiicola",
+    "kind": "fungal",
+    "symptoms": [
+      "Brown spots with concentric rings and a yellow halo on leaves",
+      "Sunken pitted lesions on fruit",
+      "Spots run together, causing leaf drop in warm humid weather"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate away from Solanaceae and other hosts such as cucumber and cotton",
+        "Stake and prune for airflow; water at the base",
+        "Remove crop debris and volunteer plants after harvest"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or mancozeb; strobilurin or SDHI fungicides rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Target_Spot"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/tomato/infos",
+      "https://gd.eppo.int/taxon/CORYCA"
+    ]
+  },
+  {
+    "id": "tomato_yellow_leaf_curl_virus",
+    "crop": "tomato",
+    "name": "Tomato yellow leaf curl virus",
+    "pathogen": "Tomato yellow leaf curl virus (Begomovirus), spread by whitefly",
+    "kind": "viral",
+    "symptoms": [
+      "Leaves small, curled upward and yellow at the margins",
+      "Plants stunted and bushy, with few flowers and little fruit",
+      "Worst when infection happens in young plants"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant or tolerant varieties and keep nurseries insect-proof under fine netting",
+        "Use reflective mulch and yellow sticky traps to cut whitefly numbers",
+        "Remove and destroy infected plants early and control weeds that host the virus",
+        "Leave a crop-free gap between seasons"
+      ],
+      "biological": [
+        "Release or conserve whitefly natural enemies such as Encarsia and Eretmocerus",
+        "Entomopathogenic fungi (Beauveria or Isaria) against whitefly"
+      ],
+      "chemical": [
+        "Insecticide against the whitefly vector (for example insect growth regulators or selective systemics), rotated between modes of action; there is no cure for infected plants",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/TYLCV0",
+      "https://gd.eppo.int/taxon/BEMITA",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_mosaic_virus",
+    "crop": "tomato",
+    "name": "Tomato mosaic virus",
+    "pathogen": "Tomato mosaic virus (Tobamovirus)",
+    "kind": "viral",
+    "symptoms": [
+      "Light and dark green mottling on leaves, often with fern-like distortion",
+      "Stunting and reduced, uneven ripening of fruit",
+      "Spreads on hands, tools and seed; survives long on surfaces"
+    ],
+    "favoured_by": {},
+    "remedies": {
+      "cultural": [
+        "Use certified virus-free seed and resistant varieties",
+        "Wash hands and disinfect tools and stakes between plants",
+        "Do not smoke or handle tobacco before working with plants",
+        "Remove infected plants and clean the structure between crops"
+      ],
+      "biological": [],
+      "chemical": []
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Tomato___Tomato_mosaic_virus"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/TOMV00",
+      "https://ipm.ucanr.edu/agriculture/tomato/tomato-mosaic-virus/",
+      "https://plantvillage.psu.edu/topics/tomato/infos"
+    ]
+  },
+  {
+    "id": "tomato_blossom_end_rot",
+    "crop": "tomato",
+    "name": "Tomato blossom-end rot",
+    "pathogen": "Calcium shortage in the fruit (not a pathogen)",
+    "kind": "abiotic",
+    "symptoms": [
+      "Dark, sunken, leathery patch at the blossom (bottom) end of the fruit",
+      "Appears on the first fruit of the season and in hot spells",
+      "Affected fruit may ripen early and rot"
+    ],
+    "favoured_by": {
+      "temp_min_c": 27,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Keep soil moisture even with drip irrigation and mulch",
+        "Avoid heavy nitrogen and ammonium fertiliser that crowd out calcium uptake",
+        "Check soil pH and calcium supply; lime acid soils",
+        "Remove affected fruit so the plant can set healthy ones"
+      ],
+      "biological": [],
+      "chemical": [
+        "Calcium foliar sprays give little proven benefit; fix water and soil first. If used, follow the local label.",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "low",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/tomato/blossom-end-rot/"
+    ]
+  },
+  {
+    "id": "potato_early_blight",
+    "crop": "potato",
+    "name": "Potato early blight",
+    "pathogen": "Alternaria solani",
+    "kind": "fungal",
+    "symptoms": [
+      "Dark brown spots with concentric rings (a target pattern) on older leaves",
+      "Yellowing around spots and loss of lower leaves",
+      "Dark, dry, sunken lesions on tubers"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate for at least 2 years away from potato and tomato",
+        "Use certified seed and keep plants well fed with nitrogen and potassium",
+        "Hill rows well and avoid late, light, frequent irrigation",
+        "Choose later-maturing varieties for more tolerance; harvest tubers when skins are set"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or mancozeb at first symptoms",
+        "Strobilurin (QoI) or SDHI fungicides, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Potato___Early_blight"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/potato/early-blight/",
+      "https://gd.eppo.int/taxon/ALTESO",
+      "https://plantvillage.psu.edu/topics/potato/infos"
+    ]
+  },
+  {
+    "id": "potato_late_blight",
+    "crop": "potato",
+    "name": "Potato late blight",
+    "pathogen": "Phytophthora infestans",
+    "kind": "oomycete",
+    "symptoms": [
+      "Dark, water-soaked patches on leaves with a white fuzzy rim on the underside in humid weather",
+      "Black lesions on stems; field patches can collapse within days",
+      "Firm, reddish-brown dry rot under the skin of tubers"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant certified seed tubers and resistant varieties",
+        "Destroy cull piles and volunteer potatoes",
+        "Hill rows deeply to protect tubers; destroy haulm 2-3 weeks before harvest",
+        "Avoid overhead irrigation late in the day; scout often in cool, wet weather"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively; limited protection on their own"
+      ],
+      "chemical": [
+        "Protectant fungicides such as mancozeb or chlorothalonil before infection, renewed after rain",
+        "Oomycete-active fungicides (for example cymoxanil, phenylamide or CAA groups), tank-mixed with a protectant and rotated between modes of action",
+        "Copper-based fungicide where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Potato___Late_blight"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/potato/late-blight/",
+      "https://gd.eppo.int/taxon/PHYTIN",
+      "https://plantvillage.psu.edu/topics/potato/infos"
+    ]
+  },
+  {
+    "id": "chili_pepper_bacterial_spot",
+    "crop": "chili_pepper",
+    "name": "Pepper bacterial spot",
+    "pathogen": "Xanthomonas euvesicatoria, X. perforans and related species",
+    "kind": "bacterial",
+    "symptoms": [
+      "Small, water-soaked leaf spots that turn brown and angular, often with a yellow halo",
+      "Leaves yellow and drop, exposing fruit to sunscald",
+      "Raised, rough, corky spots on fruit"
+    ],
+    "favoured_by": {
+      "temp_min_c": 24,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use clean seed and disease-free transplants",
+        "Avoid overhead irrigation and working in wet fields",
+        "Rotate away from pepper and tomato for at least a year; destroy residue",
+        "Control volunteer plants and solanaceous weeds"
+      ],
+      "biological": [
+        "Bacteriophage or Bacillus-based products where available; evidence of control is mixed"
+      ],
+      "chemical": [
+        "Copper-based bactericide, often with mancozeb, applied preventively; copper-tolerant strains are common",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Pepper,_bell___Bacterial_spot"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/pepper/bacterial-spot/",
+      "https://gd.eppo.int/taxon/XANTEU",
+      "https://plantvillage.psu.edu/topics/pepper-bell/infos"
+    ]
+  },
+  {
+    "id": "apple_scab",
+    "crop": "apple",
+    "name": "Apple scab",
+    "pathogen": "Venturia inaequalis",
+    "kind": "fungal",
+    "symptoms": [
+      "Olive-green to black velvety spots on leaves and fruit",
+      "Corky, cracked scabs on fruit; distorted small fruit if early infected",
+      "Leaves yellow and drop early in wet seasons"
+    ],
+    "favoured_by": {
+      "temp_min_c": 6,
+      "temp_max_c": 24,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant scab-resistant varieties where possible",
+        "Rake and shred or compost fallen leaves, or mow them, to cut spring spore load",
+        "Prune for airflow so leaves dry quickly",
+        "Time protection to wet-weather infection periods from bud break"
+      ],
+      "biological": [
+        "Bacillus-based products or sulfur-free lime sulfur in organic systems; timing is critical"
+      ],
+      "chemical": [
+        "Protectant fungicides such as captan, mancozeb or dithianon, applied before wet periods",
+        "DMI or SDHI fungicides, rotated between modes of action; resistance to some groups is common",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Apple___Apple_scab"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/apple/apple-scab/",
+      "https://gd.eppo.int/taxon/VENTIN",
+      "https://plantvillage.psu.edu/topics/apple/infos"
+    ]
+  },
+  {
+    "id": "apple_black_rot",
+    "crop": "apple",
+    "name": "Apple black rot and frogeye leaf spot",
+    "pathogen": "Botryosphaeria obtusa (Diplodia seriata)",
+    "kind": "fungal",
+    "symptoms": [
+      "Purple-bordered brown spots on leaves ('frogeye')",
+      "Brown rot on fruit that turns black and mummified",
+      "Cankers on limbs with peeling bark"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Prune out dead wood, cankers and mummified fruit and remove them from the orchard",
+        "Avoid wounding trees; keep trees vigorous with balanced feeding",
+        "Thin for airflow and control insects that wound fruit"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as captan applied during warm wet periods after petal fall",
+        "Strobilurin or DMI fungicides rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Apple___Black_rot"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/apple/infos"
+    ]
+  },
+  {
+    "id": "apple_cedar_rust",
+    "crop": "apple",
+    "name": "Cedar apple rust",
+    "pathogen": "Gymnosporangium juniperi-virginianae",
+    "kind": "fungal",
+    "symptoms": [
+      "Bright yellow-orange spots on the upper leaf surface in spring and early summer",
+      "Small tube-like projections on the underside of the spots",
+      "Spotted fruit can be deformed; heavy infection drops leaves"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant rust-resistant apple varieties",
+        "Remove nearby eastern red cedar or juniper hosts where practical (spores travel several km)",
+        "Prune galls from cedars before they swell in spring"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant or DMI fungicides from pink bud through the weeks after petal fall, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Apple___Cedar_apple_rust"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/apple/infos",
+      "https://gd.eppo.int/taxon/GYMNJV"
+    ]
+  },
+  {
+    "id": "apple_fire_blight",
+    "crop": "apple",
+    "name": "Fire blight",
+    "pathogen": "Erwinia amylovora",
+    "kind": "bacterial",
+    "symptoms": [
+      "Blossoms and shoot tips wilt and turn brown or black, as if scorched",
+      "Shoot tips bend into a 'shepherd's crook'",
+      "Bacterial ooze on infected tissue; cankers on limbs"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Cut out infected shoots 30 cm below visible symptoms in dry weather and disinfect tools between cuts",
+        "Avoid heavy nitrogen that drives soft, susceptible growth",
+        "Choose less susceptible varieties and rootstocks",
+        "Remove or protect blossoms during warm wet bloom periods"
+      ],
+      "biological": [
+        "Antagonist products (for example Bacillus subtilis or Aureobasidium pullulans) applied at bloom"
+      ],
+      "chemical": [
+        "Copper-based bactericide at the delayed dormant stage where permitted",
+        "Plant-defence activators or antibiotic use at bloom are tightly regulated; use only where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/apple/fire-blight/",
+      "https://gd.eppo.int/taxon/ERWIAM"
+    ]
+  },
+  {
+    "id": "cherry_powdery_mildew",
+    "crop": "cherry",
+    "name": "Cherry powdery mildew",
+    "pathogen": "Podosphaera clandestina (and Podosphaera spp.)",
+    "kind": "fungal",
+    "symptoms": [
+      "White powdery patches on young leaves that curl and stunt",
+      "White fungal patches on fruit that crack and russet",
+      "Late in the season, small black fruiting bodies on leaves"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 27,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Prune for airflow and open canopies",
+        "Avoid excess nitrogen, which promotes soft growth",
+        "Plant less susceptible varieties where possible"
+      ],
+      "biological": [
+        "Bacillus-based products or potassium bicarbonate used early"
+      ],
+      "chemical": [
+        "Sulfur or protectant fungicides from shuck fall; DMI, strobilurin or SDHI fungicides, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Cherry_(including_sour)___Powdery_mildew"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/",
+      "https://gd.eppo.int/taxon/PODOCL"
+    ]
+  },
+  {
+    "id": "maize_gray_leaf_spot",
+    "crop": "maize",
+    "name": "Maize gray leaf spot",
+    "pathogen": "Cercospora zeae-maydis and C. zeina",
+    "kind": "fungal",
+    "symptoms": [
+      "Narrow, rectangular grey-tan lesions that run between leaf veins",
+      "Lesions merge and kill whole leaves from the bottom up",
+      "Worse in humid fields with heavy residue and continuous maize"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate with non-host crops and bury or manage maize residue",
+        "Choose resistant hybrids and avoid very dense stands",
+        "Time planting to avoid humid grain fill; avoid late irrigation that keeps canopies wet"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively where available"
+      ],
+      "chemical": [
+        "Strobilurin and triazole fungicide mixtures at tassel to early silk when disease is on the leaf below the ear; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/CERCZM",
+      "https://plantvillage.psu.edu/topics/corn-maize/infos"
+    ]
+  },
+  {
+    "id": "maize_common_rust",
+    "crop": "maize",
+    "name": "Maize common rust",
+    "pathogen": "Puccinia sorghi",
+    "kind": "fungal",
+    "symptoms": [
+      "Small, circular to oval brick-red to brown pustules on both leaf surfaces",
+      "Pustules break open and release powdery rust-coloured spores",
+      "Leaf tissue yellows and dies in severe cases"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant hybrids",
+        "Early planting can avoid the cool, wet weather that favours rust",
+        "Scout before tassel; spread is usually minor in warm, dry seasons"
+      ],
+      "biological": [],
+      "chemical": [
+        "Strobilurin or triazole fungicides only when pustules are common on upper leaves before tassel, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Corn_(maize)___Common_rust_"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PUCCSO",
+      "https://plantvillage.psu.edu/topics/corn-maize/infos"
+    ]
+  },
+  {
+    "id": "maize_northern_leaf_blight",
+    "crop": "maize",
+    "name": "Maize northern leaf blight",
+    "pathogen": "Exserohilum turcicum",
+    "kind": "fungal",
+    "symptoms": [
+      "Long cigar-shaped grey-green to tan lesions, 3-15 cm",
+      "Lesions turn brown and may carry dark spores in wet weather",
+      "Many lesions blight leaves and cut grain fill"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 27,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant hybrids and rotate with non-host crops",
+        "Bury or manage infected residue",
+        "Avoid very dense plantings and late irrigation"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used preventively where available"
+      ],
+      "chemical": [
+        "Strobilurin and triazole fungicide mixtures from tassel to early silk when lesions are active on leaves near the ear; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Corn_(maize)___Northern_Leaf_Blight"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/corn-maize/infos"
+    ]
+  },
+  {
+    "id": "grape_black_rot",
+    "crop": "grape",
+    "name": "Grape black rot",
+    "pathogen": "Guignardia bidwellii",
+    "kind": "fungal",
+    "symptoms": [
+      "Brown circular leaf spots with black dots",
+      "Berries turn brown then shrivel into hard black mummies",
+      "Spots on shoots and tendrils"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Remove mummified berries and infected canes; keep the canopy open",
+        "Train and prune for airflow and sun",
+        "Control weeds under the row",
+        "Protect from bloom to about four weeks after, when berries are most susceptible"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as mancozeb or captan before wet periods",
+        "DMI, strobilurin or SDHI fungicides, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Grape___Black_rot"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/grape/black-rot/",
+      "https://gd.eppo.int/taxon/GUIGBI",
+      "https://plantvillage.psu.edu/topics/grape/infos"
+    ]
+  },
+  {
+    "id": "grape_esca",
+    "crop": "grape",
+    "name": "Grape esca (black measles)",
+    "pathogen": "Phaeomoniella chlamydospora, Phaeoacremonium spp., Fomitiporia mediterranea",
+    "kind": "fungal",
+    "symptoms": [
+      "Tiger-stripe pattern of yellow and red interveinal leaf scorch in summer",
+      "Dark spots on berries ('measles') and berry shrivel",
+      "Dark streaking in wood; sudden vine collapse (apoplexy) in hot weather"
+    ],
+    "favoured_by": {},
+    "remedies": {
+      "cultural": [
+        "Prune in dry weather and protect large pruning wounds",
+        "Delay pruning until late in the dormant season",
+        "Remove and burn dead and infected vines; do not leave deadwood in the vineyard",
+        "Use certified, hot-water-treated planting material"
+      ],
+      "biological": [
+        "Trichoderma-based wound protection products at pruning"
+      ],
+      "chemical": [
+        "Wound-protectant paints or fungicide pastes registered locally; there is no cure for symptomatic vines",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Grape___Esca_(Black_Measles)"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+      "https://plantvillage.psu.edu/topics/grape/infos"
+    ]
+  },
+  {
+    "id": "grape_leaf_blight",
+    "crop": "grape",
+    "name": "Grape leaf blight (Isariopsis leaf spot)",
+    "pathogen": "Pseudocercospora vitis (Isariopsis clavispora)",
+    "kind": "fungal",
+    "symptoms": [
+      "Irregular dark brown to black spots on leaves, often angular",
+      "Leaves yellow and drop early in humid, warm weather",
+      "Severe disease weakens vines and reduces ripening"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Prune for airflow and remove fallen infected leaves",
+        "Avoid overhead irrigation and heavy nitrogen",
+        "Remove weeds under the vine"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as mancozeb or copper-based fungicides at first symptoms, rotated with other groups",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/grape/infos"
+    ]
+  },
+  {
+    "id": "grape_powdery_mildew",
+    "crop": "grape",
+    "name": "Grape powdery mildew",
+    "pathogen": "Erysiphe necator",
+    "kind": "fungal",
+    "symptoms": [
+      "White-grey powdery patches on leaves, shoots and berries",
+      "Infected berries crack and split, inviting rot",
+      "Berries infected near bloom become scarred and hard"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 30,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Open the canopy by shoot thinning and leaf removal in the fruit zone",
+        "Choose less susceptible varieties and sites with good airflow",
+        "Scout from budburst and protect through to veraison"
+      ],
+      "biological": [
+        "Potassium bicarbonate, mineral or botanical oils and Bacillus-based products used early and often"
+      ],
+      "chemical": [
+        "Sulfur applied preventively (avoid in very hot weather)",
+        "DMI, strobilurin or SDHI fungicides, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/grape/powdery-mildew/",
+      "https://gd.eppo.int/taxon/UNCINE"
+    ]
+  },
+  {
+    "id": "grape_downy_mildew",
+    "crop": "grape",
+    "name": "Grape downy mildew",
+    "pathogen": "Plasmopara viticola",
+    "kind": "oomycete",
+    "symptoms": [
+      "Yellow oil-spot patches on the upper leaf surface",
+      "White downy growth on the underside of the spots",
+      "Infected young berries turn grey and shrivel; shoot tips curl"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 27,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Open the canopy and remove leaves in the fruit zone",
+        "Avoid overhead irrigation and manage weeds",
+        "Remove and destroy infected leaves and clusters",
+        "Protect from the first rain after bud break above about 10 C"
+      ],
+      "biological": [],
+      "chemical": [
+        "Copper-based fungicides or protectants such as mancozeb or folpet before infection",
+        "Oomycete-active fungicides (for example phosphonates, cymoxanil or CAA groups), rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/grape/downy-mildew/"
+    ]
+  },
+  {
+    "id": "orange_citrus_greening",
+    "crop": "orange",
+    "name": "Citrus greening (Huanglongbing, HLB)",
+    "pathogen": "'Candidatus Liberibacter asiaticus', spread by the Asian citrus psyllid",
+    "kind": "bacterial",
+    "symptoms": [
+      "Blotchy mottling of leaves that does not follow the veins (unlike a nutrient deficiency)",
+      "Small, lopsided, bitter fruit with colour staying green at the base",
+      "Twig dieback and heavy fruit drop; tree decline over a few years"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 32
+    },
+    "remedies": {
+      "cultural": [
+        "Plant only certified disease-free nursery trees",
+        "Scout and remove infected trees quickly, and in area-wide programmes follow local regulations",
+        "Control the Asian citrus psyllid on new flush, including in neighbouring blocks",
+        "Report suspected cases to the plant protection service"
+      ],
+      "biological": [
+        "Conserve or release psyllid natural enemies such as Tamarixia radiata"
+      ],
+      "chemical": [
+        "Foliar and soil-applied insecticides against the psyllid, timed to flush and rotated between modes of action (IRAC groups); there is no cure for infected trees",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Orange___Haunglongbing_(Citrus_greening)"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/LIBEAS",
+      "https://gd.eppo.int/taxon/DIAPCI",
+      "https://plantvillage.psu.edu/topics/orange/infos"
+    ]
+  },
+  {
+    "id": "orange_citrus_canker",
+    "crop": "orange",
+    "name": "Citrus canker",
+    "pathogen": "Xanthomonas citri pv. citri",
+    "kind": "bacterial",
+    "symptoms": [
+      "Raised, corky, tan to brown lesions with a yellow halo on leaves, twigs and fruit",
+      "Spots on fruit stay on the rind and make fruit unmarketable",
+      "Severe infection causes leaf drop and fruit drop"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 32,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use windbreaks and certified clean trees; control leaf miner, which opens wounds",
+        "Follow quarantine and eradication rules; report suspected cases",
+        "Disinfect tools, boxes and vehicles moving between blocks"
+      ],
+      "biological": [],
+      "chemical": [
+        "Copper-based bactericide sprays timed to new flush and fruit development",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/citrus/citrus-canker/",
+      "https://gd.eppo.int/taxon/XANTCI"
+    ]
+  },
+  {
+    "id": "peach_bacterial_spot",
+    "crop": "peach",
+    "name": "Peach bacterial spot",
+    "pathogen": "Xanthomonas arboricola pv. pruni",
+    "kind": "bacterial",
+    "symptoms": [
+      "Small, angular, purple-brown spots on leaves that drop out leaving a shot-hole look",
+      "Sunken dark spots on fruit that crack",
+      "Cankers on twigs in spring"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant tolerant varieties and avoid sandy, low-fertility soils",
+        "Use windbreaks and avoid overhead irrigation",
+        "Keep trees vigorous with balanced nitrogen"
+      ],
+      "biological": [],
+      "chemical": [
+        "Copper-based sprays during dormancy and early season; oxytetracycline use is restricted and only where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Peach___Bacterial_spot"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/peach/bacterial-spot/",
+      "https://gd.eppo.int/taxon/XANTPR",
+      "https://plantvillage.psu.edu/topics/peach/infos"
+    ]
+  },
+  {
+    "id": "peach_leaf_curl",
+    "crop": "peach",
+    "name": "Peach leaf curl",
+    "pathogen": "Taphrina deformans",
+    "kind": "fungal",
+    "symptoms": [
+      "Red, thickened, puckered and curled young leaves in spring",
+      "Leaves turn pale then powdery with grey spores and drop",
+      "Reduced fruit set and shoot growth"
+    ],
+    "favoured_by": {
+      "temp_max_c": 16,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Remove and destroy infected leaves",
+        "Choose tolerant varieties and keep trees fed and watered to recover after defoliation",
+        "Protect before buds swell; spraying after symptoms appear does not help"
+      ],
+      "biological": [],
+      "chemical": [
+        "One dormant-season copper-based or similar protectant fungicide spray, applied before bud swell",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/peach/peach-leaf-curl/",
+      "https://gd.eppo.int/taxon/TAPHDE"
+    ]
+  },
+  {
+    "id": "squash_powdery_mildew",
+    "crop": "squash",
+    "name": "Squash powdery mildew",
+    "pathogen": "Podosphaera xanthii",
+    "kind": "fungal",
+    "symptoms": [
+      "White powdery spots on upper leaf surfaces, then covering whole leaves",
+      "Leaves yellow, brown and die, exposing fruit to sunburn",
+      "Reduced yield and poor fruit quality"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and give plants wide spacing",
+        "Avoid excess nitrogen and shaded sites",
+        "Remove crop residue after harvest"
+      ],
+      "biological": [
+        "Potassium bicarbonate, mineral or botanical oils, or Bacillus-based products used early"
+      ],
+      "chemical": [
+        "Sulfur or fungicides such as DMI, SDHI or strobilurin groups, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Squash___Powdery_mildew"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/squash/",
+      "https://gd.eppo.int/taxon/PODOXA",
+      "https://plantvillage.psu.edu/topics/squash/infos"
+    ]
+  },
+  {
+    "id": "strawberry_leaf_scorch",
+    "crop": "strawberry",
+    "name": "Strawberry leaf scorch",
+    "pathogen": "Diplocarpon earlianum",
+    "kind": "fungal",
+    "symptoms": [
+      "Many small, dark purple spots on the upper leaf surface",
+      "Spots merge and the leaf looks scorched or reddish-brown",
+      "Heavy infection weakens crowns and cuts yield"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 27,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant certified clean runners and resistant varieties",
+        "Avoid dense matted rows and overhead irrigation",
+        "Renovate and remove infected leaves after harvest; rotate away from strawberry"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as captan or chlorothalonil where registered, at first spots; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Strawberry___Leaf_scorch"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/strawberry/infos"
+    ]
+  },
+  {
+    "id": "strawberry_gray_mold",
+    "crop": "strawberry",
+    "name": "Strawberry gray mold",
+    "pathogen": "Botrytis cinerea",
+    "kind": "fungal",
+    "symptoms": [
+      "Soft brown rot on fruit covered in grey fuzzy mould",
+      "Starts at the calyx or where fruit touches wet soil or other fruit",
+      "Infection begins at bloom and shows up as fruit ripen"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use mulch or plastic to keep fruit off the soil",
+        "Space plants wide, remove old leaves and pick often, removing rotten fruit",
+        "Use drip irrigation and vent tunnels to cut humidity",
+        "Cool picked fruit quickly"
+      ],
+      "biological": [
+        "Bacillus-based or Trichoderma-based biofungicides started at bloom"
+      ],
+      "chemical": [
+        "Fungicides active on Botrytis from several groups (for example SDHI, anilinopyrimidine or fenhexamid types), rotated strictly to avoid resistance",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/strawberry/botrytis-fruit-rot-gray-mold/",
+      "https://gd.eppo.int/taxon/BOTRCI",
+      "https://plantvillage.psu.edu/topics/strawberry/infos"
+    ]
+  },
+  {
+    "id": "rice_blast",
+    "crop": "rice",
+    "name": "Rice blast",
+    "pathogen": "Pyricularia oryzae (Magnaporthe oryzae)",
+    "kind": "fungal",
+    "symptoms": [
+      "Diamond- or spindle-shaped leaf spots with grey centres and brown margins",
+      "Neck blast: the stem just below the panicle turns black and breaks, leaving white empty panicles",
+      "Nodes may rot and break"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 28,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and certified seed",
+        "Avoid excess nitrogen and split nitrogen into small doses",
+        "Keep fields flooded or evenly wet; avoid water stress in upland rice",
+        "Remove infected straw and weeds, and avoid dense sowing"
+      ],
+      "biological": [
+        "Seed or foliar treatments with Pseudomonas fluorescens or Bacillus-based products, as part of integrated control"
+      ],
+      "chemical": [
+        "Systemic fungicides such as triazole or strobilurin groups at tillering to booting where blast is expected; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "rice blast",
+      "Pyricularia oryzae",
+      "Magnaporthe oryzae"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PYRIOR",
+      "http://www.knowledgebank.irri.org/ericeproduction/V.4_Diseases.htm",
+      "https://plantvillage.psu.edu/topics/rice/infos"
+    ]
+  },
+  {
+    "id": "rice_bacterial_leaf_blight",
+    "crop": "rice",
+    "name": "Rice bacterial leaf blight",
+    "pathogen": "Xanthomonas oryzae pv. oryzae",
+    "kind": "bacterial",
+    "symptoms": [
+      "Water-soaked to yellow stripes along leaf edges that turn grey and dry",
+      "Milky or yellow bacterial ooze on young lesions in the morning",
+      "Whole leaves wither; in seedlings, 'kresek' wilt can kill plants"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 34,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and use clean seed",
+        "Avoid excess nitrogen and clip seedling tips before transplanting",
+        "Drain fields after storms and avoid flooding with infected water",
+        "Remove weeds and infected stubble"
+      ],
+      "biological": [],
+      "chemical": [
+        "Copper-based bactericides are only partly effective; use as a supplement to resistant varieties and sanitation, following local label",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "rice bacterial leaf blight",
+      "Xanthomonas oryzae"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/XANTOR",
+      "http://www.knowledgebank.irri.org/ericeproduction/V.4_Diseases.htm"
+    ]
+  },
+  {
+    "id": "rice_sheath_blight",
+    "crop": "rice",
+    "name": "Rice sheath blight",
+    "pathogen": "Rhizoctonia solani",
+    "kind": "fungal",
+    "symptoms": [
+      "Oval, greenish-grey lesions on the sheath near the water line",
+      "Lesions grow upward with scalloped brown borders",
+      "Dense canopies lodge and filling grains are lost"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 32,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Avoid excess nitrogen and very dense planting",
+        "Drain fields early in the season where the water allows",
+        "Remove weed hosts on bunds and plough in stubble",
+        "Rotate or leave fields fallow to reduce sclerotia"
+      ],
+      "biological": [
+        "Bacillus-based or Trichoderma-based products, or Pseudomonas fluorescens, as part of integrated control"
+      ],
+      "chemical": [
+        "Foliar fungicides such as triazoles, strobilurins or validamycin-type products at tillering to booting; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "rice sheath blight",
+      "Rhizoctonia solani"
+    ],
+    "sources": [
+      "http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/sheath-blight",
+      "https://gd.eppo.int/taxon/RHIZSO"
+    ]
+  },
+  {
+    "id": "rice_brown_planthopper",
+    "crop": "rice",
+    "name": "Rice brown planthopper",
+    "pathogen": "Nilaparvata lugens",
+    "kind": "pest",
+    "symptoms": [
+      "Yellowing then drying circular patches in the field ('hopperburn')",
+      "Small brown insects clustered at the base of tillers near the water",
+      "Plants stunted; sooty mould on honeydew; may spread viruses"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 30,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and avoid planting at very high density",
+        "Avoid excess nitrogen; drain the field for a few days when hoppers are present",
+        "Avoid broad-spectrum insecticides early in the season, which wipe out natural enemies",
+        "Remove weeds and use light traps for monitoring"
+      ],
+      "biological": [
+        "Conserve predators such as mirid bugs and spiders, and egg parasitoids",
+        "Entomopathogenic fungi such as Metarhizium or Beauveria"
+      ],
+      "chemical": [
+        "If natural enemies are scarce and hoppers exceed the local threshold, a selective insecticide (for example buprofezin or pymetrozine-type), rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "rice planthopper",
+      "Nilaparvata lugens",
+      "hopperburn"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/NILALU",
+      "http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/insects/item/planthopper"
+    ]
+  },
+  {
+    "id": "rice_zinc_deficiency",
+    "crop": "rice",
+    "name": "Rice zinc deficiency (khaira)",
+    "pathogen": "Low plant-available zinc (not a pathogen)",
+    "kind": "nutrient",
+    "symptoms": [
+      "Stunted plants with small dusty brown spots on upper leaves, 2-4 weeks after transplanting",
+      "Patches of poorly established plants; tillering stops in severe cases",
+      "Delayed maturity and more empty grains"
+    ],
+    "favoured_by": {},
+    "remedies": {
+      "cultural": [
+        "Drain the field for a few days to raise zinc availability",
+        "Use zinc-efficient varieties and avoid over-liming",
+        "Send soil and plant samples for testing, because iron and sulfur deficiency look similar"
+      ],
+      "biological": [],
+      "chemical": [
+        "Zinc sulfate applied to the soil, or seedling roots dipped in a zinc oxide suspension before transplanting; rates depend on the soil test and local recommendation",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "zinc deficiency",
+      "khaira"
+    ],
+    "sources": [
+      "http://www.knowledgebank.irri.org/training/fact-sheets/nutrient-management/deficiencies-and-toxicities-fact-sheet/item/zinc-deficiency"
+    ]
+  },
+  {
+    "id": "wheat_yellow_rust",
+    "crop": "wheat",
+    "name": "Wheat yellow (stripe) rust",
+    "pathogen": "Puccinia striiformis f. sp. tritici",
+    "kind": "fungal",
+    "symptoms": [
+      "Bright yellow pustules in stripes along the leaf veins",
+      "Yellow powder rubs off on fingers",
+      "Severe attack stunts plants and shrivels grain"
+    ],
+    "favoured_by": {
+      "temp_min_c": 5,
+      "temp_max_c": 18,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and use varietal mixtures",
+        "Sow at the recommended date and avoid very early drilling in rust-prone areas",
+        "Destroy volunteer wheat and 'green bridge' hosts between seasons",
+        "Scout regularly from stem extension, especially in cool damp springs"
+      ],
+      "biological": [],
+      "chemical": [
+        "Triazole or strobilurin fungicide mixtures at first appearance, before the flag leaf is infected; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "wheat yellow rust",
+      "stripe rust",
+      "Puccinia striiformis"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PUCCST",
+      "https://ipm.ucanr.edu/agriculture/wheat/stripe-rust/",
+      "https://plantvillage.psu.edu/topics/wheat/infos"
+    ]
+  },
+  {
+    "id": "wheat_leaf_rust",
+    "crop": "wheat",
+    "name": "Wheat leaf (brown) rust",
+    "pathogen": "Puccinia triticina",
+    "kind": "fungal",
+    "symptoms": [
+      "Small round orange-brown pustules scattered on upper leaf surfaces",
+      "Pustules release orange powdery spores",
+      "Leaves yellow and die; reduced grain fill"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and rotate",
+        "Destroy volunteer wheat",
+        "Sow at the recommended date"
+      ],
+      "biological": [],
+      "chemical": [
+        "Triazole or strobilurin fungicides at flag leaf emergence if pustules are present; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "wheat leaf rust",
+      "brown rust",
+      "Puccinia triticina"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PUCCRT",
+      "https://ipm.ucanr.edu/agriculture/wheat/leaf-rust/"
+    ]
+  },
+  {
+    "id": "wheat_stem_rust",
+    "crop": "wheat",
+    "name": "Wheat stem (black) rust",
+    "pathogen": "Puccinia graminis f. sp. tritici (including race Ug99)",
+    "kind": "fungal",
+    "symptoms": [
+      "Dark red-brown, elongated pustules on stems and leaf sheaths that tear the skin",
+      "Stems weaken and lodge; grain is shrivelled",
+      "Can destroy a field in a few weeks in warm, wet weather"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties; report new race suspicions to the plant protection service",
+        "Destroy volunteer wheat and barberry hosts where present",
+        "Scout often in warm, humid seasons"
+      ],
+      "biological": [],
+      "chemical": [
+        "Triazole or strobilurin fungicides early, at first stem pustules; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "wheat stem rust",
+      "black rust",
+      "Puccinia graminis",
+      "Ug99"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PUCCGT",
+      "https://rusttracker.cimmyt.org/"
+    ]
+  },
+  {
+    "id": "wheat_fusarium_head_blight",
+    "crop": "wheat",
+    "name": "Wheat Fusarium head blight (scab)",
+    "pathogen": "Fusarium graminearum and related species",
+    "kind": "fungal",
+    "symptoms": [
+      "Bleached spikelets or whole heads shortly after flowering, with pink-orange spore masses at the base",
+      "Shrivelled, chalky pink or white kernels",
+      "Grain contaminated with the mycotoxin deoxynivalenol (DON)"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate away from maize and wheat residue; bury or manage residue",
+        "Plant moderately resistant varieties and stagger sowing dates and maturities",
+        "Harvest on time, clean out infected kernels and store dry",
+        "Test grain for toxin before sale or feeding"
+      ],
+      "biological": [
+        "Biological antagonists such as Trichoderma or Bacillus products are under evaluation; treat them as a supplement only"
+      ],
+      "chemical": [
+        "DMI (triazole) fungicide timed to early flowering when wet weather is forecast; avoid strobilurin-only products that can raise toxin levels",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "wheat head blight",
+      "Fusarium head blight",
+      "scab"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/GIBBZE"
+    ]
+  },
+  {
+    "id": "maize_fall_armyworm",
+    "crop": "maize",
+    "name": "Fall armyworm on maize",
+    "pathogen": "Spodoptera frugiperda",
+    "kind": "pest",
+    "symptoms": [
+      "Window-pane scraping then ragged holes in whorl leaves",
+      "Sawdust-like frass in the whorl and on leaf axils",
+      "Larvae with an inverted 'Y' on the head; ear damage in later stages"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 32
+    },
+    "remedies": {
+      "cultural": [
+        "Scout early (before V8) and look for egg masses and larvae in the whorl",
+        "Plant early and together with neighbours; avoid staggered planting",
+        "Intercrop with legumes (for example cowpea or beans), and use push-pull with desmodium and Napier grass where practical",
+        "Hand-pick egg masses and small larvae; conserve natural enemies"
+      ],
+      "biological": [
+        "Bacillus thuringiensis or baculovirus sprays aimed at young larvae",
+        "Egg parasitoids such as Telenomus remus or Trichogramma where available",
+        "Neem or other botanical extracts used early"
+      ],
+      "chemical": [
+        "Selective insecticides such as spinosyns, diamides or emamectin benzoate, directed into the whorl, rotated between modes of action (IRAC groups) to avoid resistance",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "fall armyworm",
+      "Spodoptera frugiperda",
+      "armyworm"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/LAPHFR",
+      "https://openknowledge.fao.org/handle/20.500.14283/I8665EN"
+    ]
+  },
+  {
+    "id": "maize_nitrogen_deficiency",
+    "crop": "maize",
+    "name": "Maize nitrogen deficiency",
+    "pathogen": "Shortage of plant-available nitrogen (not a pathogen)",
+    "kind": "nutrient",
+    "symptoms": [
+      "V-shaped yellowing starting at the leaf tip and running down the midrib, on the oldest (lowest) leaves first",
+      "Pale, thin stalks and stunted growth",
+      "Poor ear fill and low grain protein"
+    ],
+    "favoured_by": {},
+    "remedies": {
+      "cultural": [
+        "Split nitrogen into planting and side-dress applications and time them to uptake (V6 to VT)",
+        "Include legumes in the rotation or as a cover crop to supply nitrogen",
+        "Avoid waterlogging, which loses nitrogen",
+        "Keep drought in mind: dry spells can mimic the pattern, so check soil moisture and test soil or plant tissue"
+      ],
+      "biological": [
+        "Biological nitrogen sources such as legume rotations and, where available, nitrogen-fixing seed inoculants (benefits vary)"
+      ],
+      "chemical": [
+        "Nitrogen fertiliser (urea, ammonium nitrate or ammonium sulfate type), rate and timing from a soil test and local recommendation",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "nitrogen deficiency",
+      "N deficiency"
+    ],
+    "sources": [
+      "https://bookstore.ksre.ksu.edu/pubs/MF3028.pdf",
+      "https://gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-trouble-shooting.html"
+    ]
+  },
+  {
+    "id": "cassava_mosaic_disease",
+    "crop": "cassava",
+    "name": "Cassava mosaic disease",
+    "pathogen": "Cassava mosaic begomoviruses (ACMV, EACMV), spread by whitefly and infected cuttings",
+    "kind": "viral",
+    "symptoms": [
+      "Yellow and green mosaic with distorted, twisted and shrunken leaves",
+      "Stunted plants and small, few roots",
+      "New growth from infected cuttings shows symptoms from emergence"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant or tolerant varieties and clean, certified cuttings",
+        "Rogue and burn infected plants in the first months",
+        "Avoid taking cuttings from diseased plants",
+        "Control weeds and plant early to escape peak whitefly seasons"
+      ],
+      "biological": [
+        "Conserve natural enemies of whitefly"
+      ],
+      "chemical": []
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "cassava mosaic disease",
+      "cassava mosaic"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/ACMV00",
+      "https://gd.eppo.int/taxon/EACMV0",
+      "https://gd.eppo.int/taxon/BEMITA"
+    ]
+  },
+  {
+    "id": "cassava_brown_streak_disease",
+    "crop": "cassava",
+    "name": "Cassava brown streak disease",
+    "pathogen": "Cassava brown streak viruses (CBSV, UCBSV), spread by whitefly and infected cuttings",
+    "kind": "viral",
+    "symptoms": [
+      "Yellow patches along the veins on mature leaves, sometimes mild",
+      "Brown streaks on green stems",
+      "Dry, brown, corky rot in the roots, which makes them inedible"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22
+    },
+    "remedies": {
+      "cultural": [
+        "Plant tolerant varieties and only certified clean cuttings",
+        "Inspect fields and harvest early if disease appears, because root rot gets worse with time",
+        "Remove and burn infected plants; avoid moving cuttings from affected areas",
+        "Report outbreaks to the plant protection service"
+      ],
+      "biological": [],
+      "chemical": []
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "cassava brown streak disease",
+      "cassava brown streak"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/CBSV00"
+    ]
+  },
+  {
+    "id": "banana_fusarium_wilt",
+    "crop": "banana",
+    "name": "Banana Fusarium wilt (Panama disease, TR4)",
+    "pathogen": "Fusarium oxysporum f. sp. cubense (including Tropical Race 4)",
+    "kind": "fungal",
+    "symptoms": [
+      "Yellowing and collapse of older leaves that hang around the pseudostem",
+      "Splitting at the base of the pseudostem",
+      "Brown to red-brown discoloration inside the pseudostem and corm"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22,
+      "temp_max_c": 32
+    },
+    "remedies": {
+      "cultural": [
+        "Plant only certified tissue-culture plants on clean sites",
+        "Keep people, tools, vehicles and soil from affected plantations out of clean ones; use footbaths and wash stations",
+        "Improve drainage and avoid moving soil or plants between plots",
+        "Report suspected cases to the plant protection service; rotate with non-hosts and use resistant varieties where available"
+      ],
+      "biological": [
+        "Biological or microbial soil amendments are under study; treat as a minor supplement"
+      ],
+      "chemical": []
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Panama disease",
+      "Fusarium wilt",
+      "Fusarium oxysporum f. sp. cubense",
+      "TR4"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/FUSACU",
+      "https://plantvillage.psu.edu/topics/banana/infos"
+    ]
+  },
+  {
+    "id": "banana_black_sigatoka",
+    "crop": "banana",
+    "name": "Banana black sigatoka",
+    "pathogen": "Pseudocercospora fijiensis (Mycosphaerella fijiensis)",
+    "kind": "fungal",
+    "symptoms": [
+      "Reddish-brown streaks on the underside of leaves that become dark and merge",
+      "Large areas of the leaf die and the canopy dries up",
+      "Fruit ripens early and bunches are small"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Remove infected leaves and de-leaf regularly",
+        "Improve drainage, plant spacing and weed control for airflow",
+        "Use resistant or tolerant varieties where available",
+        "Keep plants well fed and watered"
+      ],
+      "biological": [
+        "Bacillus-based biofungicides used within a spray programme"
+      ],
+      "chemical": [
+        "Protectant fungicides (such as mancozeb) alternating with systemic triazole, strobilurin or SDHI fungicides, rotated between modes of action; programmes are tightly controlled",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "black sigatoka",
+      "black leaf streak",
+      "Mycosphaerella fijiensis"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/MYCOFI",
+      "https://plantvillage.psu.edu/topics/banana/infos"
+    ]
+  },
+  {
+    "id": "coffee_arabica_leaf_rust",
+    "crop": "coffee_arabica",
+    "name": "Coffee leaf rust",
+    "pathogen": "Hemileia vastatrix",
+    "kind": "fungal",
+    "symptoms": [
+      "Pale yellow spots on the upper leaf surface",
+      "Orange powdery spore masses on the underside",
+      "Leaves drop early, weakening the tree and cutting next year's crop"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 28,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and keep trees well fed",
+        "Prune and manage shade for airflow while avoiding stress",
+        "Remove infected leaves where practical; keep weeds down",
+        "Scout in the rainy season and renew old stands"
+      ],
+      "biological": [
+        "Mycoparasite fungi such as Lecanicillium lecanii occur naturally; protect them by avoiding unneeded broad-spectrum sprays"
+      ],
+      "chemical": [
+        "Copper-based fungicides as a protectant, or systemic triazole or strobilurin fungicides, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "coffee leaf rust",
+      "Hemileia vastatrix"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/HEMIVA",
+      "https://plantvillage.psu.edu/topics/coffee/infos"
+    ]
+  },
+  {
+    "id": "cotton_bollworm",
+    "crop": "cotton",
+    "name": "Cotton bollworm (Helicoverpa armigera)",
+    "pathogen": "Helicoverpa armigera",
+    "kind": "pest",
+    "symptoms": [
+      "Round holes in squares, flowers and bolls with frass at the entry hole",
+      "Squares and young bolls drop",
+      "Caterpillars feed inside bolls, ruining lint"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 35
+    },
+    "remedies": {
+      "cultural": [
+        "Scout weekly from squaring and use local action thresholds",
+        "Destroy crop residues and deep-plough to kill overwintering pupae",
+        "Plant a refuge or trap crop such as maize or pigeon pea; use pheromone traps for monitoring",
+        "Avoid early broad-spectrum sprays that kill natural enemies"
+      ],
+      "biological": [
+        "Bacillus thuringiensis sprays or Helicoverpa nuclear polyhedrosis virus (HaNPV) on young larvae",
+        "Egg parasitoids such as Trichogramma",
+        "Neem seed extract at egg lay"
+      ],
+      "chemical": [
+        "Selective insecticides (spinosyns, diamides, emamectin benzoate or indoxacarb type) when thresholds are reached, rotated between modes of action to slow resistance",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "cotton bollworm",
+      "Helicoverpa armigera"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/HELIAR",
+      "https://ipm.ucanr.edu/agriculture/cotton/cotton-bollworm/",
+      "https://plantvillage.psu.edu/topics/cotton/infos"
+    ]
+  },
+  {
+    "id": "soybean_rust",
+    "crop": "soybean",
+    "name": "Asian soybean rust",
+    "pathogen": "Phakopsora pachyrhizi",
+    "kind": "fungal",
+    "symptoms": [
+      "Tiny tan to reddish-brown spots on the underside of leaves, usually starting on lower leaves",
+      "Pustules open to release powdery spores",
+      "Early leaf yellowing and drop, and smaller seeds"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 28,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant early-maturing or tolerant varieties and avoid late sowing",
+        "Scout from flowering, especially in warm humid weather",
+        "Destroy volunteer soybean and kudzu hosts",
+        "Observe a soybean-free period where local rules require it"
+      ],
+      "biological": [],
+      "chemical": [
+        "Triazole, strobilurin and SDHI fungicide mixtures at first sign or at R1 to R3, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "soybean rust",
+      "Phakopsora pachyrhizi"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PHAKPA",
+      "https://plantvillage.psu.edu/topics/soybean/infos"
+    ]
+  },
+  {
+    "id": "soybean_iron_chlorosis",
+    "crop": "soybean",
+    "name": "Soybean iron deficiency chlorosis",
+    "pathogen": "Iron unavailable in high-pH calcareous soils (not a pathogen)",
+    "kind": "nutrient",
+    "symptoms": [
+      "Yellow leaves with green veins on the youngest leaves",
+      "Patchy, stunted plants in low, wet and calcareous spots",
+      "Usually appears at V2-V3 in cool wet spells and may recover later"
+    ],
+    "favoured_by": {},
+    "remedies": {
+      "cultural": [
+        "Choose chlorosis-tolerant varieties first; this is the most effective step",
+        "Rotate with corn or small grains, or use an oat companion crop to lower soil nitrate and wetness",
+        "Improve drainage and avoid wet, compacted spots; use a higher seeding rate in problem fields",
+        "Test soil pH (above about 7.5) and carbonates to map prone areas"
+      ],
+      "biological": [],
+      "chemical": [
+        "Iron chelate (Fe-EDDHA) as a seed treatment or in-furrow at planting; foliar iron sprays give only short relief. Follow the local recommendation",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "iron chlorosis",
+      "iron deficiency chlorosis"
+    ],
+    "sources": [
+      "https://www.ag.ndsu.edu/news/newsreleases/2017/aug-21-2017/iron-deficiency-chlorosis-observed-in-soybean-fields",
+      "https://extension.msstate.edu/sites/default/files/document/2026-04/P4184_web.pdf"
+    ]
+  },
+  {
+    "id": "chickpea_fusarium_wilt",
+    "crop": "chickpea",
+    "name": "Chickpea Fusarium wilt",
+    "pathogen": "Fusarium oxysporum f. sp. ciceris",
+    "kind": "fungal",
+    "symptoms": [
+      "Drooping and yellowing of leaves, starting at the top, within weeks of sowing",
+      "Plants wilt and die in patches; dark brown streaks inside the stem",
+      "Roots look healthy outside but vascular tissue is dark"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant wilt-resistant varieties and sow at the recommended date, avoiding very warm soil",
+        "Rotate with cereals for at least 3-4 years",
+        "Use clean seed and treat it with a fungicide or biological agent",
+        "Avoid planting in infested fields"
+      ],
+      "biological": [
+        "Seed treatment with Trichoderma or Pseudomonas fluorescens"
+      ],
+      "chemical": [
+        "Seed treatment with a systemic fungicide (for example benzimidazole or carboxamide type) where registered",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "chickpea wilt",
+      "Fusarium oxysporum f. sp. ciceris"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/FUSAOX"
+    ]
+  },
+  {
+    "id": "chickpea_ascochyta_blight",
+    "crop": "chickpea",
+    "name": "Chickpea Ascochyta blight",
+    "pathogen": "Ascochyta rabiei (Didymella rabiei)",
+    "kind": "fungal",
+    "symptoms": [
+      "Brown, circular spots with dark margins on leaves and pods, with tiny black dots in rings",
+      "Stem lesions that girdle and break the stem",
+      "Patches of dead plants in cool, wet weather"
+    ],
+    "favoured_by": {
+      "temp_min_c": 10,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and use certified clean seed",
+        "Rotate with cereals for at least 3 years and bury residue",
+        "Avoid dense stands and late sowing in wet areas",
+        "Scout after rain from vegetative stage"
+      ],
+      "biological": [],
+      "chemical": [
+        "Seed treatment with a fungicide, plus foliar protectant fungicides such as chlorothalonil or a strobilurin/DMI mixture in wet weather; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "Ascochyta blight",
+      "Ascochyta rabiei"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/ASCORA"
+    ]
+  },
+  {
+    "id": "pigeon_pea_pod_borer",
+    "crop": "pigeon_pea",
+    "name": "Pigeon pea pod borer (Helicoverpa)",
+    "pathogen": "Helicoverpa armigera",
+    "kind": "pest",
+    "symptoms": [
+      "Round holes in pods and seeds eaten",
+      "Caterpillars feeding on flowers and buds",
+      "Frass on and around pods; flower and pod drop"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 32
+    },
+    "remedies": {
+      "cultural": [
+        "Intercrop with sorghum or maize and use pheromone traps for monitoring",
+        "Scout from flowering and use local thresholds; destroy residues after harvest",
+        "Choose determinate or early varieties that escape peak pressure"
+      ],
+      "biological": [
+        "Helicoverpa nuclear polyhedrosis virus (HaNPV) or Bacillus thuringiensis on young larvae",
+        "Neem seed kernel extract early; egg parasitoids such as Trichogramma"
+      ],
+      "chemical": [
+        "Selective insecticides (spinosyns, diamides, emamectin benzoate or indoxacarb type) at the threshold, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "pod borer",
+      "Helicoverpa armigera"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/HELIAR",
+      "https://plantvillage.psu.edu/topics/pigeon-pea/infos"
+    ]
+  },
+  {
+    "id": "groundnut_leaf_spot",
+    "crop": "groundnut",
+    "name": "Groundnut early and late leaf spot",
+    "pathogen": "Cercospora arachidicola and Nothopassalora personata (Phaeoisariopsis personata)",
+    "kind": "fungal",
+    "symptoms": [
+      "Brown to black circular spots on leaves, often with a yellow halo",
+      "Spots on the underside of leaves are dark in late leaf spot",
+      "Severe defoliation and weak pods and pegs"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate for at least 2 years and bury or remove crop residues",
+        "Plant resistant or tolerant varieties and avoid dense stands",
+        "Avoid very late planting; scout from about 30 days after sowing"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or sulfur, and DMI or strobilurin products, applied from about 30-40 days after sowing and rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "groundnut leaf spot",
+      "Cercospora arachidicola"
+    ],
+    "sources": [
+      "https://www.pestnet.org/fact_sheets/peanut_leaf_spots_036.htm"
+    ]
+  },
+  {
+    "id": "groundnut_aflatoxin",
+    "crop": "groundnut",
+    "name": "Groundnut aflatoxin contamination",
+    "pathogen": "Aspergillus flavus and A. parasiticus",
+    "kind": "fungal",
+    "symptoms": [
+      "Green-yellow mould on kernels and inside shells",
+      "Often invisible: contamination can be present in clean-looking kernels",
+      "Worst after drought and heat during pod fill and after wet, slow drying"
+    ],
+    "favoured_by": {
+      "temp_min_c": 28,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Irrigate or conserve soil moisture during pod fill; avoid pod and peg damage",
+        "Harvest at maturity, dry pods quickly to a safe moisture and store dry and clean",
+        "Sort out damaged and mouldy kernels and test lots before sale",
+        "Use clean, ventilated storage and pest control"
+      ],
+      "biological": [
+        "Atoxigenic Aspergillus flavus biocontrol products where registered"
+      ],
+      "chemical": []
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "aflatoxin",
+      "Aspergillus flavus"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/ASPEFL"
+    ]
+  },
+  {
+    "id": "mung_bean_yellow_mosaic",
+    "crop": "mung_bean",
+    "name": "Mungbean yellow mosaic disease",
+    "pathogen": "Mungbean yellow mosaic virus (Begomovirus), spread by whitefly",
+    "kind": "viral",
+    "symptoms": [
+      "Bright yellow patches that grow into yellow mosaic on young leaves",
+      "Plants stunted, with few small pods",
+      "Worst when infected young"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and sow at the recommended date, avoiding peak whitefly periods",
+        "Remove infected plants early and control weeds that host the virus",
+        "Use border crops and avoid planting next to infected urd or mung fields"
+      ],
+      "biological": [
+        "Conserve whitefly natural enemies; neem products against the vector"
+      ],
+      "chemical": [
+        "Insecticide against the whitefly vector, rotated between modes of action; there is no cure for infected plants",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "yellow mosaic",
+      "mungbean yellow mosaic virus"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/BEMITA"
+    ]
+  },
+  {
+    "id": "common_bean_angular_leaf_spot",
+    "crop": "common_bean",
+    "name": "Common bean angular leaf spot",
+    "pathogen": "Pseudocercospora griseola",
+    "kind": "fungal",
+    "symptoms": [
+      "Angular grey-brown spots bounded by leaf veins",
+      "Spots dry and drop out, leaving ragged holes",
+      "Dark spots on pods and brown pod lesions"
+    ],
+    "favoured_by": {
+      "temp_min_c": 16,
+      "temp_max_c": 28,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use clean seed and resistant varieties",
+        "Rotate for at least 2 years away from beans and bury residues",
+        "Avoid working in wet fields and overhead irrigation"
+      ],
+      "biological": [],
+      "chemical": [
+        "Protectant fungicides such as chlorothalonil or copper-based products at first symptoms; rotate modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "angular leaf spot",
+      "Pseudocercospora griseola"
+    ],
+    "sources": [
+      "https://www.pestnet.org/fact_sheets/bean_angular_leaf_spot_216.htm"
+    ]
+  },
+  {
+    "id": "mustard_rapeseed_alternaria_blight",
+    "crop": "mustard_rapeseed",
+    "name": "Mustard and rapeseed Alternaria blight",
+    "pathogen": "Alternaria brassicae and A. brassicicola",
+    "kind": "fungal",
+    "symptoms": [
+      "Dark brown to black spots with concentric rings on leaves and pods",
+      "Spots on pods cause shrivelled seed and shattering",
+      "Yellow halo around leaf spots; severe infection defoliates plants"
+    ],
+    "favoured_by": {
+      "temp_min_c": 12,
+      "temp_max_c": 27,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use certified clean seed and resistant or tolerant varieties",
+        "Sow at the recommended date and rotate with non-crucifers",
+        "Destroy crop debris and volunteers",
+        "Avoid late sowing, which exposes crops to humid weather"
+      ],
+      "biological": [
+        "Seed treatment with Trichoderma"
+      ],
+      "chemical": [
+        "Foliar protectant fungicides such as mancozeb or a strobilurin/DMI mixture at first symptoms, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "Alternaria blight",
+      "Alternaria brassicae"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/mustard/infos"
+    ]
+  },
+  {
+    "id": "sugarcane_red_rot",
+    "crop": "sugarcane",
+    "name": "Sugarcane red rot",
+    "pathogen": "Colletotrichum falcatum",
+    "kind": "fungal",
+    "symptoms": [
+      "Drying of the top leaves, with red patches with white cross-bands inside split stalks",
+      "Sour alcoholic smell from split stalks",
+      "Reddish spots on the leaf midrib"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 32,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant varieties and healthy seed cane from disease-free nurseries",
+        "Avoid ratooning infected fields and rotate with non-hosts such as rice or legumes",
+        "Rogue and burn infected clumps; drain waterlogged fields",
+        "Use heat or hot-water treatment of seed setts"
+      ],
+      "biological": [
+        "Trichoderma-based soil and sett treatments"
+      ],
+      "chemical": [
+        "Sett dip in a fungicide such as a carbendazim- or thiophanate-type product where permitted",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "red rot",
+      "sugarcane red rot",
+      "Colletotrichum falcatum"
+    ],
+    "sources": [
+      "https://plantvillage.psu.edu/topics/sugarcane/infos"
+    ]
+  },
+  {
+    "id": "onion_purple_blotch",
+    "crop": "onion",
+    "name": "Onion purple blotch",
+    "pathogen": "Alternaria porri",
+    "kind": "fungal",
+    "symptoms": [
+      "Small white sunken spots with purple centres that grow into zones with yellow halos",
+      "Leaves and flower stalks break at the lesions",
+      "Reduced bulb size and storage quality"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use clean seed or sets and rotate for 2-3 years away from onion and garlic",
+        "Avoid overhead irrigation and wide humid canopies",
+        "Control thrips, which wound leaves and help infection",
+        "Use balanced fertiliser, especially potassium and not excess nitrogen"
+      ],
+      "biological": [
+        "Trichoderma or Bacillus-based products used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as mancozeb or chlorothalonil; DMI or strobilurin mixtures, rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "purple blotch",
+      "Alternaria porri"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/onion-and-garlic/purple-blotch/",
+      "https://gd.eppo.int/taxon/ALTEPO",
+      "https://plantvillage.psu.edu/topics/onion/infos"
+    ]
+  },
+  {
+    "id": "onion_thrips",
+    "crop": "onion",
+    "name": "Onion thrips",
+    "pathogen": "Thrips tabaci",
+    "kind": "pest",
+    "symptoms": [
+      "Silvery-white streaks and flecks on leaves",
+      "Leaves twist, tip-burn and dry in heavy infestations",
+      "Small, slender yellowish insects in the leaf folds; smaller bulbs"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant on time and avoid next to older onions or other thrips hosts; remove crop debris",
+        "Overhead sprinkling for short periods can knock down numbers",
+        "Use reflective mulch and balanced nitrogen",
+        "Choose less susceptible varieties such as glossy-leaf types"
+      ],
+      "biological": [
+        "Conserve natural enemies such as predatory mites and anthocorid bugs",
+        "Entomopathogenic fungi (Beauveria, Metarhizium) or spinosyn-type bioinsecticides in organic systems"
+      ],
+      "chemical": [
+        "Selective insecticides (spinosyns, diamides or similar) when thresholds are met, rotated between modes of action; resistance is common",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "onion thrips",
+      "Thrips tabaci"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/onion-and-garlic/thrips/",
+      "https://gd.eppo.int/taxon/THRITB"
+    ]
+  },
+  {
+    "id": "cabbage_diamondback_moth",
+    "crop": "cabbage",
+    "name": "Cabbage diamondback moth",
+    "pathogen": "Plutella xylostella",
+    "kind": "pest",
+    "symptoms": [
+      "Small windows and holes in leaves from tiny green caterpillars",
+      "Larvae wriggle backwards when touched; leaves shredded in heavy outbreaks",
+      "Damage to heads and growing points in young plants"
+    ],
+    "favoured_by": {
+      "temp_min_c": 18,
+      "temp_max_c": 32,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Rotate with non-brassicas and destroy crop residues quickly after harvest",
+        "Use insect-proof netting on seedbeds and plant trap crops such as mustard",
+        "Avoid broad-spectrum insecticides so natural enemies survive",
+        "Sprinkler irrigation can reduce moth numbers"
+      ],
+      "biological": [
+        "Bacillus thuringiensis (Bt) sprays on young larvae",
+        "Parasitoids such as Diadegma and Cotesia where conserved",
+        "Neem products"
+      ],
+      "chemical": [
+        "Selective insecticides (diamides, spinosyns or emamectin benzoate), rotated between modes of action; diamondback moth resists many groups quickly",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "diamondback moth",
+      "Plutella xylostella"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/cole-crops/diamondback-moth/",
+      "https://gd.eppo.int/taxon/PLUTMA"
+    ]
+  },
+  {
+    "id": "cabbage_black_rot",
+    "crop": "cabbage",
+    "name": "Cabbage black rot",
+    "pathogen": "Xanthomonas campestris pv. campestris",
+    "kind": "bacterial",
+    "symptoms": [
+      "V-shaped yellow lesions on leaf margins with blackened veins",
+      "Rot spreads inward and the head rots; foul smell may follow",
+      "Black ring in the cut stem"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "temp_max_c": 32,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Use certified or hot-water-treated seed and clean transplants",
+        "Rotate for at least 2-3 years away from brassicas and control weed hosts",
+        "Avoid overhead irrigation and working wet plants",
+        "Remove and bury crop debris; control insects that wound plants"
+      ],
+      "biological": [],
+      "chemical": [
+        "Copper-based bactericides as a supplement; no chemical cures an infected head",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "black rot",
+      "Xanthomonas campestris pv. campestris"
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/cole-crops/black-rot/",
+      "https://gd.eppo.int/taxon/XANTCA"
+    ]
+  },
+  {
+    "id": "okra_yellow_vein_mosaic",
+    "crop": "okra",
+    "name": "Okra yellow vein mosaic",
+    "pathogen": "Okra yellow vein mosaic virus (Begomovirus), spread by whitefly",
+    "kind": "viral",
+    "symptoms": [
+      "Veins turn bright yellow, forming a network on the leaves",
+      "Whole leaves and fruits turn yellow-white",
+      "Stunted plants with small, hard, pale fruit"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant resistant or tolerant varieties and sow at the recommended time",
+        "Remove and destroy infected plants early; control weeds that host the virus",
+        "Use border crops and reflective mulches against whitefly"
+      ],
+      "biological": [
+        "Conserve whitefly natural enemies; neem products against the vector"
+      ],
+      "chemical": [
+        "Insecticide against the whitefly vector, rotated between modes of action; there is no cure for infected plants",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "yellow vein mosaic",
+      "okra yellow vein mosaic"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/OYVMV0",
+      "https://plantvillage.psu.edu/topics/okra/infos"
+    ]
+  },
+  {
+    "id": "mango_anthracnose",
+    "crop": "mango",
+    "name": "Mango anthracnose",
+    "pathogen": "Colletotrichum gloeosporioides complex",
+    "kind": "fungal",
+    "symptoms": [
+      "Black spots on blossoms and young fruit that cause blossom blight and fruit drop",
+      "Dark, sunken, circular spots on ripening fruit",
+      "Spots on young leaves and twigs"
+    ],
+    "favoured_by": {
+      "temp_min_c": 20,
+      "temp_max_c": 30,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Prune for airflow and remove dead twigs and fallen leaves",
+        "Avoid overhead irrigation at flowering and handle fruit gently at harvest",
+        "Use hot-water dip after harvest where recommended",
+        "Plant tolerant varieties and avoid heavy nitrogen"
+      ],
+      "biological": [
+        "Bacillus-based or Trichoderma-based biofungicides used preventively"
+      ],
+      "chemical": [
+        "Protectant fungicides such as copper-based products or mancozeb at flowering and fruit set; DMI or strobilurin fungicides rotated between modes of action",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "medium",
+    "classifier_labels": [
+      "mango anthracnose",
+      "Colletotrichum gloeosporioides"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/COLLGL",
+      "https://ipm.ucanr.edu/agriculture/mango/",
+      "https://plantvillage.psu.edu/topics/mango/infos"
+    ]
+  },
+  {
+    "id": "tea_blister_blight",
+    "crop": "tea",
+    "name": "Tea blister blight",
+    "pathogen": "Exobasidium vexans",
+    "kind": "fungal",
+    "symptoms": [
+      "Small, translucent spots on young leaves that grow into blister-like patches",
+      "Blisters turn white-powdery on the underside",
+      "Infected shoots and leaves are distorted and lose quality"
+    ],
+    "favoured_by": {
+      "temp_min_c": 15,
+      "temp_max_c": 25,
+      "humid": true,
+      "wet_leaves": true
+    },
+    "remedies": {
+      "cultural": [
+        "Shorten plucking rounds in wet weather and avoid heavy shade",
+        "Prune and open the canopy for airflow; plant tolerant clones",
+        "Remove infected shoots",
+        "Keep bushes well fed"
+      ],
+      "biological": [
+        "Biofungicides based on Bacillus or Trichoderma used as part of a programme"
+      ],
+      "chemical": [
+        "Copper-based or systemic fungicides (for example triazole or strobilurin groups) as locally recommended, observing the pre-harvest interval and plucking interval",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "blister blight",
+      "Exobasidium vexans"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/EXOBVE",
+      "https://plantvillage.psu.edu/topics/tea/infos"
+    ]
+  },
+  {
+    "id": "ginger_rhizome_rot",
+    "crop": "ginger",
+    "name": "Ginger soft rot and rhizome rot",
+    "pathogen": "Pythium myriotylum and other Pythium and Fusarium species",
+    "kind": "fungal",
+    "symptoms": [
+      "Yellowing and drooping of lower leaves, spreading upward",
+      "Watery, soft, brown rotting rhizomes with a foul smell",
+      "Plants wilt and fall over in wet soil"
+    ],
+    "favoured_by": {
+      "temp_min_c": 22,
+      "temp_max_c": 32,
+      "humid": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant disease-free seed rhizomes in well-drained raised beds on land not used for ginger for 3 years",
+        "Avoid waterlogging and overwatering; improve drainage",
+        "Remove infected clumps and treat the hole",
+        "Rotate with cereals or legumes"
+      ],
+      "biological": [
+        "Trichoderma or Pseudomonas fluorescens applied to seed rhizomes and soil"
+      ],
+      "chemical": [
+        "Seed rhizome treatment with a fungicide such as metalaxyl-type or copper-based product where registered",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "rhizome rot",
+      "soft rot",
+      "Pythium"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/PYTHMY",
+      "https://plantvillage.psu.edu/topics/ginger/infos"
+    ]
+  },
+  {
+    "id": "sweet_potato_weevil",
+    "crop": "sweet_potato",
+    "name": "Sweet potato weevil",
+    "pathogen": "Cylas formicarius",
+    "kind": "pest",
+    "symptoms": [
+      "Small holes and tunnels in roots, with dark, bitter-tasting flesh",
+      "Wilting vines with tunnels at the stem base",
+      "Adults are small, ant-like, metallic blue-black beetles"
+    ],
+    "favoured_by": {
+      "temp_min_c": 25,
+      "dry": true
+    },
+    "remedies": {
+      "cultural": [
+        "Plant clean cuttings and rotate away from sweet potato for 1-2 years",
+        "Hill soil over roots to close cracks; harvest promptly",
+        "Remove and destroy leftover roots and vines after harvest",
+        "Plant early, irrigate to prevent soil cracking"
+      ],
+      "biological": [
+        "Pheromone traps for monitoring and mass trapping",
+        "Entomopathogenic fungi (Beauveria, Metarhizium) or nematodes in soil"
+      ],
+      "chemical": [
+        "Insecticide dips or soil sprays, only where registered and carefully timed; follow the label",
+        "Always follow the local product label, check the product is registered for this crop, and respect the pre-harvest interval."
+      ]
+    },
+    "severity": "high",
+    "classifier_labels": [
+      "sweet potato weevil",
+      "Cylas formicarius"
+    ],
+    "sources": [
+      "https://gd.eppo.int/taxon/CYLAFO",
+      "https://plantvillage.psu.edu/topics/sweet-potato/infos"
+    ]
+  }
+]

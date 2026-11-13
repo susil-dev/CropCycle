@@ -1,0 +1,18 @@
+{
+  "intent": "WEATHER_FORECAST_GENERAL",
+  "built_at": "2026-11-12T00:34:09.494Z",
+  "generator": "scripts/evalpool-build-weather.ts",
+  "rows": 60,
+  "source": "Open-Meteo forecast API (CC BY 4.0)",
+  "rejected_modes": {
+    "A": 29,
+    "B": 31
+  },
+  "most_similar_prompts": {
+    "a": 3,
+    "b": 46,
+    "similarity": 0.7567567567567568
+  },
+  "validation_ok": true,
+  "warnings": 0
+}

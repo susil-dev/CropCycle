@@ -1,0 +1,15 @@
+{
+  "name": "WEATHER_FORECAST_GROWING_DEGREE_DAYS",
+  "description": "Query names a specific, resolvable location and asks how many growing degree days (GDD, thermal time or heat units) accumulate over a stated period, past, future or both, for a stated base temperature or crop. Example: \"How many growing degree days, base 10 C, will Des Moines accumulate over the next 14 days?\" or \"What is the GDD total since 1 May at Ludhiana for wheat?\" → WEATHER_FORECAST_GROWING_DEGREE_DAYS. Not: a temperature, rain or wind forecast with no accumulation (WEATHER_FORECAST_GENERAL). Not: the current temperature (WEATHER_CHECK_TEMPERATURE). Not: a question with no resolvable location.",
+  "spec": {
+    "comparatorCode": 0,
+    "toleranceBps": 0,
+    "scale": 0,
+    "questionKeys": [],
+    "questionTemplate": "",
+    "label": "",
+    "fusion": "",
+    "responseFormat": "",
+    "truthParams": ""
+  }
+}

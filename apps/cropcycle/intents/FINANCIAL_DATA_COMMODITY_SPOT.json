@@ -1,0 +1,15 @@
+{
+  "name": "FINANCIAL_DATA_COMMODITY_SPOT",
+  "description": "Query names a physical commodity (a grain, oilseed, soft, livestock, energy or metal) and asks for its current spot or front-month futures price with the unit, optionally with the change over a stated period. Example: \"What is the current price of wheat per bushel, and how has it moved over the last week?\" → FINANCIAL_DATA_COMMODITY_SPOT. Not: a single stock's share price or a crypto token price. Not: market capitalisation, company fundamentals or token data (FINANCIAL_DATA_GENERAL). Not: what a shopper pays for a retail product (LIVE_SHELF_PRICE_GENERAL). Not: a currency pair (FX_NOW_EUR, FX_NOW_CAD, FX_NOW_SEK).",
+  "spec": {
+    "comparatorCode": 0,
+    "toleranceBps": 0,
+    "scale": 0,
+    "questionKeys": [],
+    "questionTemplate": "",
+    "label": "",
+    "fusion": "",
+    "responseFormat": "",
+    "truthParams": ""
+  }
+}

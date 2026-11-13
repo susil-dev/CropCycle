@@ -1,0 +1,353 @@
+[
+  {
+    "id": "legume_before_cereal",
+    "previous": {
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "category": "cereal"
+    },
+    "effect": 12,
+    "reason": "Beans, peas, lentils, chickpea, groundnut and similar crops leave nitrogen in the soil and crop residue, so the cereal after them needs less fertiliser and usually yields more. The benefit is smaller on sandy soils and for wheat straight after soybean.",
+    "source": "https://bookstore.ksre.ksu.edu/pubs/L778.pdf"
+  },
+  {
+    "id": "legume_before_cotton",
+    "previous": {
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "category": "fibre"
+    },
+    "effect": 6,
+    "reason": "A legume crop before cotton leaves some nitrogen and breaks the pest and disease cycle, so cotton needs a little less fertiliser.",
+    "source": "https://cropwatch.unl.edu/giving-proper-nitrogen-credit-legumes-corn-and-milo-rotations"
+  },
+  {
+    "id": "legume_before_sugarcane",
+    "previous": {
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "category": "sugar"
+    },
+    "effect": 6,
+    "reason": "A legume crop or green manure before planting sugarcane leaves nitrogen and organic matter for the heavy-feeding cane crop.",
+    "source": "https://www.sare.org/publications/managing-cover-crops-profitably/"
+  },
+  {
+    "id": "legume_before_vegetable",
+    "previous": {
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "category": "vegetable"
+    },
+    "effect": 5,
+    "reason": "Leafy and fruiting vegetables are heavy nitrogen users; a legume before them leaves some nitrogen and loosens the soil.",
+    "source": "https://www.sare.org/publications/crop-rotation-on-organic-farms/"
+  },
+  {
+    "id": "cover_legume_before_maize",
+    "previous": {
+      "category": "cover",
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "id": "maize"
+    },
+    "effect": 6,
+    "reason": "A legume cover crop (sunn hemp, hairy vetch) ploughed in before maize adds organic matter and nitrogen on top of the usual legume benefit. Terminate it a few weeks before sowing so it does not tie up nitrogen or dry the seedbed.",
+    "source": "https://www.sare.org/publications/managing-cover-crops-profitably/"
+  },
+  {
+    "id": "cover_legume_before_cotton",
+    "previous": {
+      "category": "cover",
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "id": "cotton"
+    },
+    "effect": 5,
+    "reason": "A legume cover crop before cotton adds organic matter and some nitrogen and suppresses weeds, if terminated early enough.",
+    "source": "https://www.sare.org/publications/managing-cover-crops-profitably/"
+  },
+  {
+    "id": "cover_legume_before_vegetable",
+    "previous": {
+      "category": "cover",
+      "nitrogen_fixer": true
+    },
+    "next": {
+      "category": "vegetable"
+    },
+    "effect": 5,
+    "reason": "A legume cover crop ploughed in before heavy-feeding vegetables adds organic matter and nitrogen, and suppresses weeds and some soil pests.",
+    "source": "https://www.sare.org/publications/managing-cover-crops-profitably/"
+  },
+  {
+    "id": "oilseed_break_before_wheat",
+    "previous": {
+      "category": "oilseed"
+    },
+    "next": {
+      "id": "wheat"
+    },
+    "effect": 8,
+    "reason": "Mustard, rapeseed, sunflower and groundnut are not hosts of the wheat root diseases (such as take-all), so wheat after them is healthier and usually yields more than wheat after wheat. Gains are mostly for the first wheat crop after the break.",
+    "source": "https://doi.org/10.1071/CP14252"
+  },
+  {
+    "id": "cereal_before_potato",
+    "previous": {
+      "category": "cereal"
+    },
+    "next": {
+      "id": "potato"
+    },
+    "effect": 5,
+    "reason": "A cereal is not a host for the potato diseases and pests (late blight, scab, cyst nematode), so it works as a clean break before potato.",
+    "source": "https://ipm.ucanr.edu/agriculture/potato/"
+  },
+  {
+    "id": "deep_rooted_sunflower_after_vegetable",
+    "previous": {
+      "category": "vegetable"
+    },
+    "next": {
+      "id": "sunflower"
+    },
+    "effect": 5,
+    "reason": "Sunflower roots go deep and pull up water and nutrients that shallow-rooted vegetable crops left below their root zone, and they open up compacted layers.",
+    "source": "https://www.sare.org/publications/crop-rotation-on-organic-farms/"
+  },
+  {
+    "id": "deep_rooted_pigeon_pea_after_vegetable",
+    "previous": {
+      "category": "vegetable"
+    },
+    "next": {
+      "id": "pigeon_pea"
+    },
+    "effect": 5,
+    "reason": "Pigeon pea has a deep taproot that reaches nutrients and water below the shallow roots of vegetables, and it adds nitrogen.",
+    "source": "https://www.sare.org/publications/crop-rotation-on-organic-farms/"
+  },
+  {
+    "id": "rice_to_wheat_system",
+    "previous": {
+      "id": "rice"
+    },
+    "next": {
+      "id": "wheat"
+    },
+    "effect": 8,
+    "reason": "Rice then wheat is the main system on the Indo-Gangetic plain and works well when wheat is sown on time and rice straw is managed (zero-till seeding rather than burning). This offsets the cereal-after-cereal penalty but the system still wears soil health down over the years.",
+    "source": "https://www.nature.com/articles/s43016-022-00549-0"
+  },
+  {
+    "id": "wheat_to_rice_system",
+    "previous": {
+      "id": "wheat"
+    },
+    "next": {
+      "id": "rice"
+    },
+    "effect": 8,
+    "reason": "Wheat then rice completes the standard rice-wheat year. It works when the gap is managed (puddling or direct seeding on time) and wheat stubble is handled; it offsets the cereal-after-cereal penalty.",
+    "source": "https://www.cgiar.org/news-events/news/solving-south-asias-sustainability-issues-will-require-a-systems-approach-to-crop-management-2"
+  },
+  {
+    "id": "cereal_after_cereal",
+    "previous": {
+      "category": "cereal"
+    },
+    "next": {
+      "category": "cereal"
+    },
+    "effect": -8,
+    "reason": "A cereal after a cereal carries over root and leaf diseases, residue-borne pests and weeds, and removes the nitrogen benefit of a break crop. Yields usually drop a little each year.",
+    "source": "https://doi.org/10.1071/CP14252"
+  },
+  {
+    "id": "wheat_after_wheat",
+    "previous": {
+      "id": "wheat"
+    },
+    "next": {
+      "id": "wheat"
+    },
+    "effect": -10,
+    "reason": "Wheat after wheat builds up take-all root rot, tan spot and other residue-borne diseases, and yields fall.",
+    "source": "https://doi.org/10.1071/CP14252"
+  },
+  {
+    "id": "maize_after_maize",
+    "previous": {
+      "id": "maize"
+    },
+    "next": {
+      "id": "maize"
+    },
+    "effect": -8,
+    "reason": "Maize after maize has typically yielded about 10-15 percent less than maize after a legume, because of residue, disease carry-over and less available nitrogen.",
+    "source": "https://www.mdpi.com/2073-4395/9/10/567"
+  },
+  {
+    "id": "maize_before_wheat_head_blight",
+    "previous": {
+      "id": "maize"
+    },
+    "next": {
+      "id": "wheat"
+    },
+    "effect": -6,
+    "reason": "Maize residue carries the Fusarium fungus that causes wheat head blight and grain toxins, so wheat after maize has more disease than after soybean. Bury or remove residue and choose tolerant varieties.",
+    "source": "https://apsnet.org/publications/plantdisease/2000/January/Pages/84_1_71.aspx"
+  },
+  {
+    "id": "legume_after_legume",
+    "previous": {
+      "family": "Fabaceae"
+    },
+    "next": {
+      "family": "Fabaceae"
+    },
+    "effect": -12,
+    "reason": "Pulses and other legumes share root rots, wilts, nematodes and pod borers, so a legume after a legume gets more disease and needs a longer gap (3-4 years) between legume crops.",
+    "source": "https://bookstore.ksre.ksu.edu/pubs/L778.pdf"
+  },
+  {
+    "id": "groundnut_after_groundnut",
+    "previous": {
+      "id": "groundnut"
+    },
+    "next": {
+      "id": "groundnut"
+    },
+    "effect": -8,
+    "reason": "Groundnut leaf spots and soil-borne fungi survive on the crop's own residue, so groundnut after groundnut gets more leaf spot and pod rot.",
+    "source": "https://www.pestnet.org/fact_sheets/peanut_leaf_spots_036.htm"
+  },
+  {
+    "id": "solanaceae_after_solanaceae",
+    "previous": {
+      "family": "Solanaceae"
+    },
+    "next": {
+      "family": "Solanaceae"
+    },
+    "effect": -22,
+    "reason": "Tomato, potato and pepper share blights, bacterial wilt, Verticillium and Fusarium wilt, and nematodes that stay in the soil for years. A second Solanaceae crop gets much more disease; rotate away for 2-3 years.",
+    "source": "https://ipm.ucanr.edu/agriculture/tomato/verticillium-wilt/"
+  },
+  {
+    "id": "brassica_after_brassica",
+    "previous": {
+      "family": "Brassicaceae"
+    },
+    "next": {
+      "family": "Brassicaceae"
+    },
+    "effect": -20,
+    "reason": "Cabbage, mustard and rapeseed share clubroot, black rot, Sclerotinia and caterpillar pests; clubroot spores survive for many years in the soil.",
+    "source": "https://ipm.ucanr.edu/agriculture/cole-crops/clubroot/"
+  },
+  {
+    "id": "allium_after_allium",
+    "previous": {
+      "family": "Amaryllidaceae"
+    },
+    "next": {
+      "family": "Amaryllidaceae"
+    },
+    "effect": -18,
+    "reason": "Onion and garlic share white rot, basal rot and stem nematodes; white rot sclerotia survive for many years, so avoid onion crops for several years after an infected one.",
+    "source": "https://ipm.ucanr.edu/agriculture/onion-and-garlic/white-rot/"
+  },
+  {
+    "id": "cucurbit_after_cucurbit",
+    "previous": {
+      "family": "Cucurbitaceae"
+    },
+    "next": {
+      "family": "Cucurbitaceae"
+    },
+    "effect": -15,
+    "reason": "Squash, pumpkin and related crops share powdery mildew, wilt diseases, squash bugs and cucumber beetles that carry over in residue and soil.",
+    "source": "https://ipm.ucanr.edu/agriculture/squash/powdery-mildew/"
+  },
+  {
+    "id": "apiaceae_after_apiaceae",
+    "previous": {
+      "family": "Apiaceae"
+    },
+    "next": {
+      "family": "Apiaceae"
+    },
+    "effect": -12,
+    "reason": "Carrot after carrot gets more carrot rust fly, nematodes and leaf blights.",
+    "source": "https://ipm.ucanr.edu/agriculture/carrot/carrot-rust-fly/"
+  },
+  {
+    "id": "malvaceae_after_malvaceae",
+    "previous": {
+      "family": "Malvaceae"
+    },
+    "next": {
+      "family": "Malvaceae"
+    },
+    "effect": -15,
+    "reason": "Cotton and okra share Verticillium wilt, root-knot nematodes, whitefly and leaf curl virus, so one after the other builds pest pressure.",
+    "source": "https://ipm.ucanr.edu/agriculture/cotton/verticillium-wilt/"
+  },
+  {
+    "id": "asteraceae_after_asteraceae",
+    "previous": {
+      "family": "Asteraceae"
+    },
+    "next": {
+      "family": "Asteraceae"
+    },
+    "effect": -15,
+    "reason": "Sunflower after sunflower builds Sclerotinia, Verticillium wilt, downy mildew and broomrape in the soil.",
+    "source": "https://ipm.ucanr.edu/agriculture/sunflower/"
+  },
+  {
+    "id": "rosaceae_replant",
+    "previous": {
+      "family": "Rosaceae"
+    },
+    "next": {
+      "family": "Rosaceae"
+    },
+    "effect": -20,
+    "reason": "Replanting apple, peach, cherry or strawberry on land that just held a fruit tree or berry crop often gives weak, stunted young plants (replant disease). Rotate with a different crop family or fumigate or solarise as local advice allows.",
+    "source": "https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3334-sku-FS323E.pdf"
+  },
+  {
+    "id": "cassava_after_cassava",
+    "previous": {
+      "id": "cassava"
+    },
+    "next": {
+      "id": "cassava"
+    },
+    "effect": -10,
+    "reason": "Cassava after cassava mines the same soil nutrients and carries over root rots, mealybugs and viruses on volunteers and old stems. Cassava is described as an exhaustive crop that needs fertile soil or rotation.",
+    "source": "https://hort.purdue.edu/newcrop/duke_energy/Manihot_esculenta.html"
+  },
+  {
+    "id": "sweet_potato_after_sweet_potato",
+    "previous": {
+      "id": "sweet_potato"
+    },
+    "next": {
+      "id": "sweet_potato"
+    },
+    "effect": -12,
+    "reason": "Sweet potato weevil, nematodes and soil rots survive in leftover roots and vines, so sweet potato after sweet potato gets more damage.",
+    "source": "https://gd.eppo.int/taxon/CYLAFO"
+  }
+]

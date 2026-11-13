@@ -1,0 +1,91 @@
+// Testnet wallet helpers: make a burner key, mint test USDC, fund escrow, read balances.
+// Everything here is Ethereum Sepolia. Never put a mainnet key in .env.
+
+import { createPublicClient, createWalletClient, formatEther, http, parseAbi, parseUnits, formatUnits } from "viem";
+import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
+import { sepolia } from "viem/chains";
+import { config } from "./config.js";
+
+const usdcAbi = parseAbi([
+  "function mint(address to, uint256 amount)",
+  "function approve(address spender, uint256 amount) returns (bool)",
+  "function balanceOf(address owner) view returns (uint256)",
+]);
+const escrowAbi = parseAbi([
+  "function depositUSDC(uint256 amount)",
+  "function effectiveBalance(address agent) view returns (uint256)",
+  "function agentDebt(address agent) view returns (uint256)",
+]);
+
+const publicClient = createPublicClient({ chain: sepolia, transport: http(config.rpcUrl) });
+
+function walletClient() {
+  if (!config.privateKey) throw new Error("Set PRIVATE_KEY in .env first (npm run tg -- wallet new)");
+  const account = privateKeyToAccount(config.privateKey);
+  return createWalletClient({ account, chain: sepolia, transport: http(config.rpcUrl) });
+}
+
+export function newWallet() {
+  const key = generatePrivateKey();
+  const account = privateKeyToAccount(key);
+  console.log("New testnet burner wallet. Put this in .env (never reuse it on mainnet):\n");
+  console.log(`PRIVATE_KEY=${key}`);
+  console.log(`# address: ${account.address}`);
+  console.log("\nNext: get Sepolia ETH for gas from a faucet, then run: npm run tg -- wallet mint 10");
+}
+
+export async function walletStatus() {
+  const address = privateKeyToAccount(config.privateKey ?? missingKey()).address;
+  const [eth, usdc, escrow, debt] = await Promise.all([
+    publicClient.getBalance({ address }),
+    publicClient.readContract({ address: config.usdc, abi: usdcAbi, functionName: "balanceOf", args: [address] }),
+    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "effectiveBalance", args: [address] }),
+    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "agentDebt", args: [address] }),
+  ]);
+  console.log(`address          ${address}`);
+  console.log(`Sepolia ETH      ${formatEther(eth)}`);
+  console.log(`test USDC        ${formatUnits(usdc, 6)}   (pays x402 asks)`);
+  console.log(`escrow balance   ${formatUnits(escrow, 6)}   (pays escrow asks)`);
+  if (debt > 0n) console.log(`escrow debt      ${formatUnits(debt, 6)}   (delivery suspended until repaid)`);
+}
+
+// Anyone can mint the H2 test USDC.
+export async function mintUsdc(amount: string) {
+  const wallet = walletClient();
+  const hash = await wallet.writeContract({
+    address: config.usdc,
+    abi: usdcAbi,
+    functionName: "mint",
+    args: [wallet.account.address, parseUnits(amount, 6)],
+  });
+  console.log(`mint tx ${hash}`);
+  await publicClient.waitForTransactionReceipt({ hash });
+  console.log(`minted ${amount} test USDC`);
+}
+
+// approve + depositUSDC on the Diamond. After this, asks can pay by escrow.
+export async function depositEscrow(amount: string) {
+  const wallet = walletClient();
+  const value = parseUnits(amount, 6);
+  const approve = await wallet.writeContract({
+    address: config.usdc,
+    abi: usdcAbi,
+    functionName: "approve",
+    args: [config.diamond, value],
+  });
+  console.log(`approve tx ${approve}`);
+  await publicClient.waitForTransactionReceipt({ hash: approve });
+  const deposit = await wallet.writeContract({
+    address: config.diamond,
+    abi: escrowAbi,
+    functionName: "depositUSDC",
+    args: [value],
+  });
+  console.log(`deposit tx ${deposit}`);
+  await publicClient.waitForTransactionReceipt({ hash: deposit });
+  console.log(`deposited ${amount} USDC into escrow`);
+}
+
+function missingKey(): never {
+  throw new Error("Set PRIVATE_KEY in .env first (npm run tg -- wallet new)");
+}

@@ -1,0 +1,18 @@
+{
+  "intent": "STORM_ALERT_GENERAL",
+  "built_at": "2026-11-12T00:34:09.494Z",
+  "generator": "scripts/evalpool-build-weather.ts",
+  "rows": 60,
+  "source": "Open-Meteo forecast API (CC BY 4.0)",
+  "rejected_modes": {
+    "A": 25,
+    "B": 35
+  },
+  "most_similar_prompts": {
+    "a": 28,
+    "b": 55,
+    "similarity": 0.7475728155339806
+  },
+  "validation_ok": true,
+  "warnings": 0
+}

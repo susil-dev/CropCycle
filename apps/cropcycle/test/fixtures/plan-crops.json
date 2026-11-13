@@ -1,0 +1,734 @@
+[
+ {
+  "id": "wheat",
+  "name": "Wheat",
+  "scientific": "Triticum aestivum",
+  "category": "cereal",
+  "family": "Poaceae",
+  "temp_opt_min": 15,
+  "temp_opt_max": 23,
+  "temp_abs_min": 5,
+  "temp_abs_max": 27,
+  "rain_opt_min": 450,
+  "rain_opt_max": 900,
+  "rain_abs_min": 250,
+  "rain_abs_max": 1600,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 5.0,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "medium",
+   "heavy"
+  ],
+  "cycle_days_min": 110,
+  "cycle_days_max": 170,
+  "gdd_base_c": 0,
+  "gdd_to_maturity": 1800,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": true,
+  "drought_tolerance": "medium",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "high",
+  "intercrops": [
+   "chickpea",
+   "mustard"
+  ],
+  "key_pests": [
+   "aphid",
+   "armyworm",
+   "pink stem borer"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "barley",
+  "name": "Barley",
+  "scientific": "Hordeum vulgare",
+  "category": "cereal",
+  "family": "Poaceae",
+  "temp_opt_min": 15,
+  "temp_opt_max": 20,
+  "temp_abs_min": 2,
+  "temp_abs_max": 30,
+  "rain_opt_min": 400,
+  "rain_opt_max": 800,
+  "rain_abs_min": 200,
+  "rain_abs_max": 2000,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 5.0,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 150,
+  "gdd_base_c": 0,
+  "gdd_to_maturity": 1500,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": true,
+  "drought_tolerance": "high",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [
+   "chickpea"
+  ],
+  "key_pests": [
+   "aphid"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "mustard",
+  "name": "Indian mustard",
+  "scientific": "Brassica juncea",
+  "category": "oilseed",
+  "family": "Brassicaceae",
+  "temp_opt_min": 15,
+  "temp_opt_max": 25,
+  "temp_abs_min": 6,
+  "temp_abs_max": 32,
+  "rain_opt_min": 350,
+  "rain_opt_max": 800,
+  "rain_abs_min": 200,
+  "rain_abs_max": 1500,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 5.0,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 100,
+  "cycle_days_max": 150,
+  "gdd_base_c": 5,
+  "gdd_to_maturity": 1200,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": true,
+  "drought_tolerance": "high",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [
+   "chickpea"
+  ],
+  "key_pests": [
+   "mustard aphid",
+   "painted bug"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "chickpea",
+  "name": "Chickpea",
+  "scientific": "Cicer arietinum",
+  "category": "pulse",
+  "family": "Fabaceae",
+  "temp_opt_min": 15,
+  "temp_opt_max": 29,
+  "temp_abs_min": 7,
+  "temp_abs_max": 35,
+  "rain_opt_min": 400,
+  "rain_opt_max": 1000,
+  "rain_abs_min": 250,
+  "rain_abs_max": 1800,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 8.0,
+  "ph_abs_min": 5.0,
+  "ph_abs_max": 9.0,
+  "soil_textures": [
+   "light",
+   "medium",
+   "heavy"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 160,
+  "gdd_base_c": 5,
+  "gdd_to_maturity": 1300,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": true,
+  "drought_tolerance": "high",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [
+   "wheat",
+   "mustard"
+  ],
+  "key_pests": [
+   "pod borer",
+   "helicoverpa"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "potato",
+  "name": "Potato",
+  "scientific": "Solanum tuberosum",
+  "category": "root_tuber",
+  "family": "Solanaceae",
+  "temp_opt_min": 15,
+  "temp_opt_max": 22,
+  "temp_abs_min": 7,
+  "temp_abs_max": 30,
+  "rain_opt_min": 500,
+  "rain_opt_max": 800,
+  "rain_abs_min": 250,
+  "rain_abs_max": 2000,
+  "ph_opt_min": 5.0,
+  "ph_opt_max": 6.5,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 140,
+  "gdd_base_c": 7,
+  "gdd_to_maturity": 900,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": false,
+  "drought_tolerance": "low",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "high",
+  "intercrops": [],
+  "key_pests": [
+   "late blight",
+   "potato tuber moth",
+   "aphid"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "rice",
+  "name": "Rice",
+  "scientific": "Oryza sativa",
+  "category": "cereal",
+  "family": "Poaceae",
+  "temp_opt_min": 20,
+  "temp_opt_max": 30,
+  "temp_abs_min": 10,
+  "temp_abs_max": 36,
+  "rain_opt_min": 1500,
+  "rain_opt_max": 2000,
+  "rain_abs_min": 1000,
+  "rain_abs_max": 4000,
+  "ph_opt_min": 5.5,
+  "ph_opt_max": 7.0,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "heavy",
+   "medium"
+  ],
+  "cycle_days_min": 100,
+  "cycle_days_max": 150,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 1500,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": false,
+  "drought_tolerance": "low",
+  "waterlogging_tolerance": "high",
+  "ozone_sensitivity": "high",
+  "intercrops": [],
+  "key_pests": [
+   "brown planthopper",
+   "stem borer"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "maize",
+  "name": "Maize",
+  "scientific": "Zea mays",
+  "category": "cereal",
+  "family": "Poaceae",
+  "temp_opt_min": 18,
+  "temp_opt_max": 33,
+  "temp_abs_min": 10,
+  "temp_abs_max": 40,
+  "rain_opt_min": 500,
+  "rain_opt_max": 1200,
+  "rain_abs_min": 350,
+  "rain_abs_max": 1800,
+  "ph_opt_min": 5.5,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "medium",
+   "light",
+   "heavy"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 150,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 1400,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": false,
+  "drought_tolerance": "medium",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [
+   "common_bean",
+   "soybean",
+   "cowpea"
+  ],
+  "key_pests": [
+   "fall armyworm",
+   "stem borer"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "soybean",
+  "name": "Soybean",
+  "scientific": "Glycine max",
+  "category": "oilseed",
+  "family": "Fabaceae",
+  "temp_opt_min": 20,
+  "temp_opt_max": 33,
+  "temp_abs_min": 10,
+  "temp_abs_max": 38,
+  "rain_opt_min": 450,
+  "rain_opt_max": 1000,
+  "rain_abs_min": 350,
+  "rain_abs_max": 1800,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 7.0,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "medium",
+   "heavy"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 140,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 1300,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": false,
+  "drought_tolerance": "medium",
+  "waterlogging_tolerance": "medium",
+  "ozone_sensitivity": "high",
+  "intercrops": [
+   "maize"
+  ],
+  "key_pests": [
+   "soybean aphid",
+   "pod borer"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "common_bean",
+  "name": "Common bean",
+  "scientific": "Phaseolus vulgaris",
+  "category": "pulse",
+  "family": "Fabaceae",
+  "temp_opt_min": 16,
+  "temp_opt_max": 25,
+  "temp_abs_min": 7,
+  "temp_abs_max": 32,
+  "rain_opt_min": 400,
+  "rain_opt_max": 800,
+  "rain_abs_min": 250,
+  "rain_abs_max": 1500,
+  "ph_opt_min": 5.5,
+  "ph_opt_max": 7.0,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 70,
+  "cycle_days_max": 110,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 800,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": false,
+  "drought_tolerance": "low",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "high",
+  "intercrops": [
+   "maize"
+  ],
+  "key_pests": [
+   "bean fly",
+   "aphid"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "tomato",
+  "name": "Tomato",
+  "scientific": "Solanum lycopersicum",
+  "category": "vegetable",
+  "family": "Solanaceae",
+  "temp_opt_min": 20,
+  "temp_opt_max": 27,
+  "temp_abs_min": 7,
+  "temp_abs_max": 35,
+  "rain_opt_min": 400,
+  "rain_opt_max": 800,
+  "rain_abs_min": 300,
+  "rain_abs_max": 1800,
+  "ph_opt_min": 5.5,
+  "ph_opt_max": 7.0,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 90,
+  "cycle_days_max": 140,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 1200,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": false,
+  "drought_tolerance": "medium",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "high",
+  "intercrops": [],
+  "key_pests": [
+   "tuta absoluta",
+   "whitefly",
+   "late blight"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "cowpea",
+  "name": "Cowpea",
+  "scientific": "Vigna unguiculata",
+  "category": "pulse",
+  "family": "Fabaceae",
+  "temp_opt_min": 20,
+  "temp_opt_max": 32,
+  "temp_abs_min": 12,
+  "temp_abs_max": 38,
+  "rain_opt_min": 300,
+  "rain_opt_max": 700,
+  "rain_abs_min": 200,
+  "rain_abs_max": 1500,
+  "ph_opt_min": 5.5,
+  "ph_opt_max": 7.0,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 60,
+  "cycle_days_max": 90,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 900,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": false,
+  "drought_tolerance": "high",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [
+   "maize"
+  ],
+  "key_pests": [
+   "aphid",
+   "pod borer"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "radish",
+  "name": "Radish",
+  "scientific": "Raphanus sativus",
+  "category": "vegetable",
+  "family": "Brassicaceae",
+  "temp_opt_min": 10,
+  "temp_opt_max": 22,
+  "temp_abs_min": 3,
+  "temp_abs_max": 30,
+  "rain_opt_min": 100,
+  "rain_opt_max": 300,
+  "rain_abs_min": 60,
+  "rain_abs_max": 800,
+  "ph_opt_min": 6.0,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 5.0,
+  "ph_abs_max": 8.0,
+  "soil_textures": [
+   "light",
+   "medium"
+  ],
+  "cycle_days_min": 25,
+  "cycle_days_max": 60,
+  "gdd_base_c": 5,
+  "gdd_to_maturity": 450,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": false,
+  "frost_tolerant": true,
+  "drought_tolerance": "low",
+  "waterlogging_tolerance": "low",
+  "ozone_sensitivity": "medium",
+  "intercrops": [],
+  "key_pests": [
+   "aphid"
+  ],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "sunn_hemp",
+  "name": "Sunn hemp (cover)",
+  "scientific": "Crotalaria juncea",
+  "category": "cover",
+  "family": "Fabaceae",
+  "temp_opt_min": 20,
+  "temp_opt_max": 32,
+  "temp_abs_min": 12,
+  "temp_abs_max": 38,
+  "rain_opt_min": 200,
+  "rain_opt_max": 500,
+  "rain_abs_min": 120,
+  "rain_abs_max": 1500,
+  "ph_opt_min": 5.0,
+  "ph_opt_max": 7.5,
+  "ph_abs_min": 4.5,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "light",
+   "medium",
+   "heavy"
+  ],
+  "cycle_days_min": 45,
+  "cycle_days_max": 70,
+  "gdd_base_c": 10,
+  "gdd_to_maturity": 700,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": false,
+  "drought_tolerance": "high",
+  "waterlogging_tolerance": "medium",
+  "ozone_sensitivity": "medium",
+  "intercrops": [],
+  "key_pests": [],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ },
+ {
+  "id": "berseem",
+  "name": "Berseem clover (cover/forage)",
+  "scientific": "Trifolium alexandrinum",
+  "category": "cover",
+  "family": "Fabaceae",
+  "temp_opt_min": 12,
+  "temp_opt_max": 25,
+  "temp_abs_min": 4,
+  "temp_abs_max": 32,
+  "rain_opt_min": 150,
+  "rain_opt_max": 500,
+  "rain_abs_min": 80,
+  "rain_abs_max": 1200,
+  "ph_opt_min": 6.5,
+  "ph_opt_max": 8.0,
+  "ph_abs_min": 5.5,
+  "ph_abs_max": 8.5,
+  "soil_textures": [
+   "medium",
+   "heavy"
+  ],
+  "cycle_days_min": 50,
+  "cycle_days_max": 70,
+  "gdd_base_c": 4,
+  "gdd_to_maturity": 700,
+  "stages": [
+   {
+    "name": "emergence",
+    "gdd_fraction": 0,
+    "description": "germination and emergence"
+   }
+  ],
+  "nitrogen_fixer": true,
+  "frost_tolerant": true,
+  "drought_tolerance": "medium",
+  "waterlogging_tolerance": "medium",
+  "ozone_sensitivity": "medium",
+  "intercrops": [],
+  "key_pests": [],
+  "typical_yield_t_ha": 1,
+  "hs_code": "000000",
+  "shipping": "bagged_dry",
+  "shelf_life_days": 180,
+  "sources": [
+   "temporary test fixture: approximate FAO ECOCROP-style values"
+  ]
+ }
+]

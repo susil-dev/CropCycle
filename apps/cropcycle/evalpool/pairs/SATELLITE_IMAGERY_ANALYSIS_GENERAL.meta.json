@@ -1,0 +1,24 @@
+{
+  "intent": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+  "built_at": "2026-11-12T00:35:02.149Z",
+  "generator": "scripts/evalpool-build-satellite.ts",
+  "rows": 33,
+  "source": "ORNL DAAC MODIS web service, MOD13Q1 250m_16_days_NDVI",
+  "composites": [
+    "2026-08-29",
+    "2026-09-14",
+    "2026-09-30",
+    "2026-10-16"
+  ],
+  "rejected_modes": {
+    "A": 20,
+    "B": 13
+  },
+  "most_similar_prompts": {
+    "a": 20,
+    "b": 26,
+    "similarity": 0.7411444141689373
+  },
+  "validation_ok": true,
+  "warnings": 0
+}

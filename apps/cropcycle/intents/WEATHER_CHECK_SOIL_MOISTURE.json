@@ -1,0 +1,19 @@
+{
+  "name": "WEATHER_CHECK_SOIL_MOISTURE",
+  "description": "Query names a specific, resolvable city and asks for the CURRENT volumetric soil moisture there: the water held in the seed-zone layer of the soil (about 3 to 9 cm deep), as a fraction of soil volume. Example: \"How wet is the soil in Des Moines right now?\" or \"What is the current topsoil moisture in Nairobi?\" → WEATHER_CHECK_SOIL_MOISTURE. Not: air temperature (WEATHER_CHECK_TEMPERATURE). Not: soil temperature (WEATHER_CHECK_SOIL_TEMPERATURE). Not: whether it will rain, or any forecast for a future window (WEATHER_FORECAST_GENERAL). Not: a question with no resolvable location.",
+  "spec": {
+    "comparatorCode": 1,
+    "toleranceBps": 40,
+    "scale": 1000,
+    "questionKeys": [
+      "Des Moines",
+      "Nairobi",
+      "Ludhiana"
+    ],
+    "questionTemplate": "What is the current volumetric soil moisture at 3 to 9 cm depth in {key}, as a fraction of soil volume (m3/m3)?",
+    "label": "WEATHER_CHECK_SOIL_MOISTURE seed-zone soil moisture",
+    "fusion": "",
+    "responseFormat": "{\"fields\":[{\"name\":\"soil_moisture\",\"description\":\"Current volumetric soil moisture at 3 to 9 cm depth in {key}, as a fraction of soil volume (cubic metres of water per cubic metre of soil)\",\"type\":\"number\",\"unit\":\"fraction (0-1)\",\"range\":[0,1],\"scored\":true}]}",
+    "truthParams": "{}"
+  }
+}

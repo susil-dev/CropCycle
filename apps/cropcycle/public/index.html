@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropCycle</title>
+<style>
+  :root {
+    --bg: #f6f5ef; --panel: #ffffff; --ink: #1d2a1f; --muted: #5d6b60; --line: #dcdfd3;
+    --accent: #2f6b3a; --accent-ink: #ffffff; --soft: #e9f1e6;
+    --paid: #1f6f43; --fallback: #8a5a00; --bad: #a3271f; --cache: #33568f;
+    --watch: #8a5a00; --warning: #b0480f; --severe: #a3271f; --info: #33568f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a15; --panel: #1c241d; --ink: #e6ece4; --muted: #9aa89c; --line: #2f3a31;
+      --accent: #7fc48a; --accent-ink: #0f1711; --soft: #223024;
+      --paid: #7fd3a0; --fallback: #e2b458; --bad: #ef8a80; --cache: #94b4e8;
+      --watch: #e2b458; --warning: #f0975a; --severe: #ef8a80; --info: #94b4e8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  #status { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #status b { color: var(--ink); font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .banner { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; }
+  .farms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .farm { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  .farm[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .farm small { display: block; color: var(--muted); }
+  nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; overflow-x: auto; }
+  nav.tabs button { border: 0; background: none; padding: 8px 12px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  h3 { font-size: 14px; margin: 14px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  button.act { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 7px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.act:disabled { opacity: 0.55; cursor: progress; }
+  button.ghost { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); max-width: 100%; }
+  label { font-size: 13px; color: var(--muted); display: inline-flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .paid { color: var(--paid); } .fallback { color: var(--fallback); } .cache { color: var(--cache); } .unavailable, .untrusted { color: var(--bad); }
+  .lvl-info { color: var(--info); } .lvl-watch { color: var(--watch); } .lvl-warning { color: var(--warning); } .lvl-severe { color: var(--severe); }
+  .v-sell { color: var(--paid); } .v-consider { color: var(--fallback); } .v-avoid { color: var(--bad); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; min-width: 60px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  details { margin: 4px 0; } summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  ul.tight { margin: 4px 0; padding-left: 18px; } ul.tight li { margin: 2px 0; }
+  .muted { color: var(--muted); } .err { color: var(--bad); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; word-break: break-all; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .kv div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  .kv b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; } .kv span { font-size: 12px; color: var(--muted); }
+  img.photo { max-width: 160px; max-height: 120px; border-radius: 6px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>CropCycle</h1>
+  <span class="sub">Plan, monitor and sell a crop with intelligence bought from Telegraph</span>
+  <div id="status">loading…</div>
+</header>
+<main>
+  <div id="banner"></div>
+  <div class="farms" id="farms"></div>
+  <details id="addFarm">
+    <summary>Add a farm</summary>
+    <section class="panel">
+      <form id="farmForm" class="row">
+        <label>Name <input name="name" required maxlength="80"></label>
+        <label>Place (sent to Telegraph) <input name="location" placeholder="Nakuru, Kenya" required></label>
+        <label>Latitude <input name="lat" type="number" step="any" min="-90" max="90" required style="width:110px"></label>
+        <label>Longitude <input name="lon" type="number" step="any" min="-180" max="180" required style="width:110px"></label>
+        <label>Country <input name="country" placeholder="KE" pattern="[A-Za-z]{2}" required style="width:70px"></label>
+        <label>Currency <input name="currency" placeholder="KES" pattern="[A-Za-z]{3}" required style="width:80px"></label>
+        <label>Area (ha) <input name="area_ha" type="number" step="any" min="0.01" value="1" style="width:90px"></label>
+        <label>Export port <input name="port" placeholder="Mombasa" style="width:130px"></label>
+        <label>Previous crop <select name="previous_crop" class="cropSelect"><option value="">none</option></select></label>
+        <label>Water <select name="irrigated"><option value="">not known</option><option value="yes">irrigated</option><option value="no">rain-fed</option></select></label>
+        <button class="act">Add farm</button>
+      </form>
+      <p class="muted" style="margin:8px 0 0">Requests on Telegraph are public. Use a place name, not a personal address.</p>
+    </section>
+  </details>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="plan" aria-selected="true">1. Plan</button>
+    <button role="tab" data-tab="monitor" aria-selected="false">2. Monitor</button>
+    <button role="tab" data-tab="sell" aria-selected="false">3. Sell</button>
+    <button role="tab" data-tab="ledger" aria-selected="false">Requests and receipts</button>
+  </nav>
+  <div id="view"><p class="muted">Loading…</p></div>
+</main>
+
+<script>
+// All text from the server (which includes miners' answers) is escaped before
+// it is put in the page.
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (s) => document.querySelector(s);
+const num = (v, d = 2) => (v == null || Number.isNaN(Number(v)) ? "–" : Number(v).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 }));
+const usd = (v) => (v == null ? "–" : "$" + Number(v).toFixed(4).replace(/0{1,2}$/, ""));
+const state = { farms: [], farmId: Number(localStorageGet("farm")) || null, tab: localStorageGet("tab") || "plan", detail: null, crops: [], status: null };
+
+function localStorageGet(k) { try { return localStorage.getItem("cc." + k); } catch { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem("cc." + k, v); } catch {} }
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const body = await res.json().catch(() => ({ error: "bad response" }));
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body;
+}
+const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+
+async function loadStatus() {
+  try {
+    const s = (state.status = await api("/api/status"));
+    const paid = s.totals.find((t) => t.mode === "paid");
+    const w = s.wallet;
+    $("#status").innerHTML =
+      `<span>Node <b>${esc(s.node.replace(/^https?:\/\//, ""))}</b></span>` +
+      `<span>Epoch <b>${esc(s.epoch?.current_epoch ?? "?")}</b></span>` +
+      `<span>Wallet <b class="mono">${w ? esc(w.address.slice(0, 8)) + "…" : "none"}</b>${w ? ` · ${num(w.usdc)} USDC · ${num(w.escrow)} escrow` : ""}</span>` +
+      `<span>Paid asks <b>${paid ? paid.n : 0}</b> (${usd(paid ? paid.usd : 0)})</span>`;
+    const p = s.paying;
+    const unfunded = w && w.usdc === 0 && w.escrow === 0;
+    $("#banner").innerHTML = !p.canPay || unfunded
+      ? `<div class="banner"><b>Running on free fallbacks.</b> ${esc(!p.canPay ? p.reason : "The wallet has no test USDC or escrow balance")}. Every request is still quoted on Telegraph for free, and the values come from public APIs, labelled as fallbacks. To pay Telegraph, send the wallet a little Sepolia ETH for gas, then run <code>npm run cc -- wallet mint 10</code>; the same buttons then pay (within a minute, no restart needed).</div>`
+      : "";
+  } catch (e) { $("#status").textContent = "status unavailable: " + e.message; }
+}
+
+async function loadFarms() {
+  state.farms = await api("/api/farms");
+  if (!state.farms.some((f) => f.id === state.farmId)) state.farmId = state.farms[0]?.id ?? null;
+  $("#farms").innerHTML = state.farms.length
+    ? state.farms.map((f) => `<button class="farm" data-id="${f.id}" aria-pressed="${f.id === state.farmId}"><b>${esc(f.name)}</b><small>${esc(f.location)} · ${num(f.area_ha)} ha${f.irrigated === true ? " · irrigated" : f.irrigated === false ? " · rain-fed" : ""}${f.current_crop ? ` · ${esc(f.current_crop)} since ${esc(f.sown_on)}` : ""}</small></button>`).join("")
+    : `<p class="muted">No farms yet. Add one below, or run <code>npm run cc -- farm demo</code>.</p>`;
+  if (!state.farms.length) $("#addFarm").open = true;
+}
+
+async function loadDetail() {
+  state.detail = state.farmId ? await api("/api/farms/" + state.farmId) : null;
+  render();
+}
+
+function sourceTag(b) {
+  if (b.mode === "paid") return `<span class="tag ${b.trusted ? "paid" : "untrusted"}">${b.trusted ? "Telegraph, paid" : "Telegraph, paid, not trusted"}</span>`;
+  if (b.mode === "cache") return `<span class="tag cache">Telegraph, reused</span>`;
+  if (b.mode === "fallback") return `<span class="tag fallback">Fallback: ${esc(b.provider || "public API")}</span>`;
+  return `<span class="tag unavailable">Unavailable</span>`;
+}
+
+function evidenceTable(ev, cost) {
+  if (!ev?.length) return "";
+  return `<details><summary>Evidence: ${ev.length} data points, ${usd(cost)} paid to Telegraph</summary><div class="scroll"><table>
+    <tr><th>#</th><th>Intent</th><th>Source</th><th>Miner</th><th class="num">Cost</th><th>Receipt</th><th>Note</th></tr>
+    ${ev.map((b) => `<tr><td>${b.ask_id}</td><td class="mono">${esc(b.intent)}</td><td>${sourceTag(b)}</td><td>${esc(b.miner_name || b.miner_id || "")}</td><td class="num">${usd(b.cost_usd)}${b.quote_usd != null && !b.cost_usd ? `<br><span class="muted">quoted ${usd(b.quote_usd)}</span>` : ""}</td><td class="mono">${esc(b.receipt_hash ? b.receipt_hash.slice(0, 14) + "…" : "")}</td><td class="muted">${esc(b.note || "")}</td></tr>`).join("")}
+  </table></div></details>`;
+}
+
+const list = (items) => (items?.length ? `<ul class="tight">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "");
+
+function candidateRows(cs) {
+  return cs.map((c) => `<tr>
+    <td><b>${esc(c.name)}</b><details><summary>why</summary><ul class="tight">${c.factors.map((f) => `<li><b>${esc(f.factor)}</b> ${num(f.score * 100, 0)}% (weight ${num(f.weight, 2)}): ${esc(f.why)}</li>`).join("")}</ul></details></td>
+    <td class="num">${num(c.score, 0)}<div class="bar"><i style="width:${Math.max(0, Math.min(100, c.score))}%"></i></div></td>
+    <td>${esc(c.sow_window)}</td><td>${esc(c.expected_harvest)}</td>
+    <td>${c.risks.length ? list(c.risks) : '<span class="muted">none flagged</span>'}</td>
+    <td>${c.role === "main" ? `<button class="ghost" data-sow="${esc(c.crop)}">Sow this</button>` : ""}</td></tr>`).join("");
+}
+
+function viewPlan(d) {
+  const r = d.plan;
+  let h = `<section class="panel"><div class="row"><h2 style="margin:0">Crop plan for ${esc(d.farm.name)}</h2>
+    <label>Season starts <input type="date" id="seasonStart"></label>
+    <button class="act" data-run="plan">${r ? "Re-run plan" : "Run plan"}</button><span id="msg" class="muted"></span></div>`;
+  if (!r) return h + `<p class="muted">No plan yet. Running it gathers the forecast, storm risk, air quality, satellite findings, soil, season normals and pest news, then scores every crop in the rule database.</p></section>`;
+  h += `<p>${esc(r.summary)}</p><p class="muted">Generated ${esc(r.generated_at)}</p>`;
+  if (r.alerts?.length) h += `<h3>Alerts</h3>${list(r.alerts)}`;
+  h += `<h3>Main crops</h3><div class="scroll"><table><tr><th>Crop</th><th class="num">Score</th><th>Sow</th><th>Harvest</th><th>Risks</th><th></th></tr>${candidateRows(r.main)}</table></div>`;
+  if (r.intermediary?.length) h += `<h3>Intermediary crops (with or between the top crop)</h3><div class="scroll"><table><tr><th>Crop</th><th class="num">Score</th><th>Sow</th><th>Harvest</th><th>Risks</th><th></th></tr>${candidateRows(r.intermediary)}</table></div>`;
+  if (r.rejected?.length) h += `<details><summary>${r.rejected.length} crops ruled out</summary><ul class="tight">${r.rejected.map((x) => `<li><b>${esc(x.crop)}</b>: ${esc(x.why)}</li>`).join("")}</ul></details>`;
+  h += `<details><summary>Conditions the plan was scored against</summary><pre class="mono scroll">${esc(JSON.stringify(r.conditions, null, 1))}</pre></details>`;
+  h += `<h3>Assumptions</h3>${list(r.assumptions)}${evidenceTable(r.evidence, r.cost_usd)}</section>`;
+  return h;
+}
+
+function viewMonitor(d) {
+  const r = d.daily, f = d.farm;
+  let h = `<section class="panel"><div class="row"><h2 style="margin:0">Daily record</h2><button class="act" data-run="daily">Run today's check</button><span id="msg" class="muted"></span></div>`;
+  h += `<p class="muted">${f.current_crop ? `In the ground: <b>${esc(f.current_crop)}</b>, sown ${esc(f.sown_on)}.` : "Nothing is recorded as sown. Pick a crop on the Plan tab (Sow this) to track its growth stage."} The server runs this check once a day for every farm.</p>`;
+  if (r) {
+    const s = r.crop_stage;
+    if (s) h += `<div class="kv"><div><b>${esc(s.stage)}</b><span>growth stage (from degree days)</span></div><div><b>${num(s.gdd_accumulated, 0)} / ${num(s.gdd_to_maturity, 0)}</b><span>degree days to maturity</span></div><div><b>day ${num(s.days_since_sowing, 0)}</b><span>since sowing</span></div><div><b>${esc(s.est_harvest || "–")}</b><span>estimated harvest</span></div></div>`;
+    h += `<h3>${esc(r.date)}</h3><div class="kv">${[["Weather", r.weather], ["Storm", r.storm], ["Air", r.air]].map(([k, o]) => Object.entries(o || {}).filter(([, v]) => v != null && typeof v !== "object").slice(0, 6).map(([n, v]) => `<div><b>${esc(typeof v === "number" ? num(v, 1) : v)}</b><span>${esc(k)}: ${esc(n)}</span></div>`).join("")).join("")}</div>`;
+    h += `<h3>Alerts today</h3>${r.alerts.length ? `<ul class="tight">${r.alerts.map((a) => `<li><span class="tag lvl-${esc(a.level)}">${esc(a.level)}</span> <b>${esc(a.kind)}</b>: ${esc(a.message)} <span class="muted">Do: ${esc(a.action)}</span></li>`).join("")}</ul>` : '<p class="muted">None.</p>'}`;
+    h += evidenceTable(r.evidence, r.cost_usd);
+  }
+  h += `</section><section class="panel"><h2>Crop photo check</h2><div class="row">
+    <label>Photo of a leaf <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label>
+    <label>or image URL <input id="photoUrl" placeholder="https://…" style="width:240px"></label>
+    <label>Crop <select id="photoCrop" class="cropSelect"><option value="">farm's crop / unknown</option></select></label>
+    <button class="act" data-run="photo">Analyse</button><span id="msg2" class="muted"></span></div>`;
+  for (const p of d.photos || []) {
+    const b = p.body, src = /^https:/.test(b.image) ? b.image : "/uploads/" + String(b.image).split("/").pop();
+    h += `<div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap"><img class="photo" src="${esc(src)}" alt="crop photo" loading="lazy"><div style="flex:1;min-width:240px">
+      <b>${b.healthy === true ? "Looks healthy" : b.healthy === false ? esc(b.diagnoses[0]?.name || b.diagnoses[0]?.label || "Problem found") : "No confident diagnosis"}</b> <span class="muted">· ${esc(b.provider)} · ${esc(p.at)}</span>
+      ${b.diagnoses?.length ? `<ul class="tight">${b.diagnoses.slice(0, 3).map((x) => `<li>${num(x.confidence * 100, 0)}% ${esc(x.name || x.label)}</li>`).join("")}</ul>` : ""}
+      ${b.remedies ? `<details open><summary>Remedies</summary>${["cultural", "biological", "chemical"].map((k) => (b.remedies[k]?.length ? `<b>${k}</b>${list(b.remedies[k])}` : "")).join("")}</details>` : ""}
+      ${b.notes?.length ? `<details><summary>Notes</summary>${list(b.notes)}</details>` : ""}</div></div>`;
+  }
+  h += `</section>`;
+  if (d.weather_log?.length) h += `<section class="panel"><h2>Weather log</h2><div class="scroll"><table><tr><th>Date</th><th class="num">Temp °C</th><th class="num">Max</th><th class="num">Min</th><th class="num">Rain mm</th><th class="num">Wind km/h</th><th>Storm</th><th class="num">AQI</th><th class="num">Degree days</th></tr>${d.weather_log.map((w) => `<tr><td>${esc(w.date)}</td><td class="num">${num(w.temp_c, 1)}</td><td class="num">${num(w.temp_max_c, 1)}</td><td class="num">${num(w.temp_min_c, 1)}</td><td class="num">${num(w.precip_mm, 1)}</td><td class="num">${num(w.wind_kmh, 0)}</td><td>${esc(w.storm_level || "")}</td><td class="num">${num(w.aqi, 0)}</td><td class="num">${num(w.gdd, 1)}</td></tr>`).join("")}</table></div></section>`;
+  if (d.alerts?.length) h += `<section class="panel"><h2>Alert history</h2><ul class="tight">${d.alerts.map((a) => `<li><span class="muted">${esc(a.at)}</span> <span class="tag lvl-${esc(a.level)}">${esc(a.level)}</span> <b>${esc(a.kind)}</b>: ${esc(a.message)}</li>`).join("")}</ul></section>`;
+  return h;
+}
+
+function viewSell(d) {
+  const r = d.sell, f = d.farm;
+  let h = `<section class="panel"><div class="row"><h2 style="margin:0">Where to sell</h2>
+    <label>Crop <select id="sellCrop" class="cropSelect"></select></label>
+    <label>Quantity (kg) <input id="sellQty" type="number" min="1" step="any" value="${r ? r.quantity_kg : 20000}" style="width:120px"></label>
+    <button class="act" data-run="sell">Find markets</button><span id="msg" class="muted"></span></div>`;
+  if (!r) return h + `<p class="muted">For each export market this finds the price there, converts currencies, subtracts freight and handling, checks port congestion and delay risk against shelf life, and ranks markets by what reaches the farmer.</p></section>`;
+  h += `<p><b>${esc(r.recommendation)}</b></p><p class="muted">${num(r.quantity_kg, 0)} kg of ${esc(r.crop)} · at home: ${r.domestic.price_per_kg_farm_ccy == null ? "price unknown" : num(r.domestic.price_per_kg_farm_ccy) + " " + esc(f.currency) + "/kg"} (${esc(r.domestic.note)}) · generated ${esc(r.generated_at)}</p>
+    <div class="scroll"><table><tr><th>Market</th><th>Verdict</th><th class="num">Price $/kg</th><th class="num">Haul to port $/kg</th><th class="num">Ocean freight $/kg</th><th class="num">Transit days</th><th>Port</th><th class="num">Net ${esc(f.currency)}/kg</th><th class="num">Total ${esc(f.currency)}</th></tr>
+    ${r.options.map((o) => `<tr><td><b>${esc(o.name)}</b><br><span class="muted">${esc(o.port)}</span><details><summary>why</summary>${list(o.why)}${o.requirements?.length ? `<b>Entry requirements</b>${list(o.requirements)}` : ""}</details></td>
+      <td><span class="tag v-${esc(o.verdict)}">${esc(o.verdict)}</span></td><td class="num">${num(o.price_per_kg_usd, 3)}${o.price_basis === "benchmark_fob" ? '<br><span class="muted">world benchmark</span>' : o.price_basis === "destination" ? '<br><span class="muted">local quote</span>' : ""}</td><td class="num">${num(o.inland_per_kg_usd, 3)}</td><td class="num">${num(o.freight_per_kg_usd, 3)}${o.price_basis === "benchmark_fob" ? '<br><span class="muted">paid by buyer</span>' : ""}</td><td class="num">${num(o.transit_days, 0)}</td>
+      <td>${esc(o.congestion ?? "–")}${o.port_wait_hours != null ? `<br><span class="muted">${num(o.port_wait_hours, 0)} h wait</span>` : ""}${o.shelf_life_ok === false ? '<br><span class="err">exceeds shelf life</span>' : ""}</td>
+      <td class="num">${num(o.netback_per_kg_farm_ccy)}</td><td class="num">${num(o.total_netback_farm_ccy, 0)}</td></tr>`).join("")}</table></div>
+    <h3>Assumptions</h3>${list(r.assumptions)}${evidenceTable(r.evidence, r.cost_usd)}</section>`;
+  return h;
+}
+
+async function viewLedger() {
+  const rows = await api("/api/ledger?limit=200" + (state.farmId ? "&farm=" + state.farmId : ""));
+  const t = { paid: 0, cache: 0, fallback: 0, unavailable: 0 };
+  let spent = 0;
+  for (const r of rows) { t[r.mode]++; spent += r.cost_usd; }
+  return `<section class="panel"><h2>Requests and receipts</h2>
+    <p class="muted">Every request this farm's agent made, newest first. A paid row can be checked on the node: the signal link returns the data behind the call, and the receipt hash identifies the billed delivery.</p>
+    <div class="kv"><div><b>${t.paid}</b><span>paid Telegraph asks</span></div><div><b>${usd(spent)}</b><span>spent</span></div><div><b>${t.cache}</b><span>reused paid answers</span></div><div><b>${t.fallback}</b><span>fallbacks to public APIs</span></div><div><b>${t.unavailable}</b><span>unavailable</span></div></div>
+    <div class="scroll" style="margin-top:10px"><table><tr><th>#</th><th>Time (UTC)</th><th>Stage</th><th>Intent and params</th><th>Source</th><th class="num">Cost</th><th>Receipt / signal</th><th>Note</th></tr>
+    ${rows.map((r) => `<tr><td>${r.id}</td><td class="muted">${esc(r.at.replace("T", " ").replace("Z", ""))}</td><td>${esc(r.stage)}</td>
+      <td><span class="mono">${esc(r.intent)}</span><details><summary>params and answer</summary><pre class="mono">${esc(JSON.stringify({ params: r.params, value: r.value, field_status: r.field_status }, null, 1))}</pre></details></td>
+      <td>${sourceTag(r)}${r.miner_name ? `<br><span class="muted">${esc(r.miner_name)}</span>` : ""}</td>
+      <td class="num">${usd(r.cost_usd)}${r.quote_usd != null && !r.cost_usd ? `<br><span class="muted">quoted ${usd(r.quote_usd)}</span>` : ""}</td>
+      <td class="mono">${r.receipt_hash ? esc(r.receipt_hash.slice(0, 18)) + "…" : ""}${r.signal_hash ? `<br><a href="/api/signal/${esc(r.signal_hash)}" target="_blank" rel="noopener">signal</a>` : ""}${r.epoch_id != null ? `<br><span class="muted">epoch ${esc(r.epoch_id)} · ${esc(r.rail || "")}</span>` : ""}</td>
+      <td class="muted">${esc(r.note || "")}</td></tr>`).join("") || '<tr><td colspan="8" class="muted">No requests yet.</td></tr>'}</table></div></section>`;
+}
+
+async function render() {
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
+  const d = state.detail, v = $("#view");
+  if (!d) { v.innerHTML = '<p class="muted">Add a farm to begin.</p>'; return; }
+  try {
+    v.innerHTML = state.tab === "plan" ? viewPlan(d) : state.tab === "monitor" ? viewMonitor(d) : state.tab === "sell" ? viewSell(d) : await viewLedger();
+  } catch (e) { v.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  fillCropSelects();
+  const sc = $("#sellCrop");
+  if (sc) sc.value = d.sell?.crop || d.farm.current_crop || d.plan?.main?.[0]?.crop || sc.value;
+}
+
+function fillCropSelects() {
+  document.querySelectorAll("select.cropSelect").forEach((s) => {
+    if (s.dataset.filled) return;
+    s.dataset.filled = "1";
+    s.insertAdjacentHTML("beforeend", state.crops.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join(""));
+  });
+}
+
+async function run(kind, btn) {
+  const id = state.farmId, msg = $(kind === "photo" ? "#msg2" : "#msg");
+  btn.disabled = true;
+  if (msg) { msg.className = "muted"; msg.textContent = "Working: asking Telegraph and checking each answer…"; }
+  try {
+    if (kind === "plan") await post(`/api/farms/${id}/plan`, { season_start: $("#seasonStart")?.value || undefined });
+    else if (kind === "daily") await post(`/api/farms/${id}/daily`);
+    else if (kind === "sell") await post(`/api/farms/${id}/sell`, { crop: $("#sellCrop").value, quantity_kg: Number($("#sellQty").value) });
+    else if (kind === "photo") {
+      const file = $("#photoFile").files[0], url = $("#photoUrl").value.trim(), crop = $("#photoCrop").value;
+      const q = crop ? "?crop=" + encodeURIComponent(crop) : "";
+      if (file) await api(`/api/farms/${id}/photo${q}`, { method: "POST", headers: { "Content-Type": file.type }, body: file });
+      else if (url) await post(`/api/farms/${id}/photo${q}`, { image_url: url });
+      else throw new Error("choose a photo or paste an https image URL");
+    }
+    await Promise.all([loadDetail(), loadStatus(), loadFarms()]);
+  } catch (e) {
+    if (msg) { msg.className = "err"; msg.textContent = e.message; }
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener("click", async (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.tab) { state.tab = t.dataset.tab; localStorageSet("tab", state.tab); render(); }
+  else if (t.classList.contains("farm")) { state.farmId = Number(t.dataset.id); localStorageSet("farm", state.farmId); await loadFarms(); await loadDetail(); }
+  else if (t.dataset.run) run(t.dataset.run, t);
+  else if (t.dataset.sow) {
+    if (!confirm(`Record ${t.dataset.sow} as sown today on this farm?`)) return;
+    try { await post(`/api/farms/${state.farmId}/sow`, { crop: t.dataset.sow }); state.tab = "monitor"; await loadFarms(); await loadDetail(); }
+    catch (e) { alert(e.message); }
+  }
+});
+
+$("#farmForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const body = Object.fromEntries(new FormData(ev.target));
+  try {
+    const f = await post("/api/farms", body);
+    state.farmId = f.id; ev.target.reset(); $("#addFarm").open = false;
+    await loadFarms(); await loadDetail();
+  } catch (e) { alert(e.message); }
+});
+
+(async () => {
+  state.crops = await api("/api/crops").catch(() => []);
+  fillCropSelects();
+  await Promise.all([loadStatus(), loadFarms()]);
+  await loadDetail();
+})();
+</script>
+</body>
+</html>

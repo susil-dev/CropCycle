@@ -1,0 +1,843 @@
+[
+  {
+    "country": "AE",
+    "name": "United Arab Emirates (Jebel Ali, Dubai)",
+    "currency": "AED",
+    "port": "Jebel Ali",
+    "imports": [
+      "wheat",
+      "rice",
+      "maize",
+      "barley",
+      "soybean",
+      "sugarcane",
+      "tea",
+      "coffee_arabica",
+      "onion",
+      "potato",
+      "garlic",
+      "carrot",
+      "banana",
+      "mango",
+      "orange",
+      "apple",
+      "grape",
+      "lentil",
+      "chickpea",
+      "alfalfa",
+      "chili_pepper",
+      "cowpea",
+      "pearl_millet"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments.",
+      "Some plant products need an import permit or prior registration with the UAE Ministry of Climate Change and Environment; confirm with the importer before booking.",
+      "Packed food needs Arabic labelling and is checked for remaining shelf life and pesticide residues under GCC standards.",
+      "Halal certification matters for processed foods with animal ingredients; plain crops are generally not affected.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/united-arab-emirates-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "SA",
+    "name": "Saudi Arabia (Jeddah)",
+    "currency": "SAR",
+    "port": "Jeddah",
+    "imports": [
+      "wheat",
+      "barley",
+      "rice",
+      "maize",
+      "soybean",
+      "sugarcane",
+      "lentil",
+      "chickpea",
+      "alfalfa",
+      "sunflower",
+      "banana",
+      "onion",
+      "potato",
+      "orange",
+      "tea",
+      "coffee_arabica"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments.",
+      "The importer must be registered with the Saudi Food and Drug Authority (SFDA); food shipments are sampled at the port and can be held for residue or contaminant tests.",
+      "Packed food needs Arabic labelling and enough remaining shelf life on arrival.",
+      "Halal rules apply to anything with animal ingredients; plain crops are generally not affected.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/saudi-arabia-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "NL",
+    "name": "Netherlands (Rotterdam)",
+    "currency": "EUR",
+    "port": "Rotterdam",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "oilseed",
+      "spice",
+      "beverage",
+      "banana",
+      "orange",
+      "mango",
+      "grape",
+      "apple",
+      "onion",
+      "potato",
+      "soybean",
+      "sunflower",
+      "mustard_rapeseed",
+      "maize",
+      "coffee_arabica",
+      "tea",
+      "sesame",
+      "turmeric",
+      "ginger",
+      "chili_pepper",
+      "lentil",
+      "chickpea",
+      "common_bean",
+      "cowpea",
+      "oats",
+      "pearl_millet"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. EU rules also need prior notification of the consignment in the TRACES system before arrival for regulated plant products.",
+      "Pesticide residues must stay under the EU maximum residue levels (Regulation 396/2005); a consignment over the limit is rejected and notified in the RASFF alert system.",
+      "Some product and origin pairs (for example groundnuts, sesame, dried chilli, spices) are under increased official checks for aflatoxin or pesticide residues; check the current list before shipping.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels_en",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "DE",
+    "name": "Germany (Hamburg)",
+    "currency": "EUR",
+    "port": "Hamburg",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "beverage",
+      "spice",
+      "banana",
+      "orange",
+      "grape",
+      "apple",
+      "coffee_arabica",
+      "tea",
+      "soybean",
+      "mustard_rapeseed",
+      "sunflower",
+      "sesame",
+      "groundnut",
+      "lentil",
+      "chickpea",
+      "turmeric",
+      "ginger",
+      "chili_pepper",
+      "oats",
+      "common_bean"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. EU rules also need prior notification of the consignment in the TRACES system before arrival for regulated plant products.",
+      "Pesticide residues must stay under the EU maximum residue levels (Regulation 396/2005); a consignment over the limit is rejected and notified in the RASFF alert system.",
+      "Some product and origin pairs (for example groundnuts, sesame, dried chilli, spices) are under increased official checks for aflatoxin or pesticide residues; check the current list before shipping.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels_en",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "ES",
+    "name": "Spain (Valencia)",
+    "currency": "EUR",
+    "port": "Valencia",
+    "imports": [
+      "maize",
+      "soybean",
+      "wheat",
+      "barley",
+      "sorghum",
+      "mustard_rapeseed",
+      "sunflower",
+      "rice",
+      "lentil",
+      "chickpea",
+      "sesame",
+      "coffee_arabica",
+      "tea",
+      "banana",
+      "chili_pepper",
+      "common_bean"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. EU rules also need prior notification of the consignment in the TRACES system before arrival for regulated plant products.",
+      "Pesticide residues must stay under the EU maximum residue levels (Regulation 396/2005); a consignment over the limit is rejected and notified in the RASFF alert system.",
+      "Some product and origin pairs (for example groundnuts, sesame, dried chilli, spices) are under increased official checks for aflatoxin or pesticide residues; check the current list before shipping.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels_en",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "IT",
+    "name": "Italy (Genoa)",
+    "currency": "EUR",
+    "port": "Genoa",
+    "imports": [
+      "wheat",
+      "maize",
+      "soybean",
+      "rice",
+      "sunflower",
+      "mustard_rapeseed",
+      "lentil",
+      "chickpea",
+      "sesame",
+      "groundnut",
+      "coffee_arabica",
+      "tea",
+      "banana",
+      "turmeric",
+      "ginger",
+      "chili_pepper",
+      "common_bean",
+      "cowpea"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. EU rules also need prior notification of the consignment in the TRACES system before arrival for regulated plant products.",
+      "Pesticide residues must stay under the EU maximum residue levels (Regulation 396/2005); a consignment over the limit is rejected and notified in the RASFF alert system.",
+      "Some product and origin pairs (for example groundnuts, sesame, dried chilli, spices) are under increased official checks for aflatoxin or pesticide residues; check the current list before shipping.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels_en",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "GB",
+    "name": "United Kingdom (Felixstowe)",
+    "currency": "GBP",
+    "port": "Felixstowe",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "beverage",
+      "banana",
+      "orange",
+      "grape",
+      "apple",
+      "mango",
+      "coffee_arabica",
+      "tea",
+      "soybean",
+      "wheat",
+      "maize",
+      "sweet_potato",
+      "lentil",
+      "chickpea",
+      "turmeric",
+      "ginger",
+      "chili_pepper",
+      "common_bean",
+      "cowpea"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Medium- and high-risk plant products must also be pre-notified in the UK IPAFFS system before arrival.",
+      "Pesticide residues must meet the Great Britain maximum residue levels, which now follow their own list separate from the EU's.",
+      "Plant products can be inspected at the border control post; check the risk category of the product, which decides the paperwork and checks.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.gov.uk/guidance/import-plants-and-plant-products-from-non-eu-countries-to-great-britain",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "US",
+    "name": "United States, West Coast (Los Angeles)",
+    "currency": "USD",
+    "port": "Los Angeles",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "beverage",
+      "spice",
+      "banana",
+      "mango",
+      "grape",
+      "orange",
+      "tomato",
+      "onion",
+      "garlic",
+      "chili_pepper",
+      "coffee_arabica",
+      "tea",
+      "sesame",
+      "rice",
+      "ginger",
+      "turmeric"
+    ],
+    "requirements": [
+      "Prior Notice of the shipment must be filed with the US Food and Drug Administration (FDA) and confirmed before arrival (at least 8 hours before arrival by sea, 4 hours by air or rail, 2 hours by road).",
+      "Food facilities that manufacture, pack or hold the food must be registered with the FDA (farms are excluded); the US importer must run a Foreign Supplier Verification Program.",
+      "Fresh fruit and vegetables must meet USDA APHIS plant-health rules: many need a phytosanitary certificate and only approved origin and product pairs are allowed in.",
+      "Pesticide residues must stay under the US Environmental Protection Agency tolerances; shipments over the limit are refused.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.fda.gov/industry/fda-import-process/prior-notice-imported-foods",
+      "https://www.aphis.usda.gov/plant-imports",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "US",
+    "name": "United States, East Coast (New York)",
+    "currency": "USD",
+    "port": "New York",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "beverage",
+      "spice",
+      "banana",
+      "mango",
+      "grape",
+      "orange",
+      "coffee_arabica",
+      "tea",
+      "rice",
+      "lentil",
+      "chickpea",
+      "sesame",
+      "ginger",
+      "turmeric",
+      "chili_pepper",
+      "sweet_potato",
+      "cowpea",
+      "common_bean"
+    ],
+    "requirements": [
+      "Prior Notice of the shipment must be filed with the US Food and Drug Administration (FDA) and confirmed before arrival (at least 8 hours before arrival by sea, 4 hours by air or rail, 2 hours by road).",
+      "Food facilities that manufacture, pack or hold the food must be registered with the FDA (farms are excluded); the US importer must run a Foreign Supplier Verification Program.",
+      "Fresh fruit and vegetables must meet USDA APHIS plant-health rules: many need a phytosanitary certificate and only approved origin and product pairs are allowed in.",
+      "Pesticide residues must stay under the US Environmental Protection Agency tolerances; shipments over the limit are refused.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.fda.gov/industry/fda-import-process/prior-notice-imported-foods",
+      "https://www.aphis.usda.gov/plant-imports",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "CN",
+    "name": "China (Shanghai)",
+    "currency": "CNY",
+    "port": "Shanghai",
+    "imports": [
+      "soybean",
+      "maize",
+      "barley",
+      "sorghum",
+      "wheat",
+      "cotton",
+      "mustard_rapeseed",
+      "sunflower",
+      "sesame",
+      "cassava",
+      "sugarcane",
+      "coffee_arabica",
+      "cherry",
+      "orange",
+      "banana",
+      "grape",
+      "oats"
+    ],
+    "requirements": [
+      "Overseas growers and packers of many plant products must be registered with the General Administration of Customs of China (GACC), and only products on an approved origin-and-product list may enter; check the list for your crop and country first.",
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Grain and oilseed imports also face China's quarantine pest lists and tolerance for weed seeds.",
+      "Imported food needs Chinese-language labels and must meet Chinese pesticide residue limits.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "http://english.customs.gov.cn/",
+      "https://www.trade.gov/country-commercial-guides/china-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "JP",
+    "name": "Japan (Yokohama)",
+    "currency": "JPY",
+    "port": "Yokohama",
+    "imports": [
+      "maize",
+      "soybean",
+      "wheat",
+      "barley",
+      "sorghum",
+      "mustard_rapeseed",
+      "sesame",
+      "banana",
+      "orange",
+      "grape",
+      "apple",
+      "mango",
+      "coffee_arabica",
+      "tea",
+      "onion",
+      "potato",
+      "garlic",
+      "ginger",
+      "cherry",
+      "oats",
+      "common_bean"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Plants and fresh produce are inspected on arrival by the Plant Protection Station; some fresh fruit from certain countries needs a specified treatment.",
+      "Pesticide residues must meet Japan's positive list system; any residue without a set limit is held to a very low default limit.",
+      "Food import notification to the quarantine station of the Ministry of Health, Labour and Welfare is needed before clearance.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.mhlw.go.jp/english/topics/foodsafety/positivelist060228/introduction.html",
+      "https://www.trade.gov/country-commercial-guides/japan-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "KR",
+    "name": "South Korea (Busan)",
+    "currency": "KRW",
+    "port": "Busan",
+    "imports": [
+      "maize",
+      "soybean",
+      "wheat",
+      "barley",
+      "sorghum",
+      "sesame",
+      "mustard_rapeseed",
+      "banana",
+      "orange",
+      "mango",
+      "grape",
+      "cherry",
+      "coffee_arabica",
+      "onion",
+      "potato",
+      "garlic"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Plant quarantine inspection on arrival is by the Animal and Plant Quarantine Agency; some fresh produce needs prior approval of the origin and product.",
+      "Pesticide residues follow Korea's positive list system: a pesticide without a set limit on that crop is held to a very low default.",
+      "Imported food must be reported to the Ministry of Food and Drug Safety and carry Korean labelling.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.qia.go.kr/english/",
+      "https://www.trade.gov/country-commercial-guides/south-korea-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "SG",
+    "name": "Singapore",
+    "currency": "SGD",
+    "port": "Singapore",
+    "imports": [
+      "fruit",
+      "vegetable",
+      "rice",
+      "wheat",
+      "banana",
+      "orange",
+      "apple",
+      "grape",
+      "mango",
+      "onion",
+      "potato",
+      "tomato",
+      "carrot",
+      "cabbage",
+      "garlic",
+      "ginger",
+      "chili_pepper",
+      "coffee_arabica",
+      "tea"
+    ],
+    "requirements": [
+      "The importer must hold a licence from the Singapore Food Agency (SFA) and obtain an import permit for each consignment through the national trade platform.",
+      "Check with the importer whether the product needs a phytosanitary certificate; fresh produce can be sampled for pesticide residues at the border.",
+      "Packed food must meet Singapore labelling rules.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/singapore-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "MY",
+    "name": "Malaysia (Port Klang)",
+    "currency": "MYR",
+    "port": "Port Klang",
+    "imports": [
+      "wheat",
+      "maize",
+      "soybean",
+      "rice",
+      "sugarcane",
+      "onion",
+      "garlic",
+      "potato",
+      "carrot",
+      "cabbage",
+      "apple",
+      "orange",
+      "grape",
+      "coffee_arabica",
+      "tea",
+      "lentil",
+      "chickpea",
+      "ginger"
+    ],
+    "requirements": [
+      "Plant products need a Malaysian Quarantine and Inspection Services (MAQIS) import permit and a phytosanitary certificate from the exporting country.",
+      "Halal certification recognised by JAKIM is needed for processed foods and anything with animal ingredients; plain crops are generally not affected.",
+      "Imported food must meet Malaysian labelling and residue limits.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.maqis.gov.my/",
+      "https://www.halal.gov.my/",
+      "https://www.trade.gov/country-commercial-guides/malaysia-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "VN",
+    "name": "Vietnam (Ho Chi Minh City)",
+    "currency": "VND",
+    "port": "Ho Chi Minh City",
+    "imports": [
+      "wheat",
+      "maize",
+      "soybean",
+      "cotton",
+      "barley",
+      "mustard_rapeseed",
+      "cassava",
+      "sugarcane",
+      "apple",
+      "orange",
+      "grape",
+      "onion",
+      "garlic",
+      "potato"
+    ],
+    "requirements": [
+      "Imported plants and plant products must be registered for quarantine with the Plant Protection Department and be accompanied by a phytosanitary certificate.",
+      "Some plant products need an import permit; check the current list for your crop.",
+      "Imported food must carry Vietnamese labels and meet residue limits.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://ppd.gov.vn/",
+      "https://www.trade.gov/country-commercial-guides/vietnam-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "BD",
+    "name": "Bangladesh (Chittagong)",
+    "currency": "BDT",
+    "port": "Chittagong",
+    "imports": [
+      "wheat",
+      "maize",
+      "soybean",
+      "rice",
+      "lentil",
+      "chickpea",
+      "sugarcane",
+      "cotton",
+      "mustard_rapeseed",
+      "onion",
+      "garlic",
+      "ginger",
+      "apple",
+      "orange",
+      "grape"
+    ],
+    "requirements": [
+      "An import permit for plants and plant products from the Plant Quarantine Wing of the Department of Agricultural Extension is needed, with a phytosanitary certificate from the exporting country.",
+      "The importer needs an import registration certificate; check whether the product is under a quota or duty change.",
+      "Grain and pulses often need a fumigation certificate.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/bangladesh-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "EG",
+    "name": "Egypt (Alexandria)",
+    "currency": "EGP",
+    "port": "Alexandria",
+    "imports": [
+      "wheat",
+      "maize",
+      "soybean",
+      "sugarcane",
+      "sunflower",
+      "lentil",
+      "chickpea",
+      "barley",
+      "tea",
+      "coffee_arabica",
+      "sesame"
+    ],
+    "requirements": [
+      "Shipping documents must be filed through Egypt's Nafeza single-window system at least 48 hours before the cargo arrives, and the importer's shipment number (ACID) must appear on all documents, or the cargo is refused and re-exported at the shipper's cost.",
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments.",
+      "Food must arrive with at least half of its shelf life left, and needs Arabic labels when packed.",
+      "The commercial invoice and certificate of origin usually need legalisation by the Egyptian consulate in the country of origin.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/egypt-import-requirements-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "TR",
+    "name": "Turkey (Mersin)",
+    "currency": "TRY",
+    "port": "Mersin",
+    "imports": [
+      "wheat",
+      "maize",
+      "sunflower",
+      "soybean",
+      "cotton",
+      "lentil",
+      "chickpea",
+      "barley",
+      "mustard_rapeseed",
+      "sugarcane",
+      "cowpea"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments.",
+      "Imports need a control certificate from the Ministry of Agriculture and Forestry; check the current list of products and import rules for grain.",
+      "Genetically modified soybean and maize events must be approved under Turkey's biosafety rules before import.",
+      "Wheat and some other grains can be subject to periodic import duties and quotas; check before contracting.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/turkey-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "ZA",
+    "name": "South Africa (Durban)",
+    "currency": "ZAR",
+    "port": "Durban",
+    "imports": [
+      "wheat",
+      "rice",
+      "maize",
+      "soybean",
+      "sunflower",
+      "sugarcane",
+      "tea",
+      "coffee_arabica",
+      "lentil",
+      "chickpea"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments.",
+      "Many plant products need an import permit from the national Department of Agriculture before shipping, and cargo is inspected at the port.",
+      "Some products are only allowed from approved origins after a pest risk analysis.",
+      "Genetically modified maize and soybean need approval under South African GMO law.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "KE",
+    "name": "Kenya (Mombasa)",
+    "currency": "KES",
+    "port": "Mombasa",
+    "imports": [
+      "wheat",
+      "rice",
+      "maize",
+      "sugarcane",
+      "soybean",
+      "sunflower",
+      "lentil",
+      "chickpea",
+      "onion",
+      "garlic"
+    ],
+    "requirements": [
+      "An import permit and phytosanitary certificate are needed from the Kenya Plant Health Inspectorate Service (KEPHIS).",
+      "Check whether the Kenya Bureau of Standards pre-export verification of conformity programme applies to your product.",
+      "Grain imports can be restricted or duty-free only under temporary government orders; check before contracting.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/kenya-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "ID",
+    "name": "Indonesia (Jakarta)",
+    "currency": "IDR",
+    "port": "Jakarta",
+    "imports": [
+      "wheat",
+      "soybean",
+      "maize",
+      "sugarcane",
+      "garlic",
+      "onion",
+      "cotton",
+      "apple",
+      "orange",
+      "grape",
+      "potato",
+      "lentil"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Imports must enter through designated quarantine entry points.",
+      "Horticultural products such as garlic and onion usually need an import recommendation from the Ministry of Agriculture and an import approval from the Ministry of Trade before shipping.",
+      "Halal certification is mandatory for many food and beverage products under Indonesia's Halal Product Assurance law.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.trade.gov/country-commercial-guides/indonesia-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "IN",
+    "name": "India (Mundra)",
+    "currency": "INR",
+    "port": "Mundra",
+    "imports": [
+      "lentil",
+      "chickpea",
+      "pigeon_pea",
+      "mung_bean",
+      "field_pea",
+      "soybean",
+      "sunflower",
+      "mustard_rapeseed",
+      "cotton",
+      "apple",
+      "coffee_arabica"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. India's Plant Quarantine Order requires an import permit for many plant products and a fumigation certificate for pulses and grain.",
+      "Food imports need clearance from the Food Safety and Standards Authority of India, and the importer must hold a licence.",
+      "Pulses and edible oilseeds are subject to import policy and duty changes that can move at short notice; check before contracting.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.fssai.gov.in/",
+      "https://www.trade.gov/country-commercial-guides/india-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "BR",
+    "name": "Brazil (Santos)",
+    "currency": "BRL",
+    "port": "Santos",
+    "imports": [
+      "wheat",
+      "barley",
+      "rice",
+      "maize",
+      "garlic",
+      "onion",
+      "potato",
+      "apple",
+      "grape"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Inspection at the port is by the agriculture ministry's Vigiagro service.",
+      "A plant-health import requirement set by the agriculture ministry covers many products; new product and origin pairs need a pest risk analysis first.",
+      "Imports are cleared through the Siscomex system by a registered importer.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.gov.br/agricultura/pt-br",
+      "https://www.trade.gov/country-commercial-guides/brazil-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  },
+  {
+    "country": "MX",
+    "name": "Mexico (Manzanillo)",
+    "currency": "MXN",
+    "port": "Manzanillo",
+    "imports": [
+      "maize",
+      "soybean",
+      "wheat",
+      "rice",
+      "sorghum",
+      "mustard_rapeseed",
+      "cotton",
+      "apple",
+      "grape",
+      "potato",
+      "oats"
+    ],
+    "requirements": [
+      "A phytosanitary certificate issued by the exporting country's plant protection service must accompany plant-product consignments. Mexico's agri-food health service SENASICA sets phytosanitary import requirements per product and origin, and issues import permits for many of them.",
+      "Genetically modified maize faces specific restrictions; check the current rules before contracting.",
+      "Imported packed food must carry Spanish labelling.",
+      "Wooden pallets and crates must carry the ISPM 15 heat-treatment or fumigation mark, or the container can be held or re-exported."
+    ],
+    "sources": [
+      "https://www.gob.mx/senasica",
+      "https://www.trade.gov/country-commercial-guides/mexico-import-requirements-and-documentation",
+      "https://ippc.int/publications/640/"
+    ]
+  }
+]
