@@ -8,13 +8,13 @@ CropCycle is a hackathon entry for **Telegraph Hackathon Season II (H2), Apps & 
 2. **Monitor**: a once-a-day weather record, storm and other alerts, crop-stage tracking by growing degree days, and disease diagnosis with remedies from a crop photo.
 3. **Sell**: once the crop is grown, rank export markets by net price after currency conversion, freight, port congestion and delay risk.
 
-Telegraph is a paid marketplace for AI/data answers on Ethereum Sepolia testnet. An "intent" is a named question type with a fixed request and response schema (e.g. `WEATHER_FORECAST_GENERAL` takes `{location, window_hours}`). An ask costs about $0.01 in test USDC. Background: `../../docs/Telegraph Protocol - How It Works.md`. Official docs are cloned read-only at `/tmp/claude-1000/-home-crypto-Documents-Projects-Telegraph-Hackathon/aa533435-9e18-4606-b6e1-ded6485adea4/scratchpad/refs/{telegraph-docs,bounties,telegraph-mcp}`.
+Telegraph is a paid marketplace for AI/data answers on Ethereum Sepolia testnet. An "intent" is a named question type with a fixed request and response schema (e.g. `WEATHER_FORECAST_GENERAL` takes `{location, window_hours}`). An ask costs about $0.01 in test USDC. Background: `../../docs/Telegraph Protocol - How It Works.md`. The official Telegraph docs, bounties and MCP repositories were cloned locally as read-only references while building.
 
 What judges do with a submission: **Run it** with a new input, **Check** the result, **Inspect** the Telegraph request and its transaction evidence, **Break it** with a reasonable failure case, **Reproduce** it. Technical quality and mainnet readiness is the largest rubric item. So: real behaviour over demo polish, honest labelling of where each value came from, and graceful handling of failures.
 
 ## The codebase (TypeScript, ESM, Node 24, no build step: run with `tsx`)
 
-App root: `/home/crypto/Documents/Projects/Telegraph-Hackathon/apps/cropcycle`
+App root: `apps/cropcycle` in this repository.
 
 Already written. Read these before you write anything:
 
