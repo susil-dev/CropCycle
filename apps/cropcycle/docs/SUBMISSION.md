@@ -31,7 +31,7 @@ Each number in each report carries its source (Telegraph paid, reused, a named p
 **Today, honestly:**
 
 - Works end to end on three demo farms and any farm a user adds, on the CLI and a local dashboard. 160+ tests.
-- **Telegraph use:** every data request is first sent to the live H2 node as a quote (free; it also validates the request). Paid asks: **[you: fill in after funding]**. Until the wallet is funded the values come from free public APIs, and every report says so.
+- **Telegraph use:** every data request is first sent to the live H2 node as a quote (free; it also validates the request). Paid asks: **55 on 2026-11-14, $0.55 in test USDC, all settled on chain by x402** (receipts in [EVIDENCE.md](EVIDENCE.md)). 21 answers passed the app's checks and were used; 34 were billed, rejected and replaced by a free public API, and every report says which is which.
 - **Contribution back to the network:** 199 evaluation rows for six intents a farm app needs, signed by the app's wallet and accepted (eligible) by the node; five new farm intents designed and simulated on-chain (not yet sent: need gas). Details: [EVIDENCE.md](EVIDENCE.md).
 
 **Spending (measured asks per report, at the H2 price of $0.01 per ask):**
@@ -46,7 +46,7 @@ Each number in each report carries its source (Telegraph paid, reused, a named p
 
 The daily check is 95 % of the cost. Repeat asks inside a few hours reuse the earlier paid answer. Above 1,000 requests a day on one intent, Telegraph's demand multiplier raises the price (1.5x), which a large deployment would hit.
 
-**Latency:** **[you: fill in from the paid run; the ledger records milliseconds per ask in the `ms` column]**. The free-fallback runs took 10 to 40 s for a plan and 5 to 15 s for a daily check, mostly waiting on public weather and soil APIs.
+**Latency:** a paid ask took a median of 24 s (10 s fastest, 44 s at the 90th percentile, 64 s slowest) over the 55 paid asks, including quote, payment and settlement. The free-fallback runs took 10 to 40 s for a plan and 5 to 15 s for a daily check, mostly waiting on public weather and soil APIs.
 
 ### 4. Why adopt, and what remains before production?
 
@@ -92,9 +92,9 @@ The growth criteria want at least three original updates on separate dates, with
 
 ## Checklist **[you]**
 
-- [ ] Fund the wallet, run `cycle`, record receipts in EVIDENCE.md
-- [ ] Send the five intent proposals (commands in decisions/evaluator.md)
-- [ ] Publish the repo; star `github.com/telegraphprotocol/bounties`
+- [x] Fund the wallet, run `cycle`, record receipts in EVIDENCE.md (done 2026-11-14)
+- [x] Send the five intent proposals (done 2026-11-14; transactions in EVIDENCE.md)
+- [ ] Give the judges access to the repo (private for now); star `github.com/telegraphprotocol/bounties`
 - [ ] Record the video
 - [ ] Post three updates on separate dates
 - [ ] One outside developer reproduces a paid request

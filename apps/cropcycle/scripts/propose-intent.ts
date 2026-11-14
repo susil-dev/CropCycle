@@ -277,8 +277,19 @@ async function main() {
     console.log(`approve tx ${hashes.approve}`);
     await pc.waitForTransactionReceipt({ hash: hashes.approve });
   }
-  await pc.simulateContract(call); // fail before spending gas if anything changed
-  hashes.proposeIntent = await wallet.writeContract(call);
+  // Fail before spending gas if anything changed. The public RPC is load-balanced,
+  // so a node can lag a block behind the approval: retry a few times.
+  for (let i = 0; ; i++) {
+    try {
+      await pc.simulateContract(call);
+      break;
+    } catch (e) {
+      if (i >= 5) throw e;
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
+  // `call.account` is only an address (for eth_call); sign with the local account.
+  hashes.proposeIntent = await wallet.writeContract({ ...call, account });
   console.log(`proposeIntent tx ${hashes.proposeIntent}`);
   const receipt = await pc.waitForTransactionReceipt({ hash: hashes.proposeIntent });
   console.log(`status ${receipt.status}, block ${receipt.blockNumber}`);

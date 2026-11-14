@@ -1,19 +1,57 @@
 # Evidence: what was actually run, paid and uploaded
 
-Last updated 2026-11-12. Network: Ethereum Sepolia testnet (chain 11155111), Telegraph H2 node `http://13.237.89.59:7148`. Wallet: `0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd` (a burner key made for this app).
+Last updated 2026-11-14. Network: Ethereum Sepolia testnet (chain 11155111), Telegraph H2 node `http://13.237.89.59:7148`. Wallet: `0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd` (a burner key made for this app).
 
 ## Summary
 
-| Item | Status on 2026-11-12 |
+| Item | Status on 2026-11-14 |
 |---|---|
-| Paid Telegraph asks | **0.** The wallet has no Sepolia ETH or test USDC yet, so no ask has been paid. |
+| Paid Telegraph asks | **55 paid, $0.55 in test USDC**, all by x402 with on-chain settlement, on 2026-11-14. 21 answers passed the app's checks and were used; 34 were billed but rejected and replaced by a fallback. Export: `evidence/ledger-paid-2026-11-14.json`. |
 | Free Telegraph quotes | Every ask in every run was quoted on the node first ($0.01 each). The quotes validate the requests and are recorded in the ledger. |
-| Full cycle run (plan, sow, daily, sell) | Run for three farms on fallback data. 97 ledger rows: 51 fallbacks, 46 unavailable. Export: `evidence/ledger.json`. |
+| Full cycle run (plan, sow, daily, sell) | Paid run for three farms on 2026-11-14 (see below). The earlier unpaid run on fallback data is in `evidence/ledger-unpaid-2026-11-12.json`. |
 | Evaluation material uploaded | **6 uploads, 199 rows, all accepted and eligible** (in the active snapshot from epoch 2070). |
-| New intent proposals | 5 prepared and simulated against the chain. Not sent: they need gas. |
-| Tests | 151 pass, 0 fail (`npm test`). Typecheck clean over `src`, `scripts` and `test`. |
+| New intent proposals | **5 sent on chain** on 2026-11-14 (transactions below). Waiting for admin approval. |
+| Tests | 201 pass, 0 fail (`npm test`). Typecheck clean over `src`, `scripts` and `test`. |
 
-**The one thing not yet done is a paid request.** The hackathon requires at least one. The payment code is tested with the real client against a fake node on localhost (`test/telegraph.test.ts`), and the quote and escrow-refusal steps have run against the live node, but no payment has settled. To finish: fund the wallet (see the README), run `npm run cc -- cycle 3`, then `npm run cc -- evidence`, and update this file with the receipt hashes.
+
+## Paid run, 2026-11-14
+
+The wallet was funded with 0.05 Sepolia ETH (Google Cloud faucet, tx `0xf2da8450bea6b4d604bda8938587f843c9a7bea7179be7752087e8b0485b9fb5`) and 10 test USDC (mint tx `0x881da743ae35d0952abbcb48362a2fbb2fea83a4aff99e696d3a793da6955438`). Then `npm run cc -- cycle <farm>` was run for the three demo farms, with the $1 a day cap on.
+
+| Farm | Result | Paid |
+|---|---|---|
+| 1, Ludhiana (India) | Plan: field pea first (96). Sown, daily record with 1 alert. Sell: no candidate market imports field pea in the rule database, so sell at home. | 13 asks, $0.13 |
+| 2, Ames (Iowa) | Plan correctly refuses: too cold to sow in November; earliest workable date about 14 Mar 2027. The cycle stops there. | 6 asks, $0.06 |
+| 3, Nakuru (Kenya) | Plan: onion first (95). Sown, daily record with 1 alert. Sell: no destination price could be read for any market, so selling at home stays the default. | 36 asks, $0.36 |
+
+Paid asks by intent. "Used" means every field came back `ok` and passed the app's sanity check.
+
+| Intent | Paid | Used | Miner(s) that answered |
+|---|---:|---:|---|
+| `CURRENCY_EXCHANGE_CONVERT` | 5 | 5 | FinWire Currency Exchange; PREFLIGHT Infrastructure Signals |
+| `SHIP_RATE_ETA_GENERAL` | 5 | 5 | PREFLIGHT Infrastructure Signals |
+| `SHIPMENT_DELAY_RISK_GENERAL` | 5 | 5 | PREFLIGHT Infrastructure Signals |
+| `WEATHER_FORECAST_GENERAL` | 5 | 4 | PREFLIGHT Infrastructure Signals; Environment Canada Forecast |
+| `WEATHER_CHECK_TEMPERATURE` | 2 | 2 | SkyWire Observed Air Temperature |
+| `WEB_SEARCH_GENERAL` | 7 | 0 | Crossref Works Web Search; Telegraph Sentinel Risk Intelligence |
+| `AIR_QUALITY_INDEX_GENERAL` | 5 | 0 | ChainSight |
+| `STORM_ALERT_GENERAL` | 5 | 0 | GDACS Tropical Cyclone Events |
+| `LIVE_PORT_CONGESTION_GENERAL` | 5 | 0 | TxLens |
+| `NEWS_SEARCH_GENERAL` | 3 | 0 | Spaceflight Reports Search |
+| `RESEARCH_QUERY_GENERAL` | 3 | 0 | Fed Register Research |
+| `SATELLITE_IMAGERY_ANALYSIS_GENERAL` | 3 | 0 | ChainSight |
+| `CHAT_COMPLETION_GENERAL` | 2 | 0 | LiveCert; TxLens |
+
+**What this shows.** Payment works end to end, and the answer checks earn their keep: 34 of 55 paid answers were unusable. Most came back with required fields `missing` or as raw text outside the intent's schema, often from a miner whose subject does not match the question (a spaceflight search answering a pest-news question, a Federal Register search answering a climate-outlook question). The app billed them, recorded them as not trusted, and used the free fallback, so no report was built on them. The sell stage suffers most: with no usable web-search price, it cannot rank export markets on local quotes.
+
+**One receipt, checked by hand** (ledger row 111, `WEATHER_FORECAST_GENERAL` for Ludhiana, all six fields `ok`):
+
+- receipt hash `0x95a27832f2953f5f56e165c64178a47586b5fc3564a764060603aa1ede95a4ed`, epoch 2090, miner PREFLIGHT Infrastructure Signals, 10000 micro-USDC
+- signal hash `0x822f14b3158332d6406267f964c1fea46b200fd267eece842af1665d820e25e0`: `GET <node>/engine/v1/signal/<hash>` returns the signal with our wallet address and this intent
+- settlement tx `0x024d88c23ecc3fde80ac1036c221dd7bc15e6a5bf785e26018395029ae8ad70d`: status success on Sepolia, with a transfer event on the test USDC contract
+- the epoch's Merkle proof (`/v1/blocks/2090/deliveries/<receipt_hash>`) returned 404 right after the run; it appears once the epoch is settled
+
+Every paid row in the export carries the same four values.
 
 ## Evaluation material (accepted by the node)
 
@@ -42,21 +80,23 @@ Notes that limit what this proves:
 - No row was written by a model. Weather and satellite rows are filled by a script from live Open-Meteo and MODIS data; caption rows are human-written Wikimedia Commons descriptions. Forecast and vegetation rows describe conditions at build time and age.
 - The air-quality truth source may never be used: the node reports that intent as deterministic, but the chain scores it as judgment.
 
-## Intent proposals (prepared, not sent)
+## Intent proposals (sent 2026-11-14, awaiting approval)
 
-| Proposed intent | Kind | Truth source or material |
-|---|---|---|
-| `WEATHER_CHECK_SOIL_MOISTURE` | deterministic | Open-Meteo `soil_moisture_3_to_9cm` |
-| `WEATHER_CHECK_SOIL_TEMPERATURE` | deterministic | Open-Meteo `soil_temperature_6cm` |
-| `WEATHER_FORECAST_GROWING_DEGREE_DAYS` | judgment | question pairs from Open-Meteo |
-| `SATELLITE_IMAGERY_ANALYSIS_CROP_HEALTH` | judgment | question pairs from MODIS NDVI |
-| `FINANCIAL_DATA_COMMODITY_SPOT` | judgment | question pairs from IMF commodity prices |
+Bond: 6.25 test USDC swapped for 0.664 MACHINA (approve `0x2395622b6062faf8d2053d37ec64093398081d0fa65cd79721905ffe9e354b1a`, swap `0x9dead2cf022b6350e8dfb1b6cf076f5afd6accbb2dc9f4a4ac738aec5cd82cdd`). Each proposal took a bond of about 0.107 MACHINA.
 
-Each `proposeIntent` call was simulated twice against the live chain. With the real wallet state it reverts only at the bond payment (no MACHINA), which means the name, prefix, spec and description checks passed. With the bond granted in a state override, all five pass. Specs are in [`intents/`](../intents/). Commands to send them once the wallet has gas are in [decisions/evaluator.md](decisions/evaluator.md).
+| Proposed intent | Kind | Truth source or material | `proposeIntent` tx (all status success) |
+|---|---|---|---|
+| `WEATHER_CHECK_SOIL_MOISTURE` | deterministic | Open-Meteo `soil_moisture_3_to_9cm` | `0x7e22eb8c4d23990ff00266a558cd8e61ca29e71634332ea999688898b13e378c` |
+| `WEATHER_CHECK_SOIL_TEMPERATURE` | deterministic | Open-Meteo `soil_temperature_6cm` | `0x6da7be5486ab7f66e7e2dbdb38dda505152b4c3adb60836fd35ecf7955eb7dfb` |
+| `WEATHER_FORECAST_GROWING_DEGREE_DAYS` | judgment | question pairs from Open-Meteo | `0x7e5580f97852e4dc55004699c6be032eeba2288374b6532ccc5462f2bc8ac8bb` |
+| `SATELLITE_IMAGERY_ANALYSIS_CROP_HEALTH` | judgment | question pairs from MODIS NDVI | `0x559c39b47984b9ff92b744ed88af5e33ea937608e5a255c4cdaf8ffad9fa3f10` |
+| `FINANCIAL_DATA_COMMODITY_SPOT` | judgment | question pairs from IMF commodity prices | `0x499f68bc6486ee2e544ea24fe0ad055b999ea7b8a4ce8e6078539dbee985e3b0` |
+
+Specs are in [`intents/`](../intents/). The script's read-back of the stored proposal (`getIntentProposal`) returned an empty record: its return layout was guessed and is wrong, so the transactions' success status is the evidence, not the read-back. Two bugs in `scripts/propose-intent.ts` were found on the first attempt and fixed (it did not wait out RPC lag after the approval, and it sent the proposal without the local signer); no failed transaction reached the chain. After the admin approves, the soil truth sources and question pairs can be uploaded as described in [decisions/evaluator.md](decisions/evaluator.md).
 
 ## What the unpaid runs show
 
-With the wallet empty, the app's behaviour was checked on fallback data:
+Before the wallet was funded (2026-11-12), the app's behaviour was checked on fallback data:
 
 | Run | Result |
 |---|---|
@@ -70,9 +110,9 @@ With the wallet empty, the app's behaviour was checked on fallback data:
 | Sell, wheat from Ludhiana | Exporting does not beat India's support price (25.85 INR/kg against a netback of about 15 INR/kg). |
 | Sell, tomato from Ludhiana | Every market marked avoid: transit exceeds the 14-day shelf life. |
 
-## Requests that could not be paid even with funds
+## Requests that cannot be answered usefully even when paid
 
 Found while probing the node with free quotes:
 
-- `AIR_QUALITY_INDEX_GENERAL` and `IMAGE_CAPTIONING_GENERAL` publish no input schema and refuse typed params (`400 no_input_schema`). They accept only a plain-language `query`. The gateway sends them that way, but their answers come back without typed fields, so the field check cannot pass; in practice those two values will keep coming from the fallback until the intents get a response format.
+- `AIR_QUALITY_INDEX_GENERAL` and `IMAGE_CAPTIONING_GENERAL` publish no input schema and refuse typed params (`400 no_input_schema`). They accept only a plain-language `query`. The gateway sends them that way, but their answers come back without typed fields, so the field check cannot pass (confirmed in the paid run: 5 of 5 air-quality answers were rejected); in practice those two values will keep coming from the fallback until the intents get a response format.
 - Soil properties, seasonal climate normals, daily weather history and commodity prices have no intent at all. The ledger records each as a quote-only row. These gaps are what the intent proposals above address.

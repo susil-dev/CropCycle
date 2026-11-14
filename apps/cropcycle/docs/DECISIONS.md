@@ -158,3 +158,16 @@ Third independent score: 41/100 ([review/rubric-score-3.md](review/rubric-score-
 
 1. **A design gap in crop ranking.** Climate fit alone cannot tell which of several suitable crops a region actually grows: onion first for an 800 ha Saskatchewan farm, lentil tied first in Kano's rainy season, wheat outside Ludhiana's top 6, paddy rice first on a rain-fed farm. Each could be patched, but the sound fix is a regional prior (what is grown where, e.g. from crop-area statistics) combined with farm-scale and water-regime rules. That is a product decision, not a bug fix, and is left for the owner to decide.
 2. **Items only a person can do**, worth about 25 to 30 points: a paid request with receipts (also the entry requirement), the public repo and video, public updates, and outside users.
+
+## 10. Paid run and intent proposals, 2026-11-14
+
+The user funded the wallet with 0.05 Sepolia ETH from the Google Cloud faucet. Everything after that was run from the command line; details and hashes are in [EVIDENCE.md](EVIDENCE.md).
+
+- **Paid cycle for the three demo farms: 55 paid asks, $0.55, all x402 with on-chain settlement.** One receipt was checked by hand against the node's signal endpoint and the Sepolia transaction.
+- **Finding: 34 of the 55 paid answers failed the app's checks.** They had required fields missing, or came back as raw text, often from a miner on an unrelated subject. Currency conversion, ship rate, shipment delay risk, weather forecast and observed temperature were usable; web search, news, research, storm alert, air quality, satellite and port congestion were not. The gateway billed them, marked them untrusted and fell back, as designed (D-series on `buy()`).
+- **Consequence for the sell stage.** With no usable web-search price, the Kenya run could not read a destination price for any market and advised selling at home. The sell stage depends on the network's search miners improving, or on the proposed `FINANCIAL_DATA_COMMODITY_SPOT` intent.
+- **D19. Escrow was not used.** The wallet paid by x402 for every ask; no deposit was made. Reason: x402 needs no setup transaction and settles each ask on chain, which gives a transaction hash per receipt. Escrow remains supported and tested.
+- **Five intent proposals sent**, each with a bond of about 0.107 MACHINA bought with 6.25 test USDC. All five transactions succeeded. They wait for admin approval.
+- **Two bugs fixed in `scripts/propose-intent.ts`** on the first attempt: it simulated the proposal before the public RPC had caught up with the approval, and it sent the proposal with an address in place of the local signer (so the RPC was asked to sign). Neither produced a failed transaction on chain. Known and left: the script's read-back of the stored proposal uses a guessed return layout and prints an empty record.
+- **Assumption:** the demo database now has field pea sown on farm 1 and onion on farm 3 (the cycle command sows the plan's top crop). `npm run cc -- farm sow <farmId> <crop> [date]` changes it back.
+- **The repository stays private** at the user's request; judges will need access before submission.
