@@ -41,6 +41,8 @@ npm run cc -- ledger --paid    # every paid request with its receipt
 
 A step-by-step walk-through, including how to check a receipt on the node, is in [docs/TUTORIAL.md](docs/TUTORIAL.md).
 
+An animated explainer of how the app works, with a glossary, is in [docs/explainer/index.html](docs/explainer/index.html) (open it in a browser). Coding agents should start from [STATUS.md](STATUS.md).
+
 ## Commands
 
 ```

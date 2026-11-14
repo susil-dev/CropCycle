@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>CropCycle Explainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field notebook. Sticky section tabs on top, one section shown at a time,
+   each section a single reading column with stepped diagrams set into it. */
+:root{
+  --bg:#f2f5ef; --panel:#ffffff; --sunk:#e6ece2; --ink:#17251d; --muted:#55655b; --line:#cdd7c9;
+  --leaf:#2f7a4a; --leaf-soft:#d9ecdd; --grain:#b77a0c; --grain-soft:#f5e7c6;
+  --wire:#2a5da6; --wire-soft:#dbe6f6; --stop:#b3402f; --stop-soft:#f6ddd8;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121a15; --panel:#1a251e; --sunk:#223028; --ink:#e6eee7; --muted:#9fb0a4; --line:#34463a;
+  --leaf:#6cc48a; --leaf-soft:#1f3a2a; --grain:#e3b04b; --grain-soft:#3b3017;
+  --wire:#7fa9ea; --wire-soft:#1d2c45; --stop:#ec8a78; --stop-soft:#43231e; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#121a15; --panel:#1a251e; --sunk:#223028; --ink:#e6eee7; --muted:#9fb0a4; --line:#34463a;
+  --leaf:#6cc48a; --leaf-soft:#1f3a2a; --grain:#e3b04b; --grain-soft:#3b3017;
+  --wire:#7fa9ea; --wire-soft:#1d2c45; --stop:#ec8a78; --stop-soft:#43231e; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 12px}
+.eyebrow{font:500 .76rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,5vw,3rem)/1.05 var(--display);margin:.4rem 0 .5rem;text-wrap:balance}
+h2{font:700 1.7rem/1.15 var(--display);margin:0 0 .5rem;text-wrap:balance}
+h3{font:700 1.15rem/1.25 var(--display);margin:2rem 0 .4rem;text-wrap:balance}
+p{margin:.6rem 0;max-width:42rem}
+.lede{font-size:1.12rem;color:var(--muted);max-width:40rem}
+ul,ol{max-width:42rem;padding-left:1.25rem;margin:.5rem 0}
+li{margin:.3rem 0}
+code,.mono{font:400 .86em var(--mono)}
+code{background:var(--sunk);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs a{flex:none;font:600 .92rem/1 var(--body);color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap}
+nav.tabs a:hover{color:var(--ink);background:var(--sunk)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,.t:focus-visible{outline:2px solid var(--wire);outline-offset:2px}
+
+main section{padding-block:28px 56px}
+.steps-text{counter-reset:s;list-style:none;padding:0}
+.steps-text>li{counter-increment:s;position:relative;padding-left:2.4rem;margin:.7rem 0}
+.steps-text>li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--sunk);font:500 .82rem/1.7rem var(--mono);text-align:center}
+
+/* jargon terms */
+.t{border-bottom:1.5px dotted var(--wire);cursor:help;color:inherit;background:none;font:inherit;padding:0;border-top:0;border-left:0;border-right:0}
+#pop{position:absolute;z-index:20;max-width:min(22rem,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:.92rem;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#pop b{display:block;font:500 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+
+/* figures */
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:1.2rem 0;min-width:0}
+.fig>.cap{font:500 .76rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+button.b{font:600 .9rem/1 var(--body);padding:9px 13px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.b:hover{background:var(--sunk)}
+button.b.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.say{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:3.4em;font-size:.97rem}
+.say b{font-family:var(--display)}
+
+/* cycle ring */
+.ring{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.ring{grid-template-columns:1fr}}
+.stage{border:1.5px solid var(--line);border-radius:9px;padding:14px;transition:background .35s,border-color .35s,transform .35s;min-width:0}
+.stage h4{font:700 1.1rem var(--display);margin:0 0 4px}
+.stage p{margin:0;font-size:.94rem;color:var(--muted)}
+.stage .buys{margin-top:8px;font:400 .74rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.stage.lit{background:var(--leaf-soft);border-color:var(--leaf);transform:translateY(-3px)}
+
+/* flow lane */
+.lane{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+.node{flex:1 0 6.4rem;border:1.5px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center;font-size:.86rem;line-height:1.25;transition:background .3s,border-color .3s,opacity .3s;background:var(--panel)}
+.node small{display:block;color:var(--muted);font:400 .7rem var(--mono);margin-top:4px}
+.node.go{background:var(--wire-soft);border-color:var(--wire)}
+.node.ok{background:var(--leaf-soft);border-color:var(--leaf)}
+.node.bad{background:var(--stop-soft);border-color:var(--stop)}
+.node.fb{background:var(--grain-soft);border-color:var(--grain)}
+.node.skip{opacity:.35}
+.arrow{flex:none;align-self:center;color:var(--muted);font-family:var(--mono)}
+
+/* sequence */
+.seq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px;min-width:30rem}
+.seq .who{font:700 .95rem var(--display);text-align:center;padding:6px;border-bottom:2px solid var(--line)}
+.seq .msg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px;padding:7px 0;border-bottom:1px dashed var(--line);opacity:.4;transition:opacity .3s}
+.seq .msg.on{opacity:1}
+.seq .bar{font:400 .76rem/1.35 var(--mono);padding:6px 8px;border-radius:6px;background:var(--sunk);overflow-wrap:anywhere}
+.seq .msg.on .bar{background:var(--wire-soft);outline:1.5px solid var(--wire)}
+.seq .msg.on .bar.free{background:var(--leaf-soft);outline-color:var(--leaf)}
+.seq .msg.on .bar.pay{background:var(--grain-soft);outline-color:var(--grain)}
+.scroll{overflow-x:auto}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* bars */
+.bars{display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:minmax(7rem,11rem) 1fr 3.2rem;gap:10px;align-items:center;font-size:.9rem}
+.track{height:14px;background:var(--sunk);border-radius:3px;overflow:hidden;display:flex}
+.fill{height:100%;background:var(--leaf);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.fill.rej{background:var(--stop)}
+.bar-row .v{font:400 .82rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);margin-top:10px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* calculators */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px 20px}
+.calc label{display:grid;gap:3px;font-size:.9rem;min-width:0}
+.calc output{font:500 .9rem var(--mono)}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+.result{margin-top:14px;padding:12px;border-radius:8px;background:var(--sunk);font-size:1rem}
+.result .big{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:500 .74rem var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.pill.ok{background:var(--leaf-soft);color:var(--leaf)} .pill.no{background:var(--stop-soft);color:var(--stop)} .pill.hold{background:var(--grain-soft);color:var(--grain)}
+
+/* gdd chart */
+.gdd{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1.5px solid var(--line);position:relative}
+.gdd span{flex:1;background:var(--leaf);border-radius:2px 2px 0 0;opacity:.25;transition:opacity .2s;min-width:2px}
+.gdd span.done{opacity:1}
+.stagebar{display:flex;margin-top:8px;border-radius:5px;overflow:hidden;font:400 .68rem/1.2 var(--mono)}
+.stagebar div{padding:6px 4px;background:var(--sunk);border-right:1px solid var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .3s,color .3s}
+.stagebar div.cur{background:var(--grain);color:var(--bg)}
+.stagebar div.past{background:var(--leaf-soft)}
+
+.note{border-left:3px solid var(--grain);padding:8px 14px;background:var(--grain-soft);border-radius:0 7px 7px 0;max-width:42rem;margin:1rem 0;font-size:.97rem}
+dl.gloss{display:grid;grid-template-columns:minmax(8rem,13rem) 1fr;gap:0}
+dl.gloss dt{font:600 1rem var(--body);padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:560px){dl.gloss{grid-template-columns:1fr}dl.gloss dt{border-bottom:0;padding-bottom:0}.bar-row{grid-template-columns:6.5rem 1fr 2.8rem}}
+#gfilter{font:400 1rem var(--body);padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);width:100%;max-width:22rem;margin-bottom:10px}
+footer{color:var(--muted);font-size:.86rem;padding-block:0 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Telegraph Hackathon Season II · Apps &amp; Agents · Resources &amp; Agriculture</div>
+  <h1>How CropCycle works</h1>
+  <p class="lede">A farming agent that plans a crop, watches it every day and finds where to sell it. It pays for the data it needs, one request at a time, and keeps a receipt for each. Words with a dotted underline open a short definition.</p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#overview">Overview</a><a href="#data">Buying data</a><a href="#plan">Plan</a><a href="#monitor">Monitor</a><a href="#sell">Sell</a><a href="#network">Network &amp; proof</a><a href="#tech">Technology</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <h2>One crop cycle, three stages</h2>
+  <p>A farmer registers a farm: a name, a location, its size, whether it is irrigated, and what grew there last. From then on CropCycle takes the farm through one growing season in three stages. Press play to walk through them.</p>
+
+  <div class="fig" id="cycleFig">
+    <div class="cap">The crop cycle</div>
+    <div class="ring">
+      <div class="stage" data-i="0"><h4>1 · Plan</h4><p>Which crops suit this place and this season, in order, and why.</p><div class="buys">buys: forecast, storm risk, air quality, satellite findings, pest news, seasonal outlook</div></div>
+      <div class="stage" data-i="1"><h4>2 · Monitor</h4><p>A weather record every day, alerts, the crop's growth stage, and a diagnosis from a leaf photo.</p><div class="buys">buys: observed temperature, forecast, storm risk, air quality, pest news, image caption</div></div>
+      <div class="stage" data-i="2"><h4>3 · Sell</h4><p>Which export market leaves the most money for the farmer, compared with selling at home.</p><div class="buys">buys: prices, currency conversion, freight rate, port congestion, delay risk</div></div>
+    </div>
+    <div class="say" id="cycleSay" aria-live="polite"></div>
+    <div class="ctrl"><button class="b" id="cyclePlay">Play</button><button class="b" id="cycleNext">Next step</button></div>
+  </div>
+
+  <h3>What the farmer gets</h3>
+  <table>
+    <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Crop plan</td><td>Ranks 49 crops for the farm's climate, soil and season. Each score comes with the reason for every part of it. Crops that cannot work are listed with the limit that ruled them out.</td></tr>
+      <tr><td>Intermediary crops</td><td>Suggests a crop to grow between main crops, such as a <button class="t" data-t="nfixer">nitrogen fixer</button> before a cereal, using 29 <button class="t" data-t="rotation">rotation</button> rules.</td></tr>
+      <tr><td>Daily weather record</td><td>One row per farm per day: temperatures, rain, humidity, wind, storm risk and air quality.</td></tr>
+      <tr><td>Alerts</td><td>Storm, frost, heat, heavy rain, dry spell, air quality, pests, and weather that favours a disease. Each alert names the action to take.</td></tr>
+      <tr><td>Growth stage</td><td>Tracks the crop's stage from accumulated heat (<button class="t" data-t="gdd">growing degree days</button>) and estimates the harvest date.</td></tr>
+      <tr><td>Leaf-photo diagnosis</td><td>Reads a photo of a leaf and maps it to one of 70 disease rules with remedies. Says "uncertain" when it is not confident.</td></tr>
+      <tr><td>Export ranking</td><td>Compares up to 24 markets by <button class="t" data-t="netback">netback</button>: price minus freight, handling and the haul to port.</td></tr>
+      <tr><td>Requests and receipts</td><td>Every data request is in a <button class="t" data-t="ledger">ledger</button>: what was asked, who answered, what it cost, and whether the answer was used.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Two ideas that shape everything</h3>
+  <ol class="steps-text">
+    <li><b>Data is bought, then checked.</b> Every outside value passes through one function, <code>buy()</code>. It tries a paid <button class="t" data-t="ask">ask</button> to <button class="t" data-t="telegraph">Telegraph</button> first, checks the answer, and uses a free <button class="t" data-t="fallback">fallback</button> source when the paid answer is not good enough. The next section shows this step by step.</li>
+    <li><b>Decisions are rules.</b> Crop scores, alerts and market verdicts are computed by fixed rules over that data. A language model is only allowed to reword an explanation. The same inputs always give the same answer, and every number can be traced.</li>
+  </ol>
+
+  <h3>How you use it</h3>
+  <p>There are two ways in. A command line (<code>npm run cc -- plan 1</code>) and a dashboard that runs on your own computer with four tabs: Plan, Monitor, Sell, and Requests and receipts. Both call the same code.</p>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data" hidden>
+  <h2>How the agent buys data</h2>
+  <p><button class="t" data-t="telegraph">Telegraph</button> is a marketplace. An app sends a question of a known type, called an <button class="t" data-t="intent">intent</button>, with a small payment. Providers called <button class="t" data-t="miner">miners</button> compete to answer it. The app talks to a <button class="t" data-t="node">node</button>, which routes the question and returns the answer with a <button class="t" data-t="receipt">receipt</button>.</p>
+  <p>The answers are not always good. So CropCycle never calls Telegraph directly. Every request goes through <code>buy()</code>, which decides what to trust.</p>
+
+  <div class="fig" id="buyFig">
+    <div class="cap">Inside buy(): pick a case and watch the request move</div>
+    <div class="lane" id="buyLane">
+      <div class="node" data-k="cache">Reuse<small>recent paid answer?</small></div><span class="arrow">→</span>
+      <div class="node" data-k="quote">Quote<small>free price check</small></div><span class="arrow">→</span>
+      <div class="node" data-k="pay">Pay<small>about $0.01</small></div><span class="arrow">→</span>
+      <div class="node" data-k="check">Check<small>fields + sanity</small></div><span class="arrow">→</span>
+      <div class="node" data-k="fallback">Fallback<small>free public source</small></div><span class="arrow">→</span>
+      <div class="node" data-k="ledger">Ledger<small>one row, always</small></div>
+    </div>
+    <div class="say" id="buySay" aria-live="polite"></div>
+    <div class="ctrl" id="buyCases">
+      <button class="b" data-c="good">Good paid answer</button>
+      <button class="b" data-c="bad">Bad paid answer</button>
+      <button class="b" data-c="cached">Asked recently</button>
+      <button class="b" data-c="broke">No funds</button>
+      <button class="b" data-c="timeout">Connection drops</button>
+    </div>
+  </div>
+
+  <h3>The six steps</h3>
+  <ol class="steps-text">
+    <li><b>Reuse.</b> If the same question was paid for and trusted within a set number of hours, the earlier answer is used again and nothing is spent. A forecast is reused for up to 6 hours, a seasonal outlook for 72.</li>
+    <li><b><button class="t" data-t="quote">Quote</button>.</b> The app sends the question without payment. The node replies with a price. This is free, and it also proves the question is well formed.</li>
+    <li><b>Pay.</b> The app checks the price against the <button class="t" data-t="cap">spend cap</button>, sets that amount aside, then pays.</li>
+    <li><b>Check.</b> Every answer comes with a <button class="t" data-t="fieldstatus">field status</button> for each value. The app requires the fields it needs to be marked <code>ok</code>, then runs its own sanity check, for example that a temperature is physically possible or an exchange rate is near a reference rate.</li>
+    <li><b>Fallback.</b> If the answer fails, or paying was not possible, a free public source is used and the report labels the value as a fallback. If there is no free source, the value is reported as unavailable. Nothing is guessed.</li>
+    <li><b>Ledger.</b> One row is written for the request, whichever way it went.</li>
+  </ol>
+
+  <h3>What a payment looks like on the wire</h3>
+  <p>Payment uses a standard web status code that was reserved decades ago and rarely used: <button class="t" data-t="http402">402 Payment Required</button>. The conversation has four messages.</p>
+
+  <div class="fig" id="seqFig">
+    <div class="cap">One paid request, message by message</div>
+    <div class="scroll"><div class="seq">
+      <div class="who">CropCycle</div><div class="who">Telegraph node</div><div class="who">Sepolia chain</div>
+      <div class="msg"><div class="bar">POST /engine/v1/ask<br>{intent, params}</div><div></div><div></div></div>
+      <div class="msg"><div></div><div class="bar free">402 Payment Required<br>price + ways to pay</div><div></div></div>
+      <div class="msg"><div class="bar pay">same request again<br>+ signed payment</div><div></div><div></div></div>
+      <div class="msg"><div></div><div class="bar">miner answers; node checks each field</div><div class="bar pay">USDC moves<br>tx hash</div></div>
+      <div class="msg"><div></div><div class="bar free">200 OK: result, field_status,<br>signal_hash, receipt</div><div></div></div>
+    </div></div>
+    <div class="say" id="seqSay" aria-live="polite"></div>
+    <div class="ctrl"><button class="b" id="seqPlay">Play</button><button class="b" id="seqNext">Next message</button></div>
+  </div>
+
+  <h3>Two ways to pay</h3>
+  <table>
+    <thead><tr><th>Method</th><th>How it works</th><th>When it settles</th></tr></thead>
+    <tbody>
+      <tr><td><button class="t" data-t="x402">x402</button></td><td>The app signs a permission for exactly the quoted amount of <button class="t" data-t="usdc">test USDC</button> to move. No setup needed.</td><td>On chain, per request. Each receipt has its own transaction.</td></tr>
+      <tr><td><button class="t" data-t="escrow">Escrow</button></td><td>The app deposits funds once, then signs a short message per request.</td><td>Once per <button class="t" data-t="epoch">epoch</button> (3 hours), in one batch.</td></tr>
+    </tbody>
+  </table>
+  <p>CropCycle tries escrow first and uses x402 when there is no deposit. The recorded paid run used x402 for every request.</p>
+
+  <h3>Guards around spending</h3>
+  <ul>
+    <li><b>A daily cap.</b> The app may spend at most $1.00 per day (UTC). The amount is set aside before paying, so several requests sent at once cannot overshoot it.</li>
+    <li><b>No double payment.</b> If the connection drops after payment was sent, the app does not ask again, because the first payment may have gone through.</li>
+    <li><b>Server errors are retried.</b> A failed delivery is not billed, so retrying is safe.</li>
+    <li><b>Bad questions are free.</b> A malformed request is refused before any payment.</li>
+  </ul>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan" hidden>
+  <h2>Stage 1: planning the crop</h2>
+  <p>The plan answers one question: of the 49 crops in the rule list, which suit this farm if sown now? It works in three passes.</p>
+
+  <h3>Pass 1: gather the conditions</h3>
+  <table>
+    <thead><tr><th>Condition</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>10-day forecast, storm risk, air quality</td><td>Telegraph, with Open-Meteo as fallback</td></tr>
+      <tr><td>Satellite findings, pest news, seasonal outlook</td><td>Telegraph. These come back as text and are read only by keyword rules.</td></tr>
+      <tr><td>Soil acidity and texture</td><td>SoilGrids. No Telegraph intent exists for soil.</td></tr>
+      <tr><td><button class="t" data-t="normals">Climate normals</button>: the average weather for each day of the season, from 5 years of records</td><td>Open-Meteo archive. No intent exists.</td></tr>
+    </tbody>
+  </table>
+  <p>If the location is open water, or the climate data cannot be fetched, the plan stops and says so. It does not rank crops on partial data.</p>
+
+  <h3>Pass 2: hard limits</h3>
+  <p>A <button class="t" data-t="hardlimit">hard limit</button> is a condition a crop cannot survive. One failure rejects the crop, with the reason shown.</p>
+  <ul>
+    <li>It is a tree or plantation crop, not a seasonal one.</li>
+    <li>The season is colder or hotter than the crop's absolute range.</li>
+    <li>It is too late to establish before winter, or winter would kill it.</li>
+    <li>Frost is expected and the crop cannot take frost.</li>
+    <li>Season rain is beyond what the crop can stand, or too little on a rain-fed farm.</li>
+    <li>There is not enough heat left in the season for it to mature.</li>
+  </ul>
+
+  <h3>Pass 3: score what is left</h3>
+  <p>Each surviving crop gets a score from 0 to 100. Ten factors each score between 0 and 1, and each has a fixed weight. Press the button to see the weights.</p>
+
+  <div class="fig" id="wFig">
+    <div class="cap">Factor weights in the crop score (they add up to 100%)</div>
+    <div class="bars" id="wBars"></div>
+    <div class="ctrl"><button class="b" id="wPlay">Show weights</button></div>
+  </div>
+
+  <p>How one factor is scored, taking temperature as the example: every crop has an ideal range and an absolute range, taken from the FAO <button class="t" data-t="ecocrop">ECOCROP</button> database. Inside the ideal range the score is near 1. It falls toward 0 as the season's temperature moves out to the absolute limits. If a factor has no data, it is left out and the other weights are scaled up to fill the gap.</p>
+  <p>Then points are added or taken away:</p>
+  <ul>
+    <li><b>Rotation.</b> What grew before matters. A cereal after a legume gains 12 points, because the legume leaves nitrogen in the soil. The same cereal twice running loses points.</li>
+    <li><b>Keyword rules.</b> If a trusted news answer reports, say, locusts in the region, crops known to be at risk lose points. The sentence that triggered the rule is quoted in the report.</li>
+    <li><b>Nitrogen bonus.</b> An intermediary crop that fixes nitrogen gains 8 points when the main crop is a heavy feeder.</li>
+  </ul>
+
+  <h3>What the plan looked like in real runs</h3>
+  <table>
+    <thead><tr><th>Farm, 14 Nov 2026</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Ludhiana, India (irrigated, after rice)</td><td>Field pea first, score 96. Sowing window 14 to 28 November.</td></tr>
+      <tr><td>Ames, Iowa (rain-fed, after maize)</td><td>No crop recommended. All 34 seasonal candidates were rejected, mostly as too cold to establish. Earliest workable sowing about 14 March 2027.</td></tr>
+      <tr><td>Nakuru, Kenya (rain-fed, after maize)</td><td>Onion first, score 95.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Known limit.</b> The score knows climate and soil. It does not know what farmers in a region actually grow, so a crop that fits the weather can outrank the region's staple. Wheat is the main winter crop around Ludhiana, yet it is outside the top six there. A regional prior from crop-area statistics would fix this and has not been built.</div>
+</section>
+
+<!-- ============ MONITOR ============ -->
+<section id="monitor" hidden>
+  <h2>Stage 2: watching the crop</h2>
+  <p>Once a crop is sown, the monitor runs once a day for each farm. It writes a weather record, works out the growth stage, and raises alerts. It also diagnoses leaf photos on request.</p>
+
+  <h3>Growth stage from heat, not from the calendar</h3>
+  <p>A crop develops according to how much warmth it has received. The unit is the <button class="t" data-t="gdd">growing degree day</button>. Each day adds:</p>
+  <p class="mono">GDD = max(0, (min(Tmax, cutoff) + Tmin) ÷ 2 − base)</p>
+  <p>The <button class="t" data-t="basetemp">base temperature</button> is the point below which the crop does not grow. The cutoff stops a very hot afternoon from counting as extra growth. Try it:</p>
+
+  <div class="fig">
+    <div class="cap">One day's growing degree days</div>
+    <div class="calc">
+      <label>Day's maximum <output id="oMax"></output><input type="range" id="gMax" min="-5" max="45" value="24"></label>
+      <label>Day's minimum <output id="oMin"></output><input type="range" id="gMin" min="-15" max="30" value="9"></label>
+      <label>Crop's base temperature <output id="oBase"></output><input type="range" id="gBase" min="0" max="15" value="0"></label>
+      <label>Upper cutoff <output id="oCut"></output><input type="range" id="gCut" min="20" max="40" value="30"></label>
+    </div>
+    <div class="result"><span class="big" id="gOut"></span> <span id="gWhy"></span></div>
+  </div>
+
+  <p>The daily values are added up. Each crop in the rule list has a total it needs to mature and the share of that total at which each stage begins. Bread wheat needs 1,800 degree days above 0 °C. Press play to watch a season accumulate.</p>
+
+  <div class="fig" id="gddFig">
+    <div class="cap">Wheat through a season (illustrative daily values, real stage thresholds)</div>
+    <div class="gdd" id="gddBars" aria-hidden="true"></div>
+    <div class="stagebar" id="stageBar"></div>
+    <div class="say" id="gddSay" aria-live="polite"></div>
+    <div class="ctrl"><button class="b" id="gddPlay">Play season</button><button class="b" id="gddReset">Reset</button></div>
+  </div>
+  <p>The harvest date is estimated by carrying the count forward through the <button class="t" data-t="normals">climate normals</button> until the total is reached.</p>
+
+  <h3>Alerts</h3>
+  <p>Alerts are fixed thresholds applied to the day's data. Each one has a level (info, watch, warning, severe) and an action. An alert is stored once, even if the check runs twice.</p>
+  <table>
+    <thead><tr><th>Alert</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Frost</td><td>Watch when the minimum is forecast at 2 °C or below, warning at 0 °C. Frost-tolerant crops get 4 °C more room.</td></tr>
+      <tr><td>Heat</td><td>Above the crop's own limit; without a crop, watch at 35 °C and warning at 40 °C.</td></tr>
+      <tr><td>Storm</td><td>From the storm-risk level over the next 72 hours: moderate is a watch, high a warning, severe is severe.</td></tr>
+      <tr><td>Heavy rain and dry spell</td><td>Thresholds depend on how well the crop tolerates waterlogging or drought.</td></tr>
+      <tr><td>Air quality</td><td>From the <button class="t" data-t="aqi">air quality index</button> and the crop's sensitivity to ozone.</td></tr>
+      <tr><td>Disease weather</td><td>When temperature and humidity match the conditions a disease of this crop favours.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Leaf-photo diagnosis</h3>
+  <p>The farmer uploads a photo or gives a web address. Three readers are tried in order, and the first confident reading wins.</p>
+  <div class="fig" id="visFig">
+    <div class="cap">The photo reader chain</div>
+    <div class="lane">
+      <div class="node" data-k="v0">Photo checks<small>real image, size, safe address</small></div><span class="arrow">→</span>
+      <div class="node" data-k="v1">Telegraph caption<small>paid description</small></div><span class="arrow">→</span>
+      <div class="node" data-k="v2">Local classifier<small>on this computer</small></div><span class="arrow">→</span>
+      <div class="node" data-k="v3">Claude vision<small>optional, needs a key</small></div><span class="arrow">→</span>
+      <div class="node" data-k="v4">Rule match<small>70 disease rules</small></div>
+    </div>
+    <div class="say" id="visSay" aria-live="polite"></div>
+    <div class="ctrl"><button class="b" id="visPlay">Play</button><button class="b" id="visNext">Next step</button></div>
+  </div>
+  <p>The local classifier is a small neural network (<button class="t" data-t="mobilenet">MobileNetV3</button>) stored in <button class="t" data-t="onnx">ONNX</button> format. It was trained on the <button class="t" data-t="plantvillage">PlantVillage</button> photo set and knows 38 classes across 14 crops. It runs offline, so no photo leaves the computer for this step.</p>
+  <div class="note"><b>Known limit.</b> The classifier is 96.5% correct on lab photos like the ones it was trained on, but got only 3 of 26 real field photos right. Treat a diagnosis as a prompt to look closer.</div>
+  <p>Photo addresses are checked before fetching. Only <code>https</code> addresses that resolve to public internet hosts are allowed, which blocks a class of attack called <button class="t" data-t="ssrf">SSRF</button>.</p>
+</section>
+
+<!-- ============ SELL ============ -->
+<section id="sell" hidden>
+  <h2>Stage 3: where to sell</h2>
+  <p>After harvest the question is whether exporting beats selling at home, and to which market. The answer rests on one figure, the <button class="t" data-t="netback">netback</button>: what is left per kilogram after the costs of getting the crop there.</p>
+
+  <h3>Step by step</h3>
+  <ol class="steps-text">
+    <li><b>Choose candidate markets.</b> From 24 markets in the rule list, keep those that import this crop. Trade statistics from UN Comtrade show which ones buy the most.</li>
+    <li><b>Find a price in each market.</b> A paid web search is parsed for a price with a unit and currency. If none can be read, the IMF world benchmark price is used and labelled as such.</li>
+    <li><b>Convert the currency.</b> A paid conversion, checked against a free reference rate.</li>
+    <li><b>Get freight and transit time</b> from the farm's port to the market's port, plus port congestion and delay risk.</li>
+    <li><b>Compute the netback</b> and compare it with the home price.</li>
+    <li><b>Give a verdict</b> for each market (sell, consider or avoid) and rank them.</li>
+  </ol>
+
+  <h3>The netback sum</h3>
+  <p>Move the sliders. The verdict follows the app's main rules: "sell" only if the netback is at least 15% above the home price, and a perishable crop survives the journey with 3 days to spare. The app also weighs port congestion and delay risk.</p>
+  <div class="fig">
+    <div class="cap">Netback calculator (example figures, US dollars per kilogram)</div>
+    <div class="calc">
+      <label>Price in the market <output id="oP"></output><input type="range" id="nP" min="0.1" max="3" step="0.01" value="0.62"></label>
+      <label>Ocean freight <output id="oF"></output><input type="range" id="nF" min="0" max="0.6" step="0.01" value="0.08"></label>
+      <label>Handling <output id="oH"></output><input type="range" id="nH" min="0" max="0.3" step="0.01" value="0.04"></label>
+      <label>Haul to port <output id="oI"></output><input type="range" id="nI" min="0" max="0.3" step="0.01" value="0.05"></label>
+      <label>Price at home <output id="oD"></output><input type="range" id="nD" min="0.05" max="2" step="0.01" value="0.31"></label>
+      <label>Transit days <output id="oT"></output><input type="range" id="nT" min="1" max="60" value="18"></label>
+      <label>Shelf life, days <output id="oS"></output><input type="range" id="nS" min="3" max="365" value="180"></label>
+    </div>
+    <div class="result"><span class="big" id="nOut"></span> netback &nbsp;<span id="nPill"></span><div id="nWhy" style="margin-top:6px"></div></div>
+  </div>
+
+  <h3>Two ways a price can be quoted</h3>
+  <p>A price found inside a market already includes the sea journey, so ocean freight is subtracted. A world benchmark is a price at an export port (<button class="t" data-t="fob">FOB</button>), so ocean freight is left out of the sum. The report says which basis was used for each market.</p>
+
+  <div class="note"><b>Known limit.</b> In the paid run no web-search answer contained a usable price. Every market then gets the same world benchmark, so the ranking is mostly by freight and transit time. Tariffs, export bans and quality grades are not modelled.</div>
+</section>
+
+<!-- ============ NETWORK ============ -->
+<section id="network" hidden>
+  <h2>The network, and proof it ran</h2>
+  <p>On 14 November 2026 the app ran a full cycle for three demo farms with a funded wallet. It made 55 paid requests for $0.55 in <button class="t" data-t="usdc">test USDC</button>, each settled on the <button class="t" data-t="sepolia">Sepolia</button> test network.</p>
+
+  <div class="fig" id="runFig">
+    <div class="cap">Paid requests by type: how many answers passed the checks</div>
+    <div class="bars" id="runBars"></div>
+    <div class="key"><span><i style="background:var(--leaf)"></i>used (21)</span><span><i style="background:var(--stop)"></i>billed but rejected (34)</span></div>
+    <div class="ctrl"><button class="b" id="runPlay">Show results</button></div>
+  </div>
+  <p>Thirty-four of the 55 answers were rejected. Most had required values missing, or came from a provider on an unrelated subject: a spaceflight search answered a question about pest news. The checks in <code>buy()</code> caught each one and used the free source, so no report was built on a bad answer.</p>
+
+  <h3>How to verify a receipt</h3>
+  <ol class="steps-text">
+    <li>Take a paid row from the ledger. It has a <button class="t" data-t="receipt">receipt hash</button>, a <button class="t" data-t="signalhash">signal hash</button>, an epoch number and a transaction hash.</li>
+    <li>Ask the node for the signal: <code>GET /engine/v1/signal/&lt;signal_hash&gt;</code>. It returns the record with the paying wallet and the intent.</li>
+    <li>Look up the transaction on a Sepolia explorer. It shows the USDC transfer.</li>
+    <li>After the epoch closes, the node serves a <button class="t" data-t="merkle">Merkle proof</button> that the delivery is in that epoch's settled batch.</li>
+  </ol>
+  <p>One receipt was checked this way by hand: a weather forecast for Ludhiana, transaction <code>0x024d88c2…8ad70d</code>, epoch 2090.</p>
+
+  <h3>Giving back to the network</h3>
+  <p>Telegraph ranks miners by testing them against known-good answers. Anyone can contribute that test material, and anyone can propose a new intent. CropCycle did both.</p>
+  <table>
+    <thead><tr><th>Contribution</th><th>What</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><button class="t" data-t="evalpool">Evaluation material</button></td><td>199 rows across six farm-related intents: forecast, storm alert, satellite analysis, image captioning, plus <button class="t" data-t="truthsource">truth sources</button> for temperature and air quality.</td><td>All accepted</td></tr>
+      <tr><td>New intents</td><td>Soil moisture, soil temperature, growing degree days, crop health from satellite, commodity spot price. Each fills a gap the app hit.</td><td>Five proposals on chain, awaiting approval</td></tr>
+    </tbody>
+  </table>
+  <p>Intents come in two kinds. A <button class="t" data-t="deterministic">deterministic</button> intent has one checkable answer, such as soil temperature at a place. A <button class="t" data-t="judgment">judgment</button> intent is graded against example question-and-answer pairs. Proposing one requires a refundable <button class="t" data-t="bond">bond</button>.</p>
+</section>
+
+<!-- ============ TECH ============ -->
+<section id="tech" hidden>
+  <h2>The technology, piece by piece</h2>
+  <p>The app is deliberately small. It has no build step, no web framework and no database server. Clone it, install, and it runs.</p>
+
+  <h3>How the code is layered</h3>
+  <div class="fig" id="layFig">
+    <div class="cap">A request travels down, an answer travels up</div>
+    <div class="lane">
+      <div class="node" data-k="l0">Command line / Dashboard<small>cli.ts · server.ts</small></div><span class="arrow">→</span>
+      <div class="node" data-k="l1">Stage<small>plan · monitor · sell</small></div><span class="arrow">→</span>
+      <div class="node" data-k="l2">Gateway<small>buy()</small></div><span class="arrow">→</span>
+      <div class="node" data-k="l3">Telegraph or fallback<small>the outside world</small></div><span class="arrow">→</span>
+      <div class="node" data-k="l4">Engine<small>rules, no network</small></div><span class="arrow">→</span>
+      <div class="node" data-k="l5">Report + database<small>SQLite</small></div>
+    </div>
+    <div class="say" id="laySay" aria-live="polite"></div>
+    <div class="ctrl"><button class="b" id="layPlay">Play</button><button class="b" id="layNext">Next step</button></div>
+  </div>
+
+  <h3>What each piece is and why it is here</h3>
+  <table>
+    <thead><tr><th>Piece</th><th>What it is</th><th>Why CropCycle uses it</th></tr></thead>
+    <tbody>
+      <tr><td>TypeScript on Node.js</td><td>JavaScript with types, run outside a browser.</td><td>Types catch mistakes in the many data shapes passed between stages. Run through <code>tsx</code>, so there is no compile step.</td></tr>
+      <tr><td><button class="t" data-t="sqlite">SQLite</button></td><td>A database stored in one file.</td><td>Holds farms, the ledger, the weather log, alerts and reports. Built into Node, so there is nothing to install.</td></tr>
+      <tr><td>Rule database</td><td>Four JSON files: 49 crops, 29 rotation rules, 70 diseases, 24 markets.</td><td>The app's farming knowledge, with a source for each entry. Readable and editable without touching code.</td></tr>
+      <tr><td><button class="t" data-t="viem">viem</button></td><td>A library for talking to Ethereum.</td><td>Holds the wallet, signs payments, reads balances, sends the intent proposals.</td></tr>
+      <tr><td><button class="t" data-t="x402">x402</button> libraries</td><td>Code for the 402 payment exchange.</td><td>Builds the signed payment the node expects.</td></tr>
+      <tr><td><button class="t" data-t="onnx">ONNX Runtime</button> and sharp</td><td>A runner for trained neural networks, and an image library.</td><td>Runs the leaf classifier locally; resizes the photo to what the network expects.</td></tr>
+      <tr><td>Plain HTTP server</td><td>Node's built-in web server.</td><td>Serves the dashboard and a small API on the local computer only.</td></tr>
+      <tr><td>Free public sources</td><td>Open-Meteo, SoilGrids, IMF, Frankfurter, UN Comtrade, GDELT.</td><td>Fallbacks, and the only source for soil and climate history.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The blockchain parts in plain terms</h3>
+  <ol class="steps-text">
+    <li>A <button class="t" data-t="wallet">wallet</button> is a secret key and the address derived from it. CropCycle makes a throwaway one, a <button class="t" data-t="burner">burner</button>, for the test network.</li>
+    <li>The wallet needs two things: a little test ETH to pay <button class="t" data-t="gas">gas</button>, and <button class="t" data-t="usdc">test USDC</button> to pay for answers.</li>
+    <li>To pay, the wallet signs a message. A <button class="t" data-t="signature">signature</button> proves the key holder agreed, without revealing the key.</li>
+    <li>Telegraph's rules live in a <button class="t" data-t="contract">smart contract</button> on Sepolia. It holds escrow deposits, the list of intents, and the settled record of each epoch.</li>
+  </ol>
+
+  <h3>Safety in the dashboard</h3>
+  <ul>
+    <li>The server listens on the local computer only and refuses requests that come from another website open in the browser. Without this, any page could make the app spend funds.</li>
+    <li>One request per farm runs at a time, so two clicks cannot write the same day twice.</li>
+    <li>Coordinates, dates, country and currency codes are validated. A farm in the ocean is refused.</li>
+    <li>Uploaded files are checked to be real images before anything is saved.</li>
+  </ul>
+
+  <h3>Tests</h3>
+  <p>201 automated tests run in about four seconds without touching the network. The payment code is tested with the real client against a stand-in node on the same computer, including the case where eight requests race for a budget that allows two.</p>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="glossary" hidden>
+  <h2>Glossary</h2>
+  <p>Every term used on these pages, in plain words.</p>
+  <label for="gfilter" class="eyebrow" style="display:block;margin:14px 0 6px">Filter terms</label>
+  <input id="gfilter" type="search" placeholder="Type a word, e.g. escrow" autocomplete="off">
+  <dl class="gloss" id="glossList"></dl>
+</section>
+
+</div></main>
+<footer><div class="wrap">Figures are from the paid run of 14 November 2026 and the project's evidence file. Calculators use example values.</div></footer>
+<div id="pop" hidden role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+/* ---------- glossary: one source for popovers and the list ---------- */
+var G = {
+ telegraph:["Telegraph","A marketplace where apps pay small amounts for data and AI answers. Providers compete to answer; the network scores them."],
+ intent:["Intent","A named type of question with a fixed shape, such as WEATHER_FORECAST_GENERAL, which takes a location and a number of hours. Like a form: the same fields in, the same fields out."],
+ miner:["Miner","A provider on Telegraph that answers questions for payment. Good miners rank higher and get more requests."],
+ node:["Node","A Telegraph server. The app sends questions to it; it routes them to a miner, checks the answer and returns it with a receipt."],
+ ask:["Ask","One paid question sent to Telegraph. It costs about one US cent."],
+ quote:["Quote","The price the node states for a question before any payment. Getting a quote is free."],
+ receipt:["Receipt","Proof that a paid answer was delivered: a receipt hash, the miner, the amount, the epoch and, for x402, a transaction hash."],
+ signalhash:["Signal hash","An identifier for the data behind one answer. The node will show the stored record for any signal hash."],
+ fieldstatus:["Field status","A label the node attaches to each value in an answer: ok, missing, and so on. CropCycle only uses values marked ok."],
+ ledger:["Ledger","The app's own table of every data request: what was asked, the source, the cost, and whether the answer was trusted."],
+ cap:["Spend cap","The most the app may spend per day, $1.00 by default. It is enforced before each payment."],
+ http402:["402 Payment Required","A standard web response meaning: this costs money, here is the price. The app pays and sends the request again."],
+ x402:["x402","A payment method built on the 402 response. The app signs a permission for an exact amount to move, and the transfer settles on chain for that one request."],
+ escrow:["Escrow","Money deposited in advance with the Telegraph contract. Requests draw on it and are settled together once per epoch."],
+ epoch:["Epoch","A fixed period, 3 hours on this network, after which payments and scores are settled in one batch."],
+ usdc:["Test USDC","A token standing in for US dollars on the test network. It has no real value and anyone can create it."],
+ sepolia:["Sepolia","A test version of the Ethereum network. It works like the real one, but its coins are free and worthless."],
+ wallet:["Wallet","A secret key plus the public address derived from it. The key signs payments; the address receives funds."],
+ burner:["Burner wallet","A throwaway wallet made for one purpose, holding only test funds."],
+ gas:["Gas","The fee paid in ETH for any transaction on Ethereum. On Sepolia it is paid in free test ETH."],
+ signature:["Signature","A mathematical proof that the holder of a key approved a message. It can be checked by anyone and does not reveal the key."],
+ contract:["Smart contract","A program stored on a blockchain. Telegraph's contract holds deposits, the intent list and settlement records."],
+ merkle:["Merkle proof","A short proof that one item belongs to a large settled batch, without listing the whole batch."],
+ bond:["Bond","A refundable deposit, about $1 of the MACHINA token, required to propose a new intent. It discourages spam."],
+ evalpool:["Evaluation pool","A shared set of test questions with known answers, used to score miners. Anyone can contribute rows."],
+ truthsource:["Truth source","A recipe telling the network where to fetch the correct answer for a deterministic intent, such as a public weather service."],
+ deterministic:["Deterministic intent","A question with one checkable answer, like the temperature in a city now. Miners are scored by distance from the true value."],
+ judgment:["Judgment intent","A question with no single right number. Answers are graded against example question-and-answer pairs."],
+ fallback:["Fallback","A free public data source used when a paid answer is missing or fails the checks. Reports label these values."],
+ gdd:["Growing degree days","A measure of accumulated warmth. Each day adds the amount by which its average temperature exceeds the crop's base temperature. Crops reach each stage at a known total."],
+ basetemp:["Base temperature","The temperature below which a crop does not develop. Wheat uses 0 °C, maize about 10 °C."],
+ normals:["Climate normals","The typical weather for each day of the year at a place, averaged over several years. Used to judge a whole season in advance."],
+ hardlimit:["Hard limit","A condition a crop cannot survive, such as frost for a frost-sensitive crop. One failure rules the crop out."],
+ ecocrop:["ECOCROP","A database from the UN Food and Agriculture Organization listing the temperature, rain and soil ranges of crops."],
+ rotation:["Crop rotation","Growing different crops in turn on the same land so that pests do not build up and soil nutrients recover."],
+ nfixer:["Nitrogen fixer","A plant, usually a legume such as pea or bean, that takes nitrogen from the air and leaves some in the soil for the next crop."],
+ aqi:["Air quality index","A single number summarising air pollution. Higher is worse. Ozone in particular damages some crops."],
+ netback:["Netback","What the seller keeps per kilogram after subtracting the costs of reaching the buyer: freight, handling and the haul to port."],
+ fob:["FOB","Free on board: a price for goods loaded on a ship at the export port. Sea freight is not included."],
+ ssrf:["SSRF","Server-side request forgery: tricking a server into fetching an address inside a private network. Blocked by allowing public addresses only."],
+ onnx:["ONNX","A common file format for trained neural networks, so a model can run in many programs. ONNX Runtime is the program that runs it."],
+ mobilenet:["MobileNetV3","A compact image-recognition network designed to run quickly on ordinary computers and phones."],
+ plantvillage:["PlantVillage","A public set of about 54,000 leaf photos, labelled by crop and disease, taken under controlled conditions."],
+ sqlite:["SQLite","A database kept in a single file, with no separate server. Built into Node.js."],
+ viem:["viem","A TypeScript library for Ethereum: wallets, signatures, reading and writing contracts."]
+};
+var pop = $("#pop");
+function hidePop(){ pop.hidden = true; }
+function showPop(el){
+  var g = G[el.dataset.t]; if(!g) return;
+  pop.innerHTML = ""; var b = document.createElement("b"); b.textContent = g[0]; pop.appendChild(b); pop.appendChild(document.createTextNode(g[1]));
+  pop.hidden = false;
+  var r = el.getBoundingClientRect(), pw = pop.offsetWidth;
+  var left = Math.max(16, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pw - 16));
+  pop.style.left = left + "px"; pop.style.top = (r.bottom + window.scrollY + 6) + "px";
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest(".t") : null;
+  if(t){ e.preventDefault(); showPop(t); } else if(!pop.contains(e.target)) hidePop();
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") hidePop(); });
+$$(".t").forEach(function(t){ t.type = "button"; t.addEventListener("mouseenter", function(){ showPop(t); }); t.addEventListener("mouseleave", hidePop); });
+
+var list = $("#glossList");
+Object.keys(G).map(function(k){ return G[k]; }).sort(function(a,b){ return a[0].localeCompare(b[0]); }).forEach(function(g){
+  var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = g[0]; dd.textContent = g[1]; list.appendChild(dt); list.appendChild(dd);
+});
+$("#gfilter").addEventListener("input", function(){
+  var q = this.value.trim().toLowerCase();
+  $$("dt", list).forEach(function(dt){ var dd = dt.nextElementSibling; var hit = !q || (dt.textContent + " " + dd.textContent).toLowerCase().indexOf(q) >= 0; dt.hidden = !hit; dd.hidden = !hit; });
+});
+
+/* ---------- section routing on the hash ---------- */
+var ids = $$("main section").map(function(s){ return s.id; });
+function route(){
+  var h = (location.hash || "").replace("#",""); if(ids.indexOf(h) < 0) h = "overview";
+  $$("main section").forEach(function(s){ s.hidden = s.id !== h; });
+  $$("nav.tabs a").forEach(function(a){ if(a.getAttribute("href") === "#" + h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  hidePop(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route); route();
+
+/* ---------- generic stepper ---------- */
+function stepper(opt){
+  var i = -1, timer = null;
+  function show(n){ i = n; opt.render(i); }
+  function next(){ show((i + 1) % opt.count); }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } if(opt.play) opt.play.textContent = "Play"; }
+  if(opt.next) opt.next.addEventListener("click", function(){ stop(); next(); });
+  if(opt.play) opt.play.addEventListener("click", function(){
+    if(timer){ stop(); return; }
+    show(0); opt.play.textContent = "Pause";
+    timer = setInterval(function(){ if(i >= opt.count - 1){ stop(); return; } next(); }, opt.ms || 2200);
+  });
+  show(opt.start == null ? 0 : opt.start);
+}
+
+/* cycle */
+var cycleText = [
+ "<b>Plan.</b> The agent buys a forecast, storm risk, air quality and regional reports, adds soil and climate history, and ranks the crops that can be sown now. The farmer picks one and sows it.",
+ "<b>Monitor.</b> Every day until harvest the agent records the weather, updates the crop's growth stage and raises alerts. The farmer can send a leaf photo at any time.",
+ "<b>Sell.</b> At harvest the agent prices the crop in each candidate market, subtracts the cost of getting it there, and compares the result with selling at home. Then the land is free and the cycle starts again."
+];
+stepper({count:3, play:$("#cyclePlay"), next:$("#cycleNext"), ms:3200, render:function(i){
+  $$("#cycleFig .stage").forEach(function(s){ s.classList.toggle("lit", +s.dataset.i === i); });
+  $("#cycleSay").innerHTML = cycleText[i];
+}});
+
+/* buy() cases */
+var CASES = {
+ good:{path:[["cache","skip"],["quote","go"],["pay","go"],["check","ok"],["fallback","skip"],["ledger","ok"]],
+  say:["Nothing recent to reuse.","The node quotes $0.01 for a forecast.","The app sets $0.01 aside against the daily cap and pays.","All six fields come back marked ok and the temperatures are plausible. The answer is trusted.","Not needed.","Row written: paid, trusted, $0.01, with the receipt. The report cites Telegraph as the source."]},
+ bad:{path:[["cache","skip"],["quote","go"],["pay","go"],["check","bad"],["fallback","fb"],["ledger","fb"]],
+  say:["Nothing recent to reuse.","The node quotes $0.01 for pest news.","The app pays.","The answer field is marked missing. The answer is rejected.","GDELT, a free news index, supplies the value instead.","Two facts recorded: $0.01 was billed for an answer that was not trusted, and the value used came from the fallback."]},
+ cached:{path:[["cache","ok"],["quote","skip"],["pay","skip"],["check","skip"],["fallback","skip"],["ledger","ok"]],
+  say:["The same forecast was bought and trusted two hours ago, inside its 6-hour window. It is reused.","Skipped.","Skipped. Nothing is spent.","Skipped: it was checked when first bought.","Not needed.","Row written: reused, $0.00."]},
+ broke:{path:[["cache","skip"],["quote","go"],["pay","bad"],["check","skip"],["fallback","fb"],["ledger","fb"]],
+  say:["Nothing recent to reuse.","The quote still works without funds, and confirms the question is valid.","The wallet is empty, so payment is refused. Paying is switched off for a minute so later requests do not keep trying.","Nothing to check.","The free source supplies the value.","Row written: fallback, $0.00, with the quoted price for reference."]},
+ timeout:{path:[["cache","skip"],["quote","go"],["pay","bad"],["check","skip"],["fallback","fb"],["ledger","fb"]],
+  say:["Nothing recent to reuse.","The node quotes a price.","Payment is sent, then the connection drops. The app does not try again: the first payment may have gone through, and a second try could pay twice.","No answer arrived to check.","The free source supplies the value.","Row written with a note about the dropped connection."]}
+};
+var buyTimer = null;
+function runCase(c){
+  if(buyTimer) clearInterval(buyTimer);
+  $$("#buyCases .b").forEach(function(b){ b.classList.toggle("on", b.dataset.c === c); });
+  var nodes = $$("#buyLane .node"), k = 0, cs = CASES[c];
+  nodes.forEach(function(n){ n.className = "node"; });
+  function tick(){
+    if(k >= cs.path.length){ clearInterval(buyTimer); buyTimer = null; return; }
+    var p = cs.path[k]; $('#buyLane .node[data-k="' + p[0] + '"]').classList.add(p[1]);
+    $("#buySay").innerHTML = "<b>" + $('#buyLane .node[data-k="' + p[0] + '"]').firstChild.textContent + ".</b> " + cs.say[k]; k++;
+  }
+  if(reduce){ while(k < cs.path.length) tick(); return; }
+  tick(); buyTimer = setInterval(tick, 1700);
+}
+$$("#buyCases .b").forEach(function(b){ b.addEventListener("click", function(){ runCase(b.dataset.c); }); });
+(function(){ /* resting state: the good case, fully drawn */
+  var cs = CASES.good; cs.path.forEach(function(p){ $('#buyLane .node[data-k="' + p[0] + '"]').classList.add(p[1]); });
+  $("#buySay").innerHTML = "<b>Good paid answer.</b> Quote, pay, check, then one ledger row. Pick a case below to step through it.";
+  $('#buyCases .b[data-c="good"]').classList.add("on");
+})();
+
+/* sequence */
+var seqText = [
+ "<b>1. Ask.</b> The app sends the intent name and its parameters, with no payment attached.",
+ "<b>2. Price.</b> The node answers 402 with the price and the accepted ways to pay. A malformed question is refused here, for free.",
+ "<b>3. Pay.</b> The app checks the price against its cap, signs a payment for exactly that amount, and repeats the request with the signature attached.",
+ "<b>4. Deliver and settle.</b> A miner produces the answer. The node labels each field. The USDC transfer goes to the chain and gets a transaction hash.",
+ "<b>5. Answer.</b> The node returns the result, the field labels, a signal hash and the receipt. The app now runs its own checks."
+];
+stepper({count:5, play:$("#seqPlay"), next:$("#seqNext"), ms:2600, start:4, render:function(i){
+  $$("#seqFig .msg").forEach(function(m, n){ m.classList.toggle("on", n <= i); });
+  $("#seqSay").innerHTML = seqText[i];
+}});
+
+/* weights */
+var W = [["Temperature fit",24],["Water: rain and irrigation",21],["Use of the season's heat",12],["Cycle length fits",11],["Frost",8],["Farm size",7],["Soil acidity (pH)",6],["Soil texture",6],["Air quality",3],["Storm risk",2]];
+var wb = $("#wBars");
+W.forEach(function(w){
+  var row = document.createElement("div"); row.className = "bar-row";
+  row.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span class="v"></span>';
+  row.children[0].textContent = w[0]; row.children[2].textContent = w[1] + "%"; row.querySelector(".fill").dataset.w = w[1] / 24 * 100; wb.appendChild(row);
+});
+function drawW(){ $$("#wBars .fill").forEach(function(f){ f.style.width = "0"; }); setTimeout(function(){ $$("#wBars .fill").forEach(function(f, n){ setTimeout(function(){ f.style.width = f.dataset.w + "%"; }, reduce ? 0 : n * 90); }); }, 30); }
+$("#wPlay").addEventListener("click", drawW);
+$$("#wBars .fill").forEach(function(f){ f.style.width = f.dataset.w + "%"; });
+
+/* run results (paid, used) from the evidence file */
+var RUN = [["Currency conversion",5,5],["Freight rate and transit",5,5],["Shipment delay risk",5,5],["Weather forecast",5,4],["Observed temperature",2,2],["Web search (prices)",7,0],["Air quality",5,0],["Storm alert",5,0],["Port congestion",5,0],["Pest news",3,0],["Seasonal outlook",3,0],["Satellite analysis",3,0],["Explanation wording",2,0]];
+var rb = $("#runBars");
+RUN.forEach(function(r){
+  var row = document.createElement("div"); row.className = "bar-row";
+  row.innerHTML = '<span></span><div class="track"><div class="fill"></div><div class="fill rej"></div></div><span class="v"></span>';
+  row.children[0].textContent = r[0]; row.children[2].textContent = r[2] + "/" + r[1];
+  var f = row.querySelectorAll(".fill"); f[0].dataset.w = r[2] / 7 * 100; f[1].dataset.w = (r[1] - r[2]) / 7 * 100; rb.appendChild(row);
+});
+function drawRun(anim){ $$("#runBars .fill").forEach(function(f){ if(anim) f.style.width = "0"; }); setTimeout(function(){ $$("#runBars .fill").forEach(function(f){ f.style.width = f.dataset.w + "%"; }); }, anim ? 40 : 0); }
+$("#runPlay").addEventListener("click", function(){ drawRun(true); }); drawRun(false);
+
+/* GDD calculator */
+function gddDay(tmax, tmin, base, cut){ return Math.max(0, (Math.min(tmax, cut) + tmin) / 2 - base); }
+function gCalc(){
+  var mx = +$("#gMax").value, mn = +$("#gMin").value, b = +$("#gBase").value, c = +$("#gCut").value;
+  $("#oMax").textContent = mx + " °C"; $("#oMin").textContent = mn + " °C"; $("#oBase").textContent = b + " °C"; $("#oCut").textContent = c + " °C";
+  var g = gddDay(mx, mn, b, c);
+  $("#gOut").textContent = g.toFixed(1) + " degree days";
+  $("#gWhy").textContent = g === 0 ? "The day's average is at or below the base, so the crop does not advance." : "(" + Math.min(mx, c) + " + " + mn + ") ÷ 2 − " + b + (mx > c ? ". The maximum was capped at the cutoff." : ".");
+}
+["gMax","gMin","gBase","gCut"].forEach(function(id){ $("#" + id).addEventListener("input", gCalc); }); gCalc();
+
+/* GDD season */
+var STAGES = [["Emergence",0],["Tillering",0.1],["Stem elongation",0.3],["Heading",0.55],["Grain filling",0.65],["Ripening",0.9]], NEED = 1800, DAYS = 150;
+var daily = [], total = 0;
+for(var d = 0; d < DAYS; d++){ var mean = 12 - 7 * Math.cos((d - 40) / DAYS * 2 * Math.PI) + (d > 100 ? (d - 100) * 0.12 : 0); var v = Math.max(0, mean); daily.push(v); total += v; }
+daily = daily.map(function(v){ return v * NEED / total; });
+var gb = $("#gddBars"), mxd = Math.max.apply(null, daily);
+daily.forEach(function(v){ var s = document.createElement("span"); s.style.height = Math.max(3, v / mxd * 100) + "%"; gb.appendChild(s); });
+var sb = $("#stageBar");
+STAGES.forEach(function(s, n){ var e = document.createElement("div"); var end = n < STAGES.length - 1 ? STAGES[n + 1][1] : 1; e.style.flex = (end - s[1]) + " 0 0"; e.textContent = s[0]; e.title = s[0]; sb.appendChild(e); });
+var gddTimer = null;
+function gddShow(day){
+  var acc = 0; $$("#gddBars span").forEach(function(s, n){ var on = n < day; s.classList.toggle("done", on); if(on) acc += daily[n]; });
+  var frac = acc / NEED, cur = 0; STAGES.forEach(function(s, n){ if(frac >= s[1]) cur = n; });
+  $$("#stageBar div").forEach(function(e, n){ e.classList.toggle("cur", n === cur && day > 0 && day < DAYS); e.classList.toggle("past", n < cur || day >= DAYS); });
+  $("#gddSay").innerHTML = day === 0 ? "<b>Day 0.</b> Sown. Each bar is one day's degree days; winter days add little." :
+    day >= DAYS ? "<b>Day " + DAYS + ".</b> 1,800 degree days reached: ready to harvest." :
+    "<b>Day " + day + ".</b> " + Math.round(acc).toLocaleString() + " of 1,800 degree days (" + Math.round(frac * 100) + "%). Stage: " + STAGES[cur][0] + ".";
+}
+function gddStop(){ if(gddTimer){ clearInterval(gddTimer); gddTimer = null; } $("#gddPlay").textContent = "Play season"; }
+$("#gddPlay").addEventListener("click", function(){
+  if(gddTimer){ gddStop(); return; }
+  var day = 0; this.textContent = "Pause"; gddShow(0);
+  gddTimer = setInterval(function(){ day += 2; if(day >= DAYS){ gddShow(DAYS); gddStop(); return; } gddShow(day); }, reduce ? 10 : 70);
+});
+$("#gddReset").addEventListener("click", function(){ gddStop(); gddShow(0); });
+gddShow(90);
+
+/* vision chain */
+var visText = [
+ "<b>Photo checks.</b> The file must really be a JPEG, PNG, WebP or GIF and under 10 MB. A web address must be https and point at a public host.",
+ "<b>Telegraph caption.</b> A paid description of the photo. It is read by keyword rules that understand negation, so \"no signs of blight\" is not read as blight.",
+ "<b>Local classifier.</b> If the caption was not confident, the offline network gives a class such as Tomato, late blight, with a confidence.",
+ "<b>Claude vision.</b> Used only if a key is configured and the earlier readers were not confident.",
+ "<b>Rule match.</b> The reading is mapped to a disease rule, which supplies symptoms to confirm and remedies. With no confident reading, the farmer gets a checklist to inspect by hand. A diagnosis is never invented."
+];
+stepper({count:5, play:$("#visPlay"), next:$("#visNext"), ms:2800, start:4, render:function(i){
+  $$("#visFig .node").forEach(function(n, k){ n.classList.toggle("go", k === i); n.classList.toggle("ok", k < i); });
+  $("#visSay").innerHTML = visText[i];
+}});
+
+/* layers */
+var layText = [
+ "<b>Entry.</b> A command or a click on the dashboard names a farm and a stage.",
+ "<b>Stage.</b> The stage decides what it needs to know: for a plan, a forecast, storm risk, soil, climate history and so on.",
+ "<b>Gateway.</b> Each need becomes one buy() call. This is the only door to the outside.",
+ "<b>Outside.</b> Telegraph answers for payment, or a free source answers when it cannot. Either way a ledger row is written.",
+ "<b>Engine.</b> Pure rules turn the gathered values into scores, stages, alerts or verdicts. No network, so the same inputs always give the same result.",
+ "<b>Report.</b> The stage assembles the report, stores it, and returns it with the source of every value."
+];
+stepper({count:6, play:$("#layPlay"), next:$("#layNext"), ms:2400, start:5, render:function(i){
+  $$("#layFig .node").forEach(function(n, k){ n.classList.toggle("go", k === i); n.classList.toggle("ok", k < i); });
+  $("#laySay").innerHTML = layText[i];
+}});
+
+/* netback calculator */
+function nCalc(){
+  var P = +$("#nP").value, F = +$("#nF").value, H = +$("#nH").value, I = +$("#nI").value, D = +$("#nD").value, T = +$("#nT").value, S = +$("#nS").value;
+  $("#oP").textContent = "$" + P.toFixed(2); $("#oF").textContent = "$" + F.toFixed(2); $("#oH").textContent = "$" + H.toFixed(2); $("#oI").textContent = "$" + I.toFixed(2); $("#oD").textContent = "$" + D.toFixed(2); $("#oT").textContent = T + " days"; $("#oS").textContent = S + " days";
+  var nb = P - F - H - I, need = D * 1.15, fresh = T + 3 <= S;
+  $("#nOut").textContent = "$" + nb.toFixed(2);
+  var pill, why;
+  if(!fresh){ pill = '<span class="pill no">Avoid</span>'; why = "The journey takes " + T + " days and the crop keeps for " + S + ". With the 3-day buffer it would not arrive in saleable condition."; }
+  else if(nb >= need){ pill = '<span class="pill ok">Sell</span>'; why = "$" + nb.toFixed(2) + " is at least 15% above the home price ($" + need.toFixed(2) + " needed)."; }
+  else if(nb > D){ pill = '<span class="pill hold">Consider</span>'; why = "Above the home price of $" + D.toFixed(2) + ", but by less than the 15% margin that covers the extra risk of exporting."; }
+  else { pill = '<span class="pill no">Avoid</span>'; why = "The home price of $" + D.toFixed(2) + " beats what is left after export costs. Sell at home."; }
+  $("#nPill").innerHTML = pill; $("#nWhy").textContent = why;
+}
+["nP","nF","nH","nI","nD","nT","nS"].forEach(function(id){ $("#" + id).addEventListener("input", nCalc); }); nCalc();
+})();
+</script>
+</body>
+</html>
