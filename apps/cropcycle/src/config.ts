@@ -35,7 +35,8 @@ export const config = {
 
   // Ethereum Sepolia contracts used by H2 (telegraph-docs/protocol/addresses-and-params.md)
   chainId: 11155111,
-  diamond: "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b" as const,
+  // Replaced 0x3624EB01…b99b on 2026-11-17; nothing watches the old Diamond.
+  diamond: "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b" as const,
   usdc: "0xcc194e1a843B658526D0D5C431f670028582Ae17" as const,
   machina: "0xd68305cA83C7AF42A4F720144E7416fB53F8AaF4" as const,
   swapRouter: "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E" as const,

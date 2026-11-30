@@ -22,6 +22,7 @@
 import { db } from "./db.js";
 import { Telegraph, TelegraphError, fieldsOk, type AskResult } from "./telegraph.js";
 import type { Bought, Stage } from "./types.js";
+import { directMiner, quoteOnlyReason } from "./routing.js";
 
 export interface Fallback {
   /** Name of the free public source, e.g. "Open-Meteo". */
@@ -132,13 +133,16 @@ export async function buy(intent: string, params: Record<string, unknown>, opts:
   let note: string | undefined;
   let quoteUsd: number | undefined;
   let billedUsd = 0;
-  const mayPay = t.canPay && !payingOff && !opts.quoteOnly;
+  const skipReason = opts.quoteOnly ? undefined : quoteOnlyReason(intent);
+  const mayPay = t.canPay && !payingOff && !opts.quoteOnly && !skipReason;
+  let direct = directMiner(intent);
+  const directNote = (why: string) => `direct ask to ${direct} refused before payment (${why}); routed by the node instead`;
 
   if (mayPay) {
     const tries = (opts.retries ?? 2) + 1;
     for (let i = 0; i < tries; i++) {
       try {
-        const r = await t.ask(request);
+        const r = await t.ask(request, direct);
         const problem = judge(r, need, opts.sanity);
         if (!problem) {
           return record(opts, started, { ...base, ...fromAsk(r), mode: "paid", trusted: true, value: r.result ?? {} }, r);
@@ -152,7 +156,15 @@ export async function buy(intent: string, params: Record<string, unknown>, opts:
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         const status = e instanceof TelegraphError ? e.status : 0;
-        note = `Telegraph ask failed${status ? ` (${status})` : ""}: ${msg.slice(0, 200)}`;
+        // A named miner that refuses with an HTTP error was not paid (direct-ask
+        // errors come before payment), so the same ask may go to the router.
+        if (direct && e instanceof TelegraphError && status !== 402) {
+          note = directNote(`${status} ${msg.slice(0, 120)}`);
+          direct = undefined;
+          i--;
+          continue;
+        }
+        note = `${note ? `${note}; ` : ""}Telegraph ask failed${status ? ` (${status})` : ""}: ${msg.slice(0, 200)}`;
         if (status === 400) break; // bad params: retrying cannot help
         // Only a failure before any payment was sent is retried. A timeout or
         // dropped connection may have happened after the node took payment, and
@@ -169,7 +181,11 @@ export async function buy(intent: string, params: Record<string, unknown>, opts:
       }
     }
   } else {
-    note = opts.quoteOnly ? "quote only (caller asked not to pay)" : `Telegraph not paid: ${!t.canPay ? "no PRIVATE_KEY in .env" : payingOff}`;
+    note = opts.quoteOnly
+      ? "quote only (caller asked not to pay)"
+      : skipReason
+        ? `quote only: paid answers on this intent are not usable (${skipReason}); see src/routing.ts`
+        : `Telegraph not paid: ${!t.canPay ? "no PRIVATE_KEY in .env" : payingOff}`;
   }
 
   // A free quote still proves the intent exists, the params validate and what it would cost.

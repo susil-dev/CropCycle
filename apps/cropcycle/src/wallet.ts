@@ -11,11 +11,7 @@ const usdcAbi = parseAbi([
   "function approve(address spender, uint256 amount) returns (bool)",
   "function balanceOf(address owner) view returns (uint256)",
 ]);
-const escrowAbi = parseAbi([
-  "function depositUSDC(uint256 amount)",
-  "function effectiveBalance(address agent) view returns (uint256)",
-  "function agentDebt(address agent) view returns (uint256)",
-]);
+const escrowAbi = parseAbi(["function depositUSDC(uint256 amount)"]);
 
 const publicClient = createPublicClient({ chain: sepolia, transport: http(config.rpcUrl) });
 
@@ -31,26 +27,35 @@ export function createWallet(): { key: `0x${string}`; address: string } {
   return { key, address: privateKeyToAccount(key).address };
 }
 
+// The Diamond holds deposits; charges live in the node's ledger roots, so the
+// node's ledger account is the balance asks are checked against.
+async function escrowAccount(address: string): Promise<{ escrow: bigint; debt: bigint }> {
+  const res = await fetch(`${config.nodeUrl}/v1/ledger/account/${address}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`node ledger account: HTTP ${res.status}`);
+  const a = (await res.json()) as { available?: string; balance?: string };
+  const available = BigInt(a.available ?? "0");
+  const balance = BigInt(a.balance ?? "0");
+  return { escrow: available > 0n ? available : 0n, debt: balance < 0n ? -balance : 0n };
+}
+
 /** Balances as numbers, for the dashboard. */
 export async function walletBalances(): Promise<{ address: string; eth: number; usdc: number; escrow: number; debt: number } | undefined> {
   if (!config.privateKey) return undefined;
   const address = privateKeyToAccount(config.privateKey).address;
-  const [eth, usdc, escrow, debt] = await Promise.all([
+  const [eth, usdc, { escrow, debt }] = await Promise.all([
     publicClient.getBalance({ address }),
     publicClient.readContract({ address: config.usdc, abi: usdcAbi, functionName: "balanceOf", args: [address] }),
-    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "effectiveBalance", args: [address] }),
-    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "agentDebt", args: [address] }),
+    escrowAccount(address),
   ]);
   return { address, eth: Number(formatEther(eth)), usdc: Number(formatUnits(usdc, 6)), escrow: Number(formatUnits(escrow, 6)), debt: Number(formatUnits(debt, 6)) };
 }
 
 export async function walletStatus() {
   const address = privateKeyToAccount(config.privateKey ?? missingKey()).address;
-  const [eth, usdc, escrow, debt] = await Promise.all([
+  const [eth, usdc, { escrow, debt }] = await Promise.all([
     publicClient.getBalance({ address }),
     publicClient.readContract({ address: config.usdc, abi: usdcAbi, functionName: "balanceOf", args: [address] }),
-    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "effectiveBalance", args: [address] }),
-    publicClient.readContract({ address: config.diamond, abi: escrowAbi, functionName: "agentDebt", args: [address] }),
+    escrowAccount(address),
   ]);
   console.log(`address          ${address}`);
   console.log(`Sepolia ETH      ${formatEther(eth)}`);

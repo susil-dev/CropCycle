@@ -32,6 +32,7 @@ export const diamondAbi = parseAbi([
   "function isCanonicalIntent(string) view returns (bool)",
   "function intentKind(string) view returns (uint8)",
   "function intentProposalParams() view returns (uint256, uint256)",
+  "function machinaToken() view returns (address)",
   "function entityBonds() view returns (uint64, uint64, uint256, uint256)",
   "function proposeIntent(string name, string description, (uint8 comparatorCode, uint32 toleranceBps, uint64 scale, string[] questionKeys, string questionTemplate, string label, string fusion, string responseFormat, string truthParams) spec)",
   "function getIntentProposal(string name) view returns ((address proposer, uint256 meta, string description, (uint8 comparatorCode, uint32 toleranceBps, uint64 scale, string[] questionKeys, string questionTemplate, string label, string fusion, string responseFormat, string truthParams) spec))",
@@ -207,16 +208,22 @@ async function main() {
   }
   console.log("local rule check: OK");
 
-  // balances and bond
+  // balances and bond. The Diamond of 2026-11-17 has no MACHINA token set and
+  // takes bonds in test USDC at face value; the older one took MACHINA.
   const bondUsd = bondParams[0];
-  const bondMachina = await machinaForUsd(pc, bondUsd);
+  const machinaAddr = (await pc.readContract({ address: D, abi: diamondAbi, functionName: "machinaToken" }).catch(() => config.machina)) as Address;
+  const inUsdc = /^0x0{40}$/i.test(machinaAddr);
+  const bondToken = (inUsdc ? config.usdc : machinaAddr) as Address;
+  const decimals = inUsdc ? 6 : 18;
+  const symbol = inUsdc ? "USDC" : "MACHINA";
+  const bondMachina = inUsdc ? bondUsd : await machinaForUsd(pc, bondUsd);
   const [eth, machina, allowance] = await Promise.all([
     pc.getBalance({ address: account.address }),
-    pc.readContract({ address: config.machina, abi: erc20Abi, functionName: "balanceOf", args: [account.address] }),
-    pc.readContract({ address: config.machina, abi: erc20Abi, functionName: "allowance", args: [account.address, D] }),
+    pc.readContract({ address: bondToken, abi: erc20Abi, functionName: "balanceOf", args: [account.address] }),
+    pc.readContract({ address: bondToken, abi: erc20Abi, functionName: "allowance", args: [account.address, D] }),
   ]);
-  console.log(`bond: $${formatUnits(bondUsd, 6)} = about ${formatUnits(bondMachina, 18)} MACHINA at the pool price (intentProposalParams() returned [${bondParams.join(", ")}]; its second value is 0, so the MACHINA amount is taken from the pool)`);
-  console.log(`wallet: ${formatEther(eth)} ETH, ${formatUnits(machina, 18)} MACHINA, allowance to Diamond ${formatUnits(allowance, 18)} MACHINA`);
+  console.log(`bond: $${formatUnits(bondUsd, 6)} = ${formatUnits(bondMachina, decimals)} ${symbol} (intentProposalParams() returned [${bondParams.join(", ")}])`);
+  console.log(`wallet: ${formatEther(eth)} ETH, ${formatUnits(machina, decimals)} ${symbol}, allowance to Diamond ${formatUnits(allowance, decimals)} ${symbol}`);
 
   const call = { address: D, abi: diamondAbi, functionName: "proposeIntent" as const, args: [p.name, p.description, specTuple(p.spec)] as const, account: account.address };
 
@@ -229,7 +236,7 @@ async function main() {
   }
   // 2. with MACHINA and allowance granted by a state override
   const need = bondMachina * 3n; // generous: the amount is taken at the pool price at call time
-  const override = await erc20Override(pc, config.machina, account.address, D, need, need);
+  const override = await erc20Override(pc, bondToken, account.address, D, need, need);
   let sim2 = "not run (no storage layout matched or the RPC has no state overrides)";
   let sim2ok = false;
   if (override) {
@@ -247,7 +254,7 @@ async function main() {
       sim2 = `reverts: ${revertText(e)}`;
     }
   }
-  console.log(`simulation 2 (with MACHINA + allowance overridden): ${sim2}`);
+  console.log(`simulation 2 (with ${symbol} + allowance overridden): ${sim2}`);
 
   const cast =
     `cast send ${D} "proposeIntent(string,string,(uint8,uint32,uint64,string[],string,string,string,string,string))" ` +
@@ -266,14 +273,14 @@ async function main() {
     process.exit(3);
   }
   if (machina < bondMachina) {
-    console.log(`\nBLOCKED: need about ${formatUnits(bondMachina, 18)} MACHINA for the bond, have ${formatUnits(machina, 18)}. Run: npx tsx scripts/get-machina.ts --send`);
+    console.log(`\nBLOCKED: need ${formatUnits(bondMachina, decimals)} ${symbol} for the bond, have ${formatUnits(machina, decimals)}. ${inUsdc ? "Run: npm run cc -- wallet mint 5" : "Run: npx tsx scripts/get-machina.ts --send"}`);
     process.exit(4);
   }
   const wallet = createWalletClient({ account, chain: sepolia, transport: http(config.rpcUrl) });
   const hashes: Record<string, Hex> = {};
   if (allowance < bondMachina * 2n) {
     const approveAmount = bondMachina * 3n;
-    hashes.approve = await wallet.writeContract({ address: config.machina, abi: erc20Abi, functionName: "approve", args: [D, approveAmount] });
+    hashes.approve = await wallet.writeContract({ address: bondToken, abi: erc20Abi, functionName: "approve", args: [D, approveAmount] });
     console.log(`approve tx ${hashes.approve}`);
     await pc.waitForTransactionReceipt({ hash: hashes.approve });
   }

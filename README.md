@@ -24,4 +24,5 @@ To pay Telegraph for real on Sepolia testnet, follow [docs/TUTORIAL.md](apps/cro
 |---|---|
 | [`apps/cropcycle/docs/`](apps/cropcycle/docs/) | Decisions and assumptions, evidence of what ran, the submission answers |
 | [`docs/`](docs/) | Background notes on Telegraph and the hackathon |
+| [`scoring/`](scoring/) | H2 rubrics, a miner scorecard script, and the scorer and fixer agents (`.claude/agents/`) that score the app and act on the findings |
 | [`experiments/telegraph-sample/`](experiments/telegraph-sample/) | An earlier minimal Telegraph client, kept for reference |

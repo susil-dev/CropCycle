@@ -376,7 +376,10 @@ describe("runSell", () => {
     resetTradeCache();
   });
 
-  test("paid path: parses answers, catches inverted FX, ranks and saves", async () => {
+  test("paid path: parses answers, catches inverted FX, ranks and saves", async (t) => {
+    // WEB_SEARCH_GENERAL is quote-only in src/routing.ts; this test is about parsing paid answers.
+    process.env.CROPCYCLE_QUOTE_ONLY = "off";
+    t.after(() => delete process.env.CROPCYCLE_QUOTE_ONLY);
     stubFetch(RATES);
     const fake = fakeTelegraph(true, (intent, p) => {
       switch (intent) {

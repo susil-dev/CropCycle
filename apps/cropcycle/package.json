@@ -9,7 +9,9 @@
     "serve": "tsx src/server.ts",
     "daily": "tsx src/cli.ts daily",
     "test": "CROPCYCLE_RETRY_MS=0 tsx --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "miner:stage": "bash scripts/stage-miner.sh",
+    "miner:register": "tsx scripts/register-miner.ts"
   },
   "engines": {
     "node": ">=22.5"

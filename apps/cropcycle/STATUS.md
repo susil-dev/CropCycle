@@ -22,13 +22,15 @@ The agent buys outside data from Telegraph (a paid marketplace of data and AI an
 
 | Item | State |
 |---|---|
-| Code | Complete and working end to end. 201 tests pass (`npm test`). `npm run typecheck` is clean. |
+| Code | Complete and working end to end. 217 tests pass (`npm test`). `npm run typecheck` is clean. |
 | Paid Telegraph run | Done 2026-11-14: 55 paid asks, $0.55 test USDC, all x402 with on-chain settlement. 21 answers usable, 34 billed but rejected. See `docs/EVIDENCE.md`. |
 | Evaluation material | 199 rows uploaded and accepted on six intents (2026-11-12). |
-| Intent proposals | Five sent on chain 2026-11-14, awaiting admin approval. Specs in `intents/`. |
+| Intent proposals | Five sent 2026-11-14 to the **retired** Diamond `0x3624…`, so no node will ever see them. Re-send to the new Diamond is ready and dry-run clean (bond now $1 test USDC each): `npx tsx scripts/propose-intent.ts <NAME> --send`. Not sent yet (2026-11-30). |
+| Payment rail | Since the 2026-11-17 redeploy the node offers x402 only on Base Sepolia and Solana devnet; Ethereum Sepolia is escrow only. Escrow funded with 2 test USDC on the new Diamond on 2026-11-30 (deposit tx `0x41af2286…`); a paid escrow ask was verified the same day. |
+| Own miner | `miner/` (CropCycle Farm Signals: weather forecast, storm alert, news search), deployed to https://cropcycle-miner.netlify.app on 2026-11-30. **Not registered on chain yet**: the Netlify site still has team-login protection on, which the node cannot pass. Once it is off: `npm run miner:register` (dry run), then `npm run miner:register -- --send`. See section 16. |
 | Independent rubric score | 34, 40, 41 out of 100 over three rounds, before the paid run (`docs/review/`). Winning needs 70, with 24 of 35 on technical quality. |
 | Git | Repo root is two levels up (`Telegraph-Hackathon/`), remote `github.com/susil-dev/CropCycle`. **The repo is private at the owner's request. Do not make it public or suggest it.** |
-| Wallet | Burner address `0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd`, funded with Sepolia ETH, test USDC and some MACHINA. |
+| Wallet | Burner address `0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd`, funded with Sepolia ETH, test USDC (11.19 on 2026-11-30) and 2 USDC escrow on the new Diamond. MACHINA is no longer used. |
 
 Not done, and only the owner can do them: demo video, public posts, outside users, judge access to the repo, starring `telegraphprotocol/bounties`.
 
@@ -188,7 +190,9 @@ Failure handling: `400 invalid_params` is not retried; 5xx is retried with backo
 `POST /engine/v1/ask {intent, params}` returns `402` with a `PAYMENT-REQUIRED` header (base64 JSON listing `exact` and `escrow` options). The client reserves the amount against the cap, then pays:
 
 - **escrow**: `personal_sign` of the node's template, sent in `X-PAYMENT`. Needs a prior deposit. Settles once per epoch (3 hours).
-- **x402 exact**: an EIP-3009 signed USDC transfer, sent in `PAYMENT-SIGNATURE`. Settles on chain per ask. The paid run used this for all 55 asks.
+- **x402 exact**: an EIP-3009 signed USDC transfer, sent in `PAYMENT-SIGNATURE`. Settles on chain per ask. The paid run used this for all 55 asks; since 2026-11-17 the node offers it only on Base Sepolia and Solana, which this client does not sign for, so asks now pay by escrow.
+
+Routing, in `src/routing.ts`: intents our own miner serves are sent as direct asks (`POST /engine/v1/ask/{miner}`); if the node refuses a direct ask before payment (for example `404 miner_not_found`), the same ask goes to the router. Five intents whose paid answers never passed the checks are quote-only and use their fallback. `CROPCYCLE_DIRECT=off` and `CROPCYCLE_QUOTE_ONLY=off` turn either off.
 
 A `200` carries `result`, `field_status`, `signal_hash` and a receipt header (`X-TELEGRAPH-RECEIPT` or `X-PAYMENT-RESPONSE`) with `receipt_hash`, `epoch_id` and `tx_hash`.
 
@@ -239,7 +243,9 @@ Binds 127.0.0.1 only. `guard()` requires a localhost Host header, GET or POST on
 ## 12. Telegraph facts found on the live network
 
 - Node `http://13.237.89.59:7148`. The documented devnode host does not resolve from here.
-- Diamond contract `0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b`; test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (anyone can mint); MACHINA `0xd68305cA83C7AF42A4F720144E7416fB53F8AaF4`.
+- Diamond contract `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b` since 2026-11-17 (it replaced `0x3624EB01…b99b`, now retired: balances and registrations there are not seen). Test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (anyone can mint). The new Diamond has no MACHINA token; all bonds are test USDC. Escrow balance is read from the node (`GET /v1/ledger/account/<address>`), not the contract.
+- A direct ask (`POST /engine/v1/ask/{minerId}`) names the miner; a `miner` field on a routed ask is ignored.
+- GDELT reads a lowercase `or` as a boolean and refuses it outside parentheses, and rate-limits to one request per 5 seconds; `miner/core.ts` `gdeltQuery()` rewrites plain phrases.
 - Live intents carry a `_GENERAL` suffix. An ask costs about $0.01.
 - `AIR_QUALITY_INDEX_GENERAL` and `IMAGE_CAPTIONING_GENERAL` have no input schema: typed params get `400 no_input_schema`, so they are sent as `{intent, query}` and their answers have no typed fields.
 - In the paid run, usable intents were `CURRENCY_EXCHANGE_CONVERT`, `SHIP_RATE_ETA_GENERAL`, `SHIPMENT_DELAY_RISK_GENERAL`, `WEATHER_FORECAST_GENERAL`, `WEATHER_CHECK_TEMPERATURE`. Unusable: web search, news, research, storm alert, air quality, satellite, port congestion, chat completion (missing fields, or a miner on an unrelated subject).
@@ -278,3 +284,20 @@ Binds 127.0.0.1 only. `guard()` requires a localhost Host header, GET or POST on
 - Add a crop, disease or market: edit the JSON in `src/data/`; `test/data.test.ts` checks shape and cross-references.
 - Tests must not touch the network. `test/telegraph.test.ts` runs the real client against a fake node on localhost; plan tests use saved normals in `test/fixtures/`.
 - After a change: `npm run typecheck && npm test`.
+
+## 16. Own miner (`miner/`)
+
+CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL` and `NEWS_SEARCH_GENERAL` with the same code the app uses for its fallbacks (`src/fallback/weather.ts`, `src/fallback/current.ts`), so the paid answer and the fallback cannot disagree. Places may be names (geocoded by Open-Meteo) or `lat,lon`.
+
+| File | Role |
+|---|---|
+| `miner/core.ts` | Place resolution, window sizing, forecast, storm, GDELT query rewrite and news |
+| `miner/http.ts` | GET handler: intent fields as JSON, or a real HTTP error (so the caller is not charged) |
+| `miner/netlify/functions/*.mts` | `/v1/forecast`, `/v1/storm`, `/v1/news`, `/v1/health` |
+| `miner/public/miner.yaml` | The registered YAML (id 7311202, slug `cropcycle-farm-signals`); its SHA-256 goes on chain |
+| `scripts/stage-miner.sh` | `npm run miner:stage`: copies only the miner's files into `.miner-stage/` for deploy, so `.env` can never be uploaded |
+| `scripts/register-miner.ts` | `npm run miner:register [-- --send] [--update <id>]`: hashes the served YAML, checks it equals the local file, checks the endpoints, then registers (bond 1.20 test USDC for 3 intents) |
+
+Netlify project `cropcycle-miner` (site id `ca6ba2bb-99ac-4a2e-a59e-f142410a68cb`). After any change to `miner/` or the two fallback files: stage, deploy, and if `miner.yaml` changed, `--update <registrationId>`.
+
+New miners get routed traffic only after the epoch tournament scores them, so the app asks this miner directly.

@@ -172,12 +172,14 @@ export class Telegraph {
 
   // ---------- paid ask ----------
 
-  async ask(req: AskRequest): Promise<AskResult> {
+  /** With `minerId`, a direct ask to that miner: no routing and no node-side fallback. */
+  async ask(req: AskRequest, minerId?: string): Promise<AskResult> {
     if (!this.account || !this.x402) {
       throw new Error("No PRIVATE_KEY set: can quote but not pay. Run: npm run cc -- wallet new.");
     }
 
-    const first = await this.post("/engine/v1/ask", req);
+    const path = minerId ? `/engine/v1/ask/${encodeURIComponent(minerId)}` : "/engine/v1/ask";
+    const first = await this.post(path, req);
     if (first.status !== 402) throw new TelegraphError(errorText(first.body), first.status, first.body);
     const required = this.x402.getPaymentRequiredResponse((h) => first.res.headers.get(h), first.body);
 
@@ -199,7 +201,7 @@ export class Telegraph {
     }
     this.reservedUusdc += amount;
     try {
-      return await this.pay(req, required);
+      return await this.pay(path, req, required);
     } finally {
       this.reservedUusdc -= amount;
     }
@@ -210,11 +212,11 @@ export class Telegraph {
     this.escrowEmpty = false;
   }
 
-  private async pay(req: AskRequest, required: ReturnType<x402HTTPClient["getPaymentRequiredResponse"]>): Promise<AskResult> {
+  private async pay(path: string, req: AskRequest, required: ReturnType<x402HTTPClient["getPaymentRequiredResponse"]>): Promise<AskResult> {
     // 1) escrow: a personal_sign message, settled at the epoch close
     const escrow = required.accepts.find((a) => a.scheme === "escrow");
     if (escrow && this.payment !== "x402" && !this.escrowEmpty) {
-      const res = await this.post("/engine/v1/ask", req, { "X-PAYMENT": await this.escrowHeader(escrow) });
+      const res = await this.post(path, req, { "X-PAYMENT": await this.escrowHeader(escrow) });
       if (res.status === 200) return this.finish(res, "escrow", Number(escrow.amount));
       const reason = errorText(res.body);
       if (res.status !== 402 || this.payment === "escrow") throw new TelegraphError(reason, res.status, res.body);
@@ -226,7 +228,7 @@ export class Telegraph {
     if (exact.length === 0) throw new Error("The node offered no x402 payment option");
     const amount = Number(exact[0]!.amount);
     const payload = await this.x402!.createPaymentPayload({ ...required, accepts: exact });
-    const res = await this.post("/engine/v1/ask", req, this.x402!.encodePaymentSignatureHeader(payload));
+    const res = await this.post(path, req, this.x402!.encodePaymentSignatureHeader(payload));
     if (res.status === 402) {
       // A payment that does not verify gets a bare 402, same as no payment.
       throw new TelegraphError("x402 payment not accepted: is there test USDC in the wallet? (npm run cc -- wallet status)", 402, res.body);

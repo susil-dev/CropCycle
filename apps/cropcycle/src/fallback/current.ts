@@ -185,7 +185,10 @@ export function gdeltUrl(query: string): string {
 
 /** GDELT DOC 2.0 article list mapped to NEWS_SEARCH_GENERAL's fields (titles only, no summarising). */
 export async function fetchNews(query: string): Promise<Record<string, unknown>> {
-  const j = await fetchJson(gdeltUrl(query));
+  return newsFromGdelt(await fetchJson(gdeltUrl(query)));
+}
+
+export function newsFromGdelt(j: any): Record<string, unknown> {
   const arts: any[] = Array.isArray(j?.articles) ? j.articles : [];
   return {
     answer: arts.map((a) => `${a.title} (${a.domain}, ${a.seendate})`).join("\n"),

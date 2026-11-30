@@ -1,0 +1,143 @@
+version: "1"
+kind: miner
+id: 7311202
+slug: cropcycle-farm-signals
+protocol: generic
+name: CropCycle Farm Signals
+description: >-
+  Farm weather and pest-news signals for any place on earth, built for farming
+  agents. Weather forecast and storm risk come from the Open-Meteo forecast
+  (no key, CC BY 4.0); storm risk is the worst of gusts, daily rain and
+  thunderstorm or hail codes over the window. Pest and crop news comes from
+  GDELT DOC 2.0 article lists over the last 14 days, titles and links only,
+  nothing summarised or invented. Places may be a name ("Nakuru, Kenya") or
+  "lat,lon". Every answer carries the upstream URL it was computed from.
+base_url: https://cropcycle-miner.netlify.app
+
+docs:
+  website: https://cropcycle-miner.netlify.app
+
+auth:
+  type: none
+
+limitations:
+  - code: ACCOUNT_QUOTA
+    message: Open-Meteo free tier allows 10000 requests per day
+    property: rate
+    value_num: 10000
+    window_seconds: 86400
+
+errors:
+  message_path: error
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /forecast
+    external_path: /v1/forecast
+    method: GET
+    description: >-
+      Weather forecast for a named place or lat,lon over a window of hours:
+      highest and lowest temperature in degrees Celsius, peak chance of
+      precipitation in percent, total precipitation in mm and the expected
+      condition in plain words, from the Open-Meteo daily forecast.
+    intents: [WEATHER_FORECAST_GENERAL]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "A place name, optionally followed by region or country after commas (for example 'Nakuru, Kenya'), or decimal 'lat,lon' (for example '-0.28,36.07')."
+        optional:
+          - name: window_hours
+            type: integer
+            intents: ["*"]
+            description: "Forecast window in hours from today. 24 means today only. Defaults to 24; windows longer than 384 hours are cut to 16 days."
+  - path: /storm
+    external_path: /v1/storm
+    method: GET
+    description: >-
+      Storm and weather-disruption risk for a named place or lat,lon over a
+      window of hours: a 0 to 1 risk score, the grade LOW, MODERATE, HIGH or
+      SEVERE, peak wind gust in km/h and total precipitation in mm, derived
+      from the Open-Meteo daily forecast.
+    intents: [STORM_ALERT_GENERAL]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "A place name, optionally followed by region or country after commas (for example 'Dhaka, Bangladesh'), or decimal 'lat,lon'."
+        optional:
+          - name: window_hours
+            type: integer
+            intents: ["*"]
+            description: "Window to assess in hours from today. Defaults to 72; longer than 384 hours is cut to 16 days."
+  - path: /news
+    external_path: /v1/news
+    method: GET
+    description: >-
+      Recent news articles on a topic, entity or event from the last 14 days,
+      from GDELT DOC 2.0: article titles with outlet and date, the article
+      links, and how many were found. Plain phrases and 'a or b' lists are
+      accepted and turned into a GDELT query.
+    intents: [NEWS_SEARCH_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "What to search the news for, as plain words, for example 'fall armyworm or locust outbreaks in Kenya'. Place names are kept as search terms."
+  - path: /health
+    external_path: /v1/health
+    method: GET
+    description: Liveness check. Returns ok true.
+
+intent_mapping:
+  WEATHER_FORECAST_GENERAL:
+    endpoint: /forecast
+    input:
+      location: { from: location }
+      window_hours: { from: window_hours }
+    output:
+      location: { path: location }
+      when: { path: when }
+      temp_max_c: { path: temp_max_c }
+      temp_min_c: { path: temp_min_c }
+      precipitation_probability_pct: { path: precipitation_probability_pct }
+      condition: { path: condition }
+  STORM_ALERT_GENERAL:
+    endpoint: /storm
+    input:
+      location: { from: location }
+      window_hours: { from: window_hours }
+    output:
+      location: { path: location }
+      risk_score: { path: risk_score }
+      risk_level: { path: risk_level }
+      peak_gust_kmh: { path: peak_gust_kmh }
+      precipitation_mm: { path: precipitation_mm }
+      window: { path: window }
+  NEWS_SEARCH_GENERAL:
+    endpoint: /news
+    input:
+      query: { from: query }
+    output:
+      answer: { path: answer }
+      result_count: { path: result_count }
+      sources: { path: sources }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: summary
+  supported_intents:
+    - WEATHER_FORECAST_GENERAL
+    - STORM_ALERT_GENERAL
+    - NEWS_SEARCH_GENERAL
