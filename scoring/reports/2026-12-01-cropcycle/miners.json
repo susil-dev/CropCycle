@@ -1,0 +1,3852 @@
+{
+  "generated_at": "2026-11-30T21:04:32.714Z",
+  "node": "http://13.237.89.59:7148",
+  "epoch": 89,
+  "rubric": "scoring/rubrics/miners.md",
+  "weights": {
+    "quality": 35,
+    "reliability": 15,
+    "coverage": 10,
+    "consumption": 10,
+    "costLatency": 5
+  },
+  "measurable_max": 75,
+  "intents": [
+    {
+      "intent": "AIR_QUALITY_INDEX_GENERAL",
+      "ranked": true,
+      "ranked_miners": 5,
+      "serving_miners": 24,
+      "top": {
+        "miner_slug": "txlens",
+        "score": 0.1772,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 5 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 1,
+          "network_score": 0.1772,
+          "observed": null,
+          "parts": {
+            "quality": 6.2,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.5,
+          "out_of_100": 43,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.2 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "verireceipt",
+          "id": "774921",
+          "name": "VeriReceipt Deterministic Oracle",
+          "rank": 2,
+          "network_score": 0.155,
+          "observed": null,
+          "parts": {
+            "quality": 5.4,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 31.7,
+          "out_of_100": 42,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.4 < 24 minimum",
+            "generalist (59 intents)"
+          ]
+        },
+        {
+          "slug": "aq-metar",
+          "id": "137009",
+          "name": "METAR AQ Proxy",
+          "rank": 3,
+          "network_score": 0.13,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.3,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 4,
+          "network_score": 0.1238,
+          "observed": {
+            "n": 5,
+            "trusted": 0,
+            "answered": 5,
+            "median_ms": 26329,
+            "spent_usd": 0.05,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 3,
+            "reliability": 15,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 25.5,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.0 < 24 minimum",
+            "0/5 paid answers usable",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 5,
+          "network_score": 0.1204,
+          "observed": null,
+          "parts": {
+            "quality": 4.2,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.5,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.2 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "CHAT_COMPLETION_GENERAL",
+      "ranked": true,
+      "ranked_miners": 13,
+      "serving_miners": 19,
+      "top": {
+        "miner_slug": "livecert",
+        "score": 0.2198,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 2,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "top network score 0.2198 and 0/2 usable"
+      },
+      "miners": [
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 1,
+          "network_score": 0.2198,
+          "observed": {
+            "n": 1,
+            "trusted": 0,
+            "answered": 1,
+            "median_ms": 53540,
+            "spent_usd": 0.01,
+            "rejections": [
+              "fields not ok: reply=missing"
+            ]
+          },
+          "parts": {
+            "quality": 7.7,
+            "reliability": 15,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 35.2,
+          "out_of_100": 47,
+          "quality_min_met": false,
+          "flags": [
+            "quality 7.7 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 3,
+          "network_score": 0.1572,
+          "observed": null,
+          "parts": {
+            "quality": 5.5,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 31.8,
+          "out_of_100": 42,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.5 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "chat-bbc",
+          "id": "164004",
+          "name": "BBC Chat Feed",
+          "rank": 2,
+          "network_score": 0.174,
+          "observed": null,
+          "parts": {
+            "quality": 6.1,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.8,
+          "out_of_100": 37,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.1 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 9,
+          "network_score": 0.1192,
+          "observed": {
+            "n": 1,
+            "trusted": 0,
+            "answered": 1,
+            "median_ms": 64337,
+            "spent_usd": 0.01,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 4.2,
+            "reliability": 15,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 26.7,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.2 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 7,
+          "network_score": 0.1352,
+          "observed": null,
+          "parts": {
+            "quality": 4.7,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.7 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "sentinel-risk-oracle",
+          "id": "501",
+          "name": "Telegraph Sentinel Risk Intelligence",
+          "rank": 8,
+          "network_score": 0.1293,
+          "observed": null,
+          "parts": {
+            "quality": 4.5,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.8,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "telegraph-intent-miner",
+          "id": "83159274",
+          "name": "TelegraphIntent",
+          "rank": 12,
+          "network_score": 0.0937,
+          "observed": null,
+          "parts": {
+            "quality": 3.3,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 24.5,
+          "out_of_100": 33,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chat-hn-best",
+          "id": "164003",
+          "name": "HN Best Chat",
+          "rank": 4,
+          "network_score": 0.1499,
+          "observed": null,
+          "parts": {
+            "quality": 5.2,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chat-crossref",
+          "id": "164007",
+          "name": "Crossref Chat Lit",
+          "rank": 5,
+          "network_score": 0.1374,
+          "observed": null,
+          "parts": {
+            "quality": 4.8,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.8 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chat-bbc-tech",
+          "id": "164005",
+          "name": "BBC Tech Chat",
+          "rank": 6,
+          "network_score": 0.1355,
+          "observed": null,
+          "parts": {
+            "quality": 4.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.5,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chat-hn-ask",
+          "id": "164002",
+          "name": "HN Ask Chat",
+          "rank": 10,
+          "network_score": 0.1155,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.8,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chat-httpbin",
+          "id": "164009",
+          "name": "HTTPBin Chat Probe",
+          "rank": 11,
+          "network_score": 0.1071,
+          "observed": null,
+          "parts": {
+            "quality": 3.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.5,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "groq-llama31-instant-miner",
+          "id": "901",
+          "name": "Telegraph Groq LPU Miner",
+          "rank": 13,
+          "network_score": 0.0498,
+          "observed": null,
+          "parts": {
+            "quality": 1.7,
+            "reliability": 12.5,
+            "coverage": 1.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.5,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 1.7 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "ranked": true,
+      "ranked_miners": 21,
+      "serving_miners": 27,
+      "top": {
+        "miner_slug": "a1-preflight",
+        "score": 1,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 5,
+      "verdict": {
+        "action": "PAY",
+        "why": "top network score 1, 5/5 usable"
+      },
+      "miners": [
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 1,
+          "network_score": 1,
+          "observed": {
+            "n": 2,
+            "trusted": 2,
+            "answered": 2,
+            "median_ms": 28257,
+            "spent_usd": 0.02,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 35,
+            "reliability": 15,
+            "coverage": 10,
+            "consumption": 4,
+            "costLatency": 2.5
+          },
+          "measured": 66.5,
+          "out_of_100": 89,
+          "quality_min_met": true,
+          "flags": [
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "finwire-currency-exchange",
+          "id": "7321",
+          "name": "FinWire Currency Exchange",
+          "rank": 2,
+          "network_score": 1,
+          "observed": {
+            "n": 3,
+            "trusted": 3,
+            "answered": 3,
+            "median_ms": 23020,
+            "spent_usd": 0.03,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 35,
+            "reliability": 15,
+            "coverage": 5.5,
+            "consumption": 6,
+            "costLatency": 2.5
+          },
+          "measured": 64,
+          "out_of_100": 85,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 3,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 61.3,
+          "out_of_100": 82,
+          "quality_min_met": true,
+          "flags": [
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "praman-compliance-miner",
+          "id": "6223",
+          "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "rank": 5,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 56.3,
+          "out_of_100": 75,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "telegraph-intent-miner",
+          "id": "83159274",
+          "name": "TelegraphIntent",
+          "rank": 6,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 56.3,
+          "out_of_100": 75,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 7,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 56.3,
+          "out_of_100": 75,
+          "quality_min_met": true,
+          "flags": [
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "verireceipt",
+          "id": "774921",
+          "name": "VeriReceipt Deterministic Oracle",
+          "rank": 8,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 56.3,
+          "out_of_100": 75,
+          "quality_min_met": true,
+          "flags": [
+            "generalist (59 intents)"
+          ]
+        },
+        {
+          "slug": "nightshift-fx-convert",
+          "id": "914005",
+          "name": "Nightshift FX Convert (Frankfurter ECB)",
+          "rank": 4,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 51.8,
+          "out_of_100": 69,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "zk-fxconvert",
+          "id": "7310264",
+          "name": "ZK ECB Currency Convert",
+          "rank": 9,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 51.8,
+          "out_of_100": 69,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "zk-fxexact",
+          "id": "743221",
+          "name": "ZK Exact ECB Currency Conversion",
+          "rank": 10,
+          "network_score": 1,
+          "observed": null,
+          "parts": {
+            "quality": 35,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 51.8,
+          "out_of_100": 69,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "fxratesapi",
+          "id": "200010",
+          "name": "FXRatesAPI",
+          "rank": 11,
+          "network_score": 0.933333,
+          "observed": null,
+          "parts": {
+            "quality": 32.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 49.4,
+          "out_of_100": 66,
+          "quality_min_met": true,
+          "flags": []
+        },
+        {
+          "slug": "sentinel-risk-oracle",
+          "id": "501",
+          "name": "Telegraph Sentinel Risk Intelligence",
+          "rank": 12,
+          "network_score": 0.333333,
+          "observed": null,
+          "parts": {
+            "quality": 11.7,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.9,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 11.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 13,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.3,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "floatrates",
+          "id": "200009",
+          "name": "FloatRates",
+          "rank": 14,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fx-rate-mirror",
+          "id": "20260827",
+          "name": "FX Rate Mirror",
+          "rank": 15,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-erapi-eur",
+          "id": "50005",
+          "name": "Open ER-API EUR",
+          "rank": 16,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-erapi-usd",
+          "id": "50004",
+          "name": "Open ER-API USD",
+          "rank": 17,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-frankfurter",
+          "id": "50001",
+          "name": "Frankfurter Latest",
+          "rank": 18,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-frankfurter-hist",
+          "id": "50002",
+          "name": "Frankfurter Historical",
+          "rank": 19,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-frankfurter-jpy",
+          "id": "50009",
+          "name": "Frankfurter JPY base",
+          "rank": 20,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "fxex-frankfurter-currencies",
+          "id": "50003",
+          "name": "Frankfurter Currencies",
+          "rank": 21,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "LAND_WATER_CHECK",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "ranked": true,
+      "ranked_miners": 8,
+      "serving_miners": 17,
+      "top": {
+        "miner_slug": "chainsight-oracle",
+        "score": 0.1852,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 5 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 1,
+          "network_score": 0.1852,
+          "observed": null,
+          "parts": {
+            "quality": 6.5,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.7,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.5 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 3,
+          "network_score": 0.1309,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 30.8,
+          "out_of_100": 41,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "port-digit-loc",
+          "id": "86001",
+          "name": "Digitraffic AIS Locations",
+          "rank": 2,
+          "network_score": 0.1362,
+          "observed": null,
+          "parts": {
+            "quality": 4.8,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.5,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.8 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 4,
+          "network_score": 0.1041,
+          "observed": {
+            "n": 5,
+            "trusted": 0,
+            "answered": 5,
+            "median_ms": 15015,
+            "spent_usd": 0.05,
+            "rejections": [
+              "fields not ok: wait_hours=missing, congestion_level=missing"
+            ]
+          },
+          "parts": {
+            "quality": 2.6,
+            "reliability": 15,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.2
+          },
+          "measured": 25.8,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.6 < 24 minimum",
+            "0/5 paid answers usable",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "quay-ais",
+          "id": "8818818",
+          "name": "Quay",
+          "rank": 5,
+          "network_score": 0.099,
+          "observed": null,
+          "parts": {
+            "quality": 3.5,
+            "reliability": 12.5,
+            "coverage": 1,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.7,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "port-digit-fihel",
+          "id": "86004",
+          "name": "Digitraffic Port Calls HEL",
+          "rank": 6,
+          "network_score": 0.07,
+          "observed": null,
+          "parts": {
+            "quality": 2.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.2,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "port-digit-fitku",
+          "id": "86005",
+          "name": "Digitraffic Port Calls TKU",
+          "rank": 7,
+          "network_score": 0.07,
+          "observed": null,
+          "parts": {
+            "quality": 2.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.2,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "port-adsb-hel",
+          "id": "86010",
+          "name": "ADSB.lol Helsinki Port",
+          "rank": 8,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "NEWS_SEARCH_GENERAL",
+      "ranked": true,
+      "ranked_miners": 18,
+      "serving_miners": 22,
+      "top": {
+        "miner_slug": "txlens",
+        "score": 0.1976,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 3,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 3 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 1,
+          "network_score": 0.1976,
+          "observed": null,
+          "parts": {
+            "quality": 6.9,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 33.2,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.9 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "sentinel-risk-oracle",
+          "id": "501",
+          "name": "Telegraph Sentinel Risk Intelligence",
+          "rank": 3,
+          "network_score": 0.1897,
+          "observed": null,
+          "parts": {
+            "quality": 6.6,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.9,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-spaceflight",
+          "id": "43003",
+          "name": "Spaceflight Article Search",
+          "rank": 2,
+          "network_score": 0.1901,
+          "observed": null,
+          "parts": {
+            "quality": 6.7,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 28.4,
+          "out_of_100": 38,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "telegraph-verity-intelligence",
+          "id": "5530",
+          "name": "Telegraph Verity Intelligence",
+          "rank": 6,
+          "network_score": 0.1675,
+          "observed": null,
+          "parts": {
+            "quality": 5.9,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.1,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 10,
+          "network_score": 0.1613,
+          "observed": null,
+          "parts": {
+            "quality": 5.6,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.9,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.6 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 12,
+          "network_score": 0.1528,
+          "observed": null,
+          "parts": {
+            "quality": 5.3,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.6,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.3 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "verireceipt",
+          "id": "774921",
+          "name": "VeriReceipt Deterministic Oracle",
+          "rank": 15,
+          "network_score": 0.1256,
+          "observed": null,
+          "parts": {
+            "quality": 4.4,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.6,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.4 < 24 minimum",
+            "generalist (59 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 16,
+          "network_score": 0.1167,
+          "observed": null,
+          "parts": {
+            "quality": 4.1,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.3,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.1 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "nsearch-hn-show",
+          "id": "43009",
+          "name": "HN Show Stories",
+          "rank": 4,
+          "network_score": 0.1801,
+          "observed": null,
+          "parts": {
+            "quality": 6.3,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 23.1,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "newswire-search",
+          "id": "7329",
+          "name": "NewsWire News Search",
+          "rank": 5,
+          "network_score": 0.1782,
+          "observed": null,
+          "parts": {
+            "quality": 6.2,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 23,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-newsbudget",
+          "id": "73109",
+          "name": "NewsWire Verified News Search",
+          "rank": 8,
+          "network_score": 0.1639,
+          "observed": null,
+          "parts": {
+            "quality": 5.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.5,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "tacitum-adverse-media",
+          "id": "7314402",
+          "name": "Tacitum Adverse Media Screen",
+          "rank": 9,
+          "network_score": 0.1617,
+          "observed": null,
+          "parts": {
+            "quality": 5.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.4,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-crossref",
+          "id": "43007",
+          "name": "Crossref News Topic Search",
+          "rank": 11,
+          "network_score": 0.1566,
+          "observed": null,
+          "parts": {
+            "quality": 5.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.2,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-spaceflight-reports",
+          "id": "43010",
+          "name": "Spaceflight Reports Search",
+          "rank": 7,
+          "network_score": 0.1662,
+          "observed": {
+            "n": 3,
+            "trusted": 0,
+            "answered": 3,
+            "median_ms": 19854,
+            "spent_usd": 0.03,
+            "rejections": [
+              "fields not ok: answer=missing"
+            ]
+          },
+          "parts": {
+            "quality": 4.1,
+            "reliability": 15,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 22.1,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.1 < 24 minimum",
+            "0/3 paid answers usable"
+          ]
+        },
+        {
+          "slug": "nsearch-ddg",
+          "id": "43006",
+          "name": "DuckDuckGo Instant Answer",
+          "rank": 13,
+          "network_score": 0.1405,
+          "observed": null,
+          "parts": {
+            "quality": 4.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.7,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-hn-ask",
+          "id": "43008",
+          "name": "HN Ask Stories",
+          "rank": 14,
+          "network_score": 0.1266,
+          "observed": null,
+          "parts": {
+            "quality": 4.4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.2,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-hn-algolia",
+          "id": "43001",
+          "name": "HN Algolia Search",
+          "rank": 17,
+          "network_score": 0.1002,
+          "observed": null,
+          "parts": {
+            "quality": 3.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.3,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "nsearch-hn-date",
+          "id": "43002",
+          "name": "HN Algolia Search By Date",
+          "rank": 18,
+          "network_score": 0.0819,
+          "observed": null,
+          "parts": {
+            "quality": 2.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.6,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.9 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "RESEARCH_QUERY_GENERAL",
+      "ranked": true,
+      "ranked_miners": 13,
+      "serving_miners": 33,
+      "top": {
+        "miner_slug": "txlens",
+        "score": 0.1705,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 3,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 3 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 1,
+          "network_score": 0.1705,
+          "observed": null,
+          "parts": {
+            "quality": 6,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.2,
+          "out_of_100": 43,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.0 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 2,
+          "network_score": 0.1617,
+          "observed": null,
+          "parts": {
+            "quality": 5.7,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 31.9,
+          "out_of_100": 43,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.7 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "rq-hn",
+          "id": "130010",
+          "name": "HN Research Stories",
+          "rank": 3,
+          "network_score": 0.1515,
+          "observed": null,
+          "parts": {
+            "quality": 5.3,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.1,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "praman-compliance-miner",
+          "id": "6223",
+          "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "rank": 4,
+          "network_score": 0.1319,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.9,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sentinel-risk-oracle",
+          "id": "501",
+          "name": "Telegraph Sentinel Risk Intelligence",
+          "rank": 5,
+          "network_score": 0.1211,
+          "observed": null,
+          "parts": {
+            "quality": 4.2,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.5,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 6,
+          "network_score": 0.1198,
+          "observed": null,
+          "parts": {
+            "quality": 4.2,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.4,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.2 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "telegraph-intent-miner",
+          "id": "83159274",
+          "name": "TelegraphIntent",
+          "rank": 8,
+          "network_score": 0.1054,
+          "observed": null,
+          "parts": {
+            "quality": 3.7,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 24.9,
+          "out_of_100": 33,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "telegraph-verity-intelligence",
+          "id": "5530",
+          "name": "Telegraph Verity Intelligence",
+          "rank": 10,
+          "network_score": 0.1035,
+          "observed": null,
+          "parts": {
+            "quality": 3.6,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 24.9,
+          "out_of_100": 33,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 12,
+          "network_score": 0.0729,
+          "observed": null,
+          "parts": {
+            "quality": 2.6,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 23.8,
+          "out_of_100": 32,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.6 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "rq-crossref",
+          "id": "130003",
+          "name": "Crossref Research Query",
+          "rank": 7,
+          "network_score": 0.1149,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.8,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "rq-wb",
+          "id": "130005",
+          "name": "World Bank Research",
+          "rank": 9,
+          "network_score": 0.1051,
+          "observed": null,
+          "parts": {
+            "quality": 3.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.4,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "rq-fedreg",
+          "id": "130009",
+          "name": "Fed Register Research",
+          "rank": 13,
+          "network_score": 0.072,
+          "observed": {
+            "n": 3,
+            "trusted": 0,
+            "answered": 3,
+            "median_ms": 17314,
+            "spent_usd": 0.03,
+            "rejections": [
+              "fields not ok: answer=missing"
+            ]
+          },
+          "parts": {
+            "quality": 1.8,
+            "reliability": 15,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 2.9
+          },
+          "measured": 20.2,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 1.8 < 24 minimum",
+            "0/3 paid answers usable"
+          ]
+        },
+        {
+          "slug": "rq-imf",
+          "id": "130006",
+          "name": "IMF Research Indicators",
+          "rank": 11,
+          "network_score": 0.0951,
+          "observed": null,
+          "parts": {
+            "quality": 3.3,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.1,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.3 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+      "ranked": true,
+      "ranked_miners": 12,
+      "serving_miners": 16,
+      "top": {
+        "miner_slug": "chainsight-oracle",
+        "score": 0.2591,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 3,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 3 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 1,
+          "network_score": 0.2591,
+          "observed": {
+            "n": 3,
+            "trusted": 0,
+            "answered": 3,
+            "median_ms": 24691,
+            "spent_usd": 0.03,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 6.3,
+            "reliability": 15,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 33.8,
+          "out_of_100": 45,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.3 < 24 minimum",
+            "0/3 paid answers usable",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 2,
+          "network_score": 0.1824,
+          "observed": null,
+          "parts": {
+            "quality": 6.4,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.6,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.4 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "sat-nasa-epic-enhanced",
+          "id": "68010",
+          "name": "NASA EPIC Enhanced",
+          "rank": 3,
+          "network_score": 0.1802,
+          "observed": null,
+          "parts": {
+            "quality": 6.3,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 28.1,
+          "out_of_100": 37,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 5,
+          "network_score": 0.1737,
+          "observed": null,
+          "parts": {
+            "quality": 6.1,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.3,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.1 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "sat-nasa-epic",
+          "id": "68001",
+          "name": "NASA EPIC Natural",
+          "rank": 4,
+          "network_score": 0.1751,
+          "observed": null,
+          "parts": {
+            "quality": 6.1,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.9,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.1 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-m45-week",
+          "id": "68009",
+          "name": "USGS M45 Week",
+          "rank": 6,
+          "network_score": 0.1389,
+          "observed": null,
+          "parts": {
+            "quality": 4.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-all-hour",
+          "id": "68008",
+          "name": "USGS All Hour",
+          "rank": 7,
+          "network_score": 0.1347,
+          "observed": null,
+          "parts": {
+            "quality": 4.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.5,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-sig-week",
+          "id": "68004",
+          "name": "USGS Significant Quakes",
+          "rank": 8,
+          "network_score": 0.1326,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.4,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-all-day",
+          "id": "68002",
+          "name": "USGS All Day",
+          "rank": 9,
+          "network_score": 0.1324,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.4,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-sig-month",
+          "id": "68003",
+          "name": "USGS Significant Month",
+          "rank": 10,
+          "network_score": 0.1317,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.4,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sat-usgs-day",
+          "id": "68005",
+          "name": "USGS M2.5 Day",
+          "rank": 11,
+          "network_score": 0.1307,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.3,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "visionwire-satellite-imagery",
+          "id": "7445",
+          "name": "VisionWire Satellite Imagery Analysis",
+          "rank": 12,
+          "network_score": 0.1261,
+          "observed": null,
+          "parts": {
+            "quality": 4.4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.2,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.4 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "SEASONAL_CLIMATE_NORMAL",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+      "ranked": true,
+      "ranked_miners": 7,
+      "serving_miners": 16,
+      "top": {
+        "miner_slug": "praman-compliance-miner",
+        "score": 0.2605,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 5,
+      "verdict": {
+        "action": "PROBE",
+        "why": "top network score 0.2605, 5/5 usable"
+      },
+      "miners": [
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 5,
+          "network_score": 0.2008,
+          "observed": {
+            "n": 5,
+            "trusted": 5,
+            "answered": 5,
+            "median_ms": 22123,
+            "spent_usd": 0.05,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 15.4,
+            "reliability": 15,
+            "coverage": 5,
+            "consumption": 10,
+            "costLatency": 2.5
+          },
+          "measured": 47.9,
+          "out_of_100": 64,
+          "quality_min_met": false,
+          "flags": [
+            "quality 15.4 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "praman-compliance-miner",
+          "id": "6223",
+          "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "rank": 1,
+          "network_score": 0.2605,
+          "observed": null,
+          "parts": {
+            "quality": 9.1,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 35.4,
+          "out_of_100": 47,
+          "quality_min_met": false,
+          "flags": [
+            "quality 9.1 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 2,
+          "network_score": 0.2584,
+          "observed": null,
+          "parts": {
+            "quality": 9,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 35.3,
+          "out_of_100": 47,
+          "quality_min_met": false,
+          "flags": [
+            "quality 9.0 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "zk-ship-risk-general",
+          "id": "76552",
+          "name": "ShipWire General Shipment Delay Evidence",
+          "rank": 3,
+          "network_score": 0.2581,
+          "observed": null,
+          "parts": {
+            "quality": 9,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 30.8,
+          "out_of_100": 41,
+          "quality_min_met": false,
+          "flags": [
+            "quality 9.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 4,
+          "network_score": 0.2363,
+          "observed": null,
+          "parts": {
+            "quality": 8.3,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 29.5,
+          "out_of_100": 39,
+          "quality_min_met": false,
+          "flags": [
+            "quality 8.3 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "shipwire-shipment-delay-risk",
+          "id": "7604",
+          "name": "ShipWire Shipment Delay Risk",
+          "rank": 6,
+          "network_score": 0.1477,
+          "observed": null,
+          "parts": {
+            "quality": 5.2,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.9,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "shipd-airsigmet",
+          "id": "99010",
+          "name": "AIRSIGMET Delay",
+          "rank": 7,
+          "network_score": 0.1169,
+          "observed": null,
+          "parts": {
+            "quality": 4.1,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.8,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.1 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "SHIP_RATE_ETA_GENERAL",
+      "ranked": true,
+      "ranked_miners": 8,
+      "serving_miners": 21,
+      "top": {
+        "miner_slug": "txlens",
+        "score": 0.1844,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 5,
+      "verdict": {
+        "action": "PROBE",
+        "why": "top network score 0.1844, 5/5 usable"
+      },
+      "miners": [
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 3,
+          "network_score": 0.1671,
+          "observed": {
+            "n": 5,
+            "trusted": 5,
+            "answered": 5,
+            "median_ms": 16360,
+            "spent_usd": 0.05,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 14.6,
+            "reliability": 15,
+            "coverage": 10,
+            "consumption": 10,
+            "costLatency": 3
+          },
+          "measured": 52.6,
+          "out_of_100": 70,
+          "quality_min_met": false,
+          "flags": [
+            "quality 14.6 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 1,
+          "network_score": 0.1844,
+          "observed": null,
+          "parts": {
+            "quality": 6.5,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.7,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.5 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 2,
+          "network_score": 0.1805,
+          "observed": null,
+          "parts": {
+            "quality": 6.3,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.6,
+          "out_of_100": 43,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.3 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "sre-photon",
+          "id": "102001",
+          "name": "Photon Origin Geocode",
+          "rank": 4,
+          "network_score": 0.0834,
+          "observed": null,
+          "parts": {
+            "quality": 2.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.7,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sre-photon-dst",
+          "id": "102002",
+          "name": "Photon Dest Geocode",
+          "rank": 5,
+          "network_score": 0.0834,
+          "observed": null,
+          "parts": {
+            "quality": 2.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.7,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sre-zip-d",
+          "id": "102004",
+          "name": "Zip Dest",
+          "rank": 6,
+          "network_score": 0.0788,
+          "observed": null,
+          "parts": {
+            "quality": 2.8,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.5,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.8 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sre-digit",
+          "id": "102008",
+          "name": "Digitraffic Sea ETA",
+          "rank": 7,
+          "network_score": 0.0713,
+          "observed": null,
+          "parts": {
+            "quality": 2.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.2,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sre-zip-o",
+          "id": "102003",
+          "name": "Zip Origin",
+          "rank": 8,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "SOIL_PROPERTY_LOOKUP",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "STORM_ALERT_GENERAL",
+      "ranked": true,
+      "ranked_miners": 14,
+      "serving_miners": 22,
+      "top": {
+        "miner_slug": "storm-noaa-kp",
+        "score": 0.2304,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 5 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 2,
+          "network_score": 0.1932,
+          "observed": null,
+          "parts": {
+            "quality": 6.8,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 33,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.8 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 3,
+          "network_score": 0.1697,
+          "observed": null,
+          "parts": {
+            "quality": 5.9,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.2,
+          "out_of_100": 43,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.9 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "storm-noaa-kp",
+          "id": "37005",
+          "name": "NOAA Planetary K-Index",
+          "rank": 1,
+          "network_score": 0.2304,
+          "observed": null,
+          "parts": {
+            "quality": 8.1,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 29.8,
+          "out_of_100": 40,
+          "quality_min_met": false,
+          "flags": [
+            "quality 8.1 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 8,
+          "network_score": 0.1417,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.2,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 14,
+          "network_score": 0.1242,
+          "observed": null,
+          "parts": {
+            "quality": 4.3,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.6,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.3 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "amanat-weather-risk",
+          "id": "20260821",
+          "name": "Amanat Weather Risk",
+          "rank": 4,
+          "network_score": 0.1657,
+          "observed": null,
+          "parts": {
+            "quality": 5.8,
+            "reliability": 12.5,
+            "coverage": 1,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 23,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.8 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "storm-usgs-sig",
+          "id": "37009",
+          "name": "USGS Significant Quakes",
+          "rank": 5,
+          "network_score": 0.1525,
+          "observed": null,
+          "parts": {
+            "quality": 5.3,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.1,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "tempest-storm-intelligence",
+          "id": "8262601",
+          "name": "Tempest Storm Intelligence",
+          "rank": 6,
+          "network_score": 0.1519,
+          "observed": null,
+          "parts": {
+            "quality": 5.3,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.1,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-storm-prose",
+          "id": "79335",
+          "name": "SkyWire Sourced Storm Evidence",
+          "rank": 7,
+          "network_score": 0.1418,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.7,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-sky-storm",
+          "id": "78306",
+          "name": "SkyWire Sourced Storm Screening",
+          "rank": 9,
+          "network_score": 0.1415,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.7,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "skywire-storm-alert",
+          "id": "7306",
+          "name": "SkyWire Storm Alert",
+          "rank": 10,
+          "network_score": 0.1415,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.7,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "storm-usgs-m25",
+          "id": "37010",
+          "name": "USGS M2.5+ Day Quakes",
+          "rank": 11,
+          "network_score": 0.1398,
+          "observed": null,
+          "parts": {
+            "quality": 4.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "storm-noaa-rtsw",
+          "id": "37006",
+          "name": "NOAA Real-Time Solar Wind",
+          "rank": 12,
+          "network_score": 0.1397,
+          "observed": null,
+          "parts": {
+            "quality": 4.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "storm-noaa-scales",
+          "id": "37004",
+          "name": "NOAA Space Weather Scales",
+          "rank": 13,
+          "network_score": 0.1307,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.3,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "storm-gdacs-tc",
+          "id": "37007",
+          "name": "GDACS Tropical Cyclone Events",
+          "rank": null,
+          "network_score": null,
+          "observed": {
+            "n": 5,
+            "trusted": 0,
+            "answered": 5,
+            "median_ms": 26827,
+            "spent_usd": 0.05,
+            "rejections": [
+              "answer came back raw, not in the intent's shape",
+              "fields not ok: risk_score=unavailable, risk_level=unavailable"
+            ]
+          },
+          "parts": {
+            "quality": 0,
+            "reliability": 10,
+            "coverage": 0,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 12.5,
+          "out_of_100": 17,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum",
+            "not ranked on this intent: quality from 5 app check(s) only",
+            "0/5 paid answers usable"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "TRADE_FLOW_IMPORTS",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "WEATHER_CHECK_TEMPERATURE",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 37,
+      "top": null,
+      "observed_paid": 2,
+      "observed_trusted": 2,
+      "verdict": {
+        "action": "PROBE",
+        "why": "intent is not ranked this epoch, so routing can pick any miner; 2/2 usable so far"
+      },
+      "miners": [
+        {
+          "slug": "zk-airtemp",
+          "id": "78214",
+          "name": "SkyWire Observed Air Temperature",
+          "rank": null,
+          "network_score": null,
+          "observed": {
+            "n": 2,
+            "trusted": 2,
+            "answered": 2,
+            "median_ms": 17638,
+            "spent_usd": 0.02,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 35,
+            "reliability": 10,
+            "coverage": 0,
+            "consumption": 4,
+            "costLatency": 2.8
+          },
+          "measured": 51.8,
+          "out_of_100": 69,
+          "quality_min_met": true,
+          "flags": [
+            "not ranked on this intent: quality from 2 app check(s) only"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "WEATHER_DAILY_DETAIL",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "WEATHER_FORECAST_GENERAL",
+      "ranked": true,
+      "ranked_miners": 14,
+      "serving_miners": 29,
+      "top": {
+        "miner_slug": "amanat-weather-risk",
+        "score": 0.2411,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 5,
+      "observed_trusted": 4,
+      "verdict": {
+        "action": "PROBE",
+        "why": "top network score 0.2411, 4/5 usable"
+      },
+      "miners": [
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 2,
+          "network_score": 0.1821,
+          "observed": {
+            "n": 4,
+            "trusted": 4,
+            "answered": 4,
+            "median_ms": 30520,
+            "spent_usd": 0.04,
+            "rejections": []
+          },
+          "parts": {
+            "quality": 15,
+            "reliability": 15,
+            "coverage": 10,
+            "consumption": 8,
+            "costLatency": 2.5
+          },
+          "measured": 50.5,
+          "out_of_100": 67,
+          "quality_min_met": false,
+          "flags": [
+            "quality 15.0 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 3,
+          "network_score": 0.1421,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 31.2,
+          "out_of_100": 42,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "amanat-weather-risk",
+          "id": "20260821",
+          "name": "Amanat Weather Risk",
+          "rank": 1,
+          "network_score": 0.2411,
+          "observed": null,
+          "parts": {
+            "quality": 8.4,
+            "reliability": 12.5,
+            "coverage": 6,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 30.7,
+          "out_of_100": 41,
+          "quality_min_met": false,
+          "flags": [
+            "quality 8.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 6,
+          "network_score": 0.128,
+          "observed": null,
+          "parts": {
+            "quality": 4.5,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.7,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.5 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 10,
+          "network_score": 0.117,
+          "observed": null,
+          "parts": {
+            "quality": 4.1,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.3,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.1 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "telegraph-intent-miner",
+          "id": "83159274",
+          "name": "TelegraphIntent",
+          "rank": 11,
+          "network_score": 0.0657,
+          "observed": null,
+          "parts": {
+            "quality": 2.3,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 23.5,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.3 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "pinpoint-weather",
+          "id": "3672120",
+          "name": "Pinpoint Weather",
+          "rank": 7,
+          "network_score": 0.1257,
+          "observed": null,
+          "parts": {
+            "quality": 4.4,
+            "reliability": 12.5,
+            "coverage": 1,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-7timer",
+          "id": "35006",
+          "name": "7Timer Civil Forecast",
+          "rank": 4,
+          "network_score": 0.133,
+          "observed": null,
+          "parts": {
+            "quality": 4.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.4,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "isobar-weather",
+          "id": "20260826",
+          "name": "Isobar Weather",
+          "rank": 5,
+          "network_score": 0.133,
+          "observed": null,
+          "parts": {
+            "quality": 4.7,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.4,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.7 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-sky-forecast2",
+          "id": "73156",
+          "name": "SkyWire Source Window Forecast",
+          "rank": 8,
+          "network_score": 0.125,
+          "observed": null,
+          "parts": {
+            "quality": 4.4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.1,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-wttr",
+          "id": "35007",
+          "name": "wttr.in Forecast",
+          "rank": 9,
+          "network_score": 0.1212,
+          "observed": null,
+          "parts": {
+            "quality": 4.2,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-openmeteo",
+          "id": "35001",
+          "name": "Open-Meteo Forecast",
+          "rank": 12,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-openmeteo-aq",
+          "id": "35004",
+          "name": "Open-Meteo AQ Forecast",
+          "rank": 13,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-openmeteo-marine",
+          "id": "35005",
+          "name": "Open-Meteo Marine Forecast",
+          "rank": 14,
+          "network_score": 0,
+          "observed": null,
+          "parts": {
+            "quality": 0,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 16.8,
+          "out_of_100": 22,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "wxf-canada",
+          "id": "35010",
+          "name": "Environment Canada Forecast",
+          "rank": null,
+          "network_score": null,
+          "observed": {
+            "n": 1,
+            "trusted": 0,
+            "answered": 1,
+            "median_ms": 24467,
+            "spent_usd": 0.01,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 0,
+            "reliability": 10,
+            "coverage": 0,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 12.5,
+          "out_of_100": 17,
+          "quality_min_met": false,
+          "flags": [
+            "quality 0.0 < 24 minimum",
+            "not ranked on this intent: quality from 1 app check(s) only"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "WEATHER_HISTORY_DAILY",
+      "ranked": false,
+      "ranked_miners": 0,
+      "serving_miners": 0,
+      "top": null,
+      "observed_paid": 0,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "NO_SUPPLY",
+        "why": "no active miner lists this intent; asks cannot be served (check the name, or propose the intent)"
+      },
+      "miners": []
+    },
+    {
+      "intent": "WEB_SEARCH_GENERAL",
+      "ranked": true,
+      "ranked_miners": 22,
+      "serving_miners": 30,
+      "top": {
+        "miner_slug": "chainsight-search-node",
+        "score": 0.2048,
+        "rank": 1,
+        "activation_status": "active"
+      },
+      "observed_paid": 7,
+      "observed_trusted": 0,
+      "verdict": {
+        "action": "SKIP_PAID",
+        "why": "0 of 7 paid answers passed the app's checks"
+      },
+      "miners": [
+        {
+          "slug": "a1-preflight",
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "rank": 2,
+          "network_score": 0.1876,
+          "observed": null,
+          "parts": {
+            "quality": 6.6,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.8,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.6 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "praman-compliance-miner",
+          "id": "6223",
+          "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "rank": 3,
+          "network_score": 0.1822,
+          "observed": null,
+          "parts": {
+            "quality": 6.4,
+            "reliability": 12.5,
+            "coverage": 10,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 32.6,
+          "out_of_100": 44,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "chainsight-search-node",
+          "id": "303",
+          "name": "ChainSight Search Node — Live Web & News Intelligence",
+          "rank": 1,
+          "network_score": 0.2048,
+          "observed": null,
+          "parts": {
+            "quality": 7.2,
+            "reliability": 12.5,
+            "coverage": 5.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 28.9,
+          "out_of_100": 39,
+          "quality_min_met": false,
+          "flags": [
+            "quality 7.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "txlens",
+          "id": "9002",
+          "name": "TxLens",
+          "rank": 4,
+          "network_score": 0.1721,
+          "observed": null,
+          "parts": {
+            "quality": 6,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.3,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 6.0 < 24 minimum",
+            "generalist (136 intents)"
+          ]
+        },
+        {
+          "slug": "chainsight-oracle",
+          "id": "302",
+          "name": "ChainSight — Universal Intelligence & Data Oracle",
+          "rank": 6,
+          "network_score": 0.1676,
+          "observed": null,
+          "parts": {
+            "quality": 5.9,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 27.1,
+          "out_of_100": 36,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.9 < 24 minimum",
+            "generalist (128 intents)"
+          ]
+        },
+        {
+          "slug": "telegraph-verity-intelligence",
+          "id": "5530",
+          "name": "Telegraph Verity Intelligence",
+          "rank": 10,
+          "network_score": 0.1438,
+          "observed": null,
+          "parts": {
+            "quality": 5,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 26.3,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "sentinel-risk-oracle",
+          "id": "501",
+          "name": "Telegraph Sentinel Risk Intelligence",
+          "rank": 11,
+          "network_score": 0.1418,
+          "observed": {
+            "n": 6,
+            "trusted": 0,
+            "answered": 6,
+            "median_ms": 23851,
+            "spent_usd": 0.06,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 3.5,
+            "reliability": 15,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 26,
+          "out_of_100": 35,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.5 < 24 minimum",
+            "0/6 paid answers usable"
+          ]
+        },
+        {
+          "slug": "telegraph-intent-miner",
+          "id": "83159274",
+          "name": "TelegraphIntent",
+          "rank": 14,
+          "network_score": 0.1155,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.3,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "livecert",
+          "id": "4433",
+          "name": "LiveCert — Sourced Answers for Agents",
+          "rank": 17,
+          "network_score": 0.1135,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 25.2,
+          "out_of_100": 34,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum",
+            "generalist (44 intents)"
+          ]
+        },
+        {
+          "slug": "web-crossref",
+          "id": "49007",
+          "name": "Crossref Works Web Search",
+          "rank": 7,
+          "network_score": 0.1542,
+          "observed": {
+            "n": 1,
+            "trusted": 0,
+            "answered": 1,
+            "median_ms": 21690,
+            "spent_usd": 0.01,
+            "rejections": [
+              "answer came back raw, not in the intent's shape"
+            ]
+          },
+          "parts": {
+            "quality": 5.4,
+            "reliability": 15,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 2.5
+          },
+          "measured": 23.4,
+          "out_of_100": 31,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-zenodo",
+          "id": "49008",
+          "name": "Zenodo Records Web Search",
+          "rank": 5,
+          "network_score": 0.1679,
+          "observed": null,
+          "parts": {
+            "quality": 5.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.6,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-sourceatlas",
+          "id": "78432",
+          "name": "Wikipedia and NASA Public Source Discovery",
+          "rank": 8,
+          "network_score": 0.1542,
+          "observed": null,
+          "parts": {
+            "quality": 5.4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.1,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "zk-websources",
+          "id": "78221",
+          "name": "Revision-linked Wikipedia Source Search",
+          "rank": 9,
+          "network_score": 0.1542,
+          "observed": null,
+          "parts": {
+            "quality": 5.4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 22.1,
+          "out_of_100": 30,
+          "quality_min_met": false,
+          "flags": [
+            "quality 5.4 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "kitesurf-scraper-demo",
+          "id": "2",
+          "name": "Kitesurf Scraper Demo",
+          "rank": 12,
+          "network_score": 0.1381,
+          "observed": null,
+          "parts": {
+            "quality": 4.8,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.6,
+          "out_of_100": 29,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.8 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-lobsters",
+          "id": "49006",
+          "name": "Lobsters Hottest Search",
+          "rank": 13,
+          "network_score": 0.1304,
+          "observed": null,
+          "parts": {
+            "quality": 4.6,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 21.3,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.6 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "search-duckduckgo-ia",
+          "id": "190102",
+          "name": "Search Duckduckgo Ia",
+          "rank": 15,
+          "network_score": 0.1142,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.7,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-ddg",
+          "id": "49004",
+          "name": "DuckDuckGo Instant Answer",
+          "rank": 16,
+          "network_score": 0.1142,
+          "observed": null,
+          "parts": {
+            "quality": 4,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.7,
+          "out_of_100": 28,
+          "quality_min_met": false,
+          "flags": [
+            "quality 4.0 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-spaceflight",
+          "id": "49003",
+          "name": "Spaceflight News Search",
+          "rank": 18,
+          "network_score": 0.1,
+          "observed": null,
+          "parts": {
+            "quality": 3.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.3,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "telegraph-demo-miner",
+          "id": "3",
+          "name": "Telegraph Demo Miner",
+          "rank": 19,
+          "network_score": 0.0987,
+          "observed": null,
+          "parts": {
+            "quality": 3.5,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20.2,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.5 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-hn-date",
+          "id": "49002",
+          "name": "HN Search By Date",
+          "rank": 20,
+          "network_score": 0.0926,
+          "observed": null,
+          "parts": {
+            "quality": 3.2,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 20,
+          "out_of_100": 27,
+          "quality_min_met": false,
+          "flags": [
+            "quality 3.2 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-hn-front",
+          "id": "49001",
+          "name": "HN Front Page Search",
+          "rank": 21,
+          "network_score": 0.0816,
+          "observed": null,
+          "parts": {
+            "quality": 2.9,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.6,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.9 < 24 minimum"
+          ]
+        },
+        {
+          "slug": "web-hn-algolia",
+          "id": "49009",
+          "name": "HN Algolia Web Search",
+          "rank": 22,
+          "network_score": 0.0791,
+          "observed": null,
+          "parts": {
+            "quality": 2.8,
+            "reliability": 12.5,
+            "coverage": 0.5,
+            "consumption": 0,
+            "costLatency": 3.8
+          },
+          "measured": 19.5,
+          "out_of_100": 26,
+          "quality_min_met": false,
+          "flags": [
+            "quality 2.8 < 24 minimum"
+          ]
+        }
+      ]
+    }
+  ]
+}

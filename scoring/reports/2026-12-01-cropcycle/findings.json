@@ -1,0 +1,340 @@
+{
+  "app": "apps/cropcycle",
+  "round": 5,
+  "date": "2026-12-01",
+  "commit": "084e726",
+  "score": {
+    "total": 46,
+    "technical": 26,
+    "by_criterion": {
+      "A1": 26,
+      "A2": 10,
+      "A3": 0,
+      "A4": 3.5,
+      "A5": 3.5,
+      "A6": 3
+    }
+  },
+  "previous_findings": [
+    {
+      "id": "R4-01",
+      "status": "partly",
+      "note": "Acceptance grep returns nothing and EVIDENCE says 227 pass (= npm test). Missed: docs/SUBMISSION.md:35 still says the five intents are 'not yet sent: need gas', which contradicts EVIDENCE.md:13 and SUBMISSION.md:96. STATUS.md:299 calls miner.yaml 'the registered YAML (id 7311202)' while STATUS.md:30 and the live node say it is not registered. Carried as R5-01."
+    },
+    {
+      "id": "R4-02",
+      "status": "fixed",
+      "note": "rawAqi replayed over the committed paid ledger: rows 107 -> aqi 158, 152 -> 50, 127 -> 40; rows 116 and 158 (aqi null) -> refused. Tests pass. Not yet exercised in a paid run."
+    },
+    {
+      "id": "R4-03",
+      "status": "fixed",
+      "note": "QUOTE_ONLY counts 7/5/3/3/2 equal paid rows in the ledger; live plan output prints the full note ending 'see src/routing.ts)'."
+    },
+    {
+      "id": "R4-04",
+      "status": "fixed",
+      "note": "Acceptance met. Fixture replay, R4 vs R5: Rosario top 5 lost chickpea and potato (soybean 3rd); Kano top 8 lost lentil; Sorriso lost lentil from 1st; Ames 400 ha lost potato from 1st. Ludhiana, Ames 50 ha, Nakuru, Can Tho unchanged: no regressions. Live plans agree. Residual ranking errors are R5-02 and R5-07."
+    },
+    {
+      "id": "R4-05",
+      "status": "open"
+    },
+    {
+      "id": "R4-06",
+      "status": "not_reproduced",
+      "note": "Accepted: netback.ts:654 states that every market nets the same and how they are ranked; test/sell.test.ts:475 asserts it. Minor wording conflict with sell.ts:265 is R5-08."
+    },
+    {
+      "id": "R4-07",
+      "status": "fixed",
+      "note": "Live unpaid 402 offers exact eip155:84532, exact solana, escrow eip155:11155111 to 0x72a7...a08b; telegraph.ts:235 filters to x402Networks and throws a named error; two tests pass."
+    },
+    {
+      "id": "R4-08",
+      "status": "open",
+      "note": "POST /engine/v1/ask/cropcycle-farm-signals -> 404 miner_not_found on 2026-11-30T21:0xZ; no intent lists the slug."
+    },
+    {
+      "id": "R4-09",
+      "status": "open"
+    },
+    {
+      "id": "R4-10",
+      "status": "fixed",
+      "note": "rawReply on ledger row 154 returns reply 'The plan for Nakuru, Kenya starts with Onion...'. Inert while CHAT_COMPLETION_GENERAL is QUOTE_ONLY."
+    },
+    {
+      "id": "R4-11",
+      "status": "not_verified"
+    },
+    {
+      "id": "R4-12",
+      "status": "open"
+    },
+    {
+      "id": "R4-13",
+      "status": "open"
+    },
+    {
+      "id": "R4-14",
+      "status": "open"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R5-01",
+      "severity": "critical",
+      "owner": "code",
+      "criterion": "A5",
+      "points_at_stake": 0.5,
+      "title": "Gate G5: two stale claims left after R4-01 (proposals 'not yet sent'; miner YAML 'registered')",
+      "evidence": "docs/SUBMISSION.md:35: 'five new farm intents designed and simulated on-chain (not yet sent: need gas)'. docs/EVIDENCE.md:13 and SUBMISSION.md:96 say they were sent on 2026-11-14 to the retired Diamond. STATUS.md:299: 'The registered YAML (id 7311202, slug cropcycle-farm-signals)'; STATUS.md:30 says 'Not registered on chain yet', and POST http://13.237.89.59:7148/engine/v1/ask/cropcycle-farm-signals returns 404 {error:'miner_not_found'}.",
+      "files": [
+        "docs/SUBMISSION.md:35",
+        "STATUS.md:299"
+      ],
+      "fix": "SUBMISSION.md:35: say the five proposals were sent 2026-11-14 to the retired Diamond 0x3624...b99b, are not seen by any node, and have not been re-sent. STATUS.md:299: 'The YAML to register (id 7311202 is the id the dry run predicts; not registered yet)'.",
+      "acceptance": "grep -nE 'not yet sent: need gas|The registered YAML' apps/cropcycle/README.md apps/cropcycle/STATUS.md apps/cropcycle/docs/*.md returns nothing.",
+      "status": "open"
+    },
+    {
+      "id": "R5-02",
+      "severity": "high",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 1,
+      "title": "A fixed 50 mm of stored soil water hard-rejects maize and soybean in the Ukrainian steppe",
+      "evidence": "Scratch DB, no key. farm add 'Dnipro judge' 48.45 35.05 UA UAH --area 1200 --previous wheat --irrigated no; plan 4 --start 2027-04-20 -> rejected: maize 'Rain-fed farm, and water 306 mm (season rain + 50 mm stored) is below the crop's absolute minimum 384 mm'; soybean '297 mm ... below 333 mm'. 17 crops ruled out; top 3 Sunflower 85, Lentil 82, Mustard 82. Dnipropetrovsk oblast is one of Ukraine's main rain-fed maize regions, where the crop runs on winter-recharged chernozem moisture.",
+      "files": [
+        "src/engine/cropScore.ts:60",
+        "src/engine/cropScore.ts:519",
+        "src/engine/cropScore.ts:548",
+        "src/stages/plan.ts"
+      ],
+      "fix": "Replace the STORED_SOIL_WATER_MM constant with an estimate per farm: for example min(capacity by texture, default 150 mm, a fraction such as 0.5 of the normals' rain over the 180 days before sowing). Or use the Open-Meteo soil moisture the plan already fetches for LAND_WATER_CHECK. Keep 50 mm as the floor when there is no data. Say which value was used in the factor 'why'. Add a fixture test/fixtures/plan-normals/dnipro-apr20.json (5-year Open-Meteo archive, the same as the other fixtures, with the pre-sowing rain the estimate needs).",
+      "acceptance": "New test in test/plan.test.ts: 'calendar: Dnipro, 20 April, rain-fed, 1200 ha, after wheat: maize is not rejected and maize or sunflower is first'. Existing calendar tests (Ames, Ludhiana, Can Tho, Sorriso, Nakuru, Rosario, Kano) still pass.",
+      "status": "open"
+    },
+    {
+      "id": "R5-03",
+      "severity": "medium",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 0.5,
+      "title": "Sell cannot price the crops Plan ranks first (sunflower, sesame, mustard, okra): no benchmark, and web search is quote-only",
+      "evidence": "sell 4 sunflower 2000000 (Dnipro, Odesa): every market 'price: unavailable ... no free benchmark series for Sunflower'; result 'Not enough price data to decide'. Plan put sunflower 1st at Dnipro and Rosario. src/fallback/prices.ts:46-73 has no series for sunflower, rapeseed or sesame. WEB_SEARCH_GENERAL is QUOTE_ONLY (src/routing.ts), so these crops can never get a price, paid or free.",
+      "files": [
+        "src/fallback/prices.ts:42",
+        "src/routing.ts:21",
+        "src/stages/sell.ts"
+      ],
+      "fix": "Add derived benchmarks from IMF PCPS where a series exists: sunflower from PSUNO (sunflower oil) and mustard_rapeseed from PROIL (rapeseed oil), each times a documented oil-extraction factor (about 0.40 for sunflower and 0.40 for rapeseed), with product_note 'derived from the oil price; seed price estimated'. Check the codes against the IMF codelist first. For crops that still have no source, the plan report should say that Sell will have no price for them.",
+      "acceptance": "test/sell.test.ts: with the IMF fetch stubbed, benchmarkFor('sunflower') and benchmarkFor('mustard_rapeseed') return a series whose product_note says it is derived, and a sunflower sell gives a numeric netback. npm test passes.",
+      "status": "open"
+    },
+    {
+      "id": "R5-04",
+      "severity": "medium",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 0.5,
+      "title": "While the own miner is unregistered, every storm and news ask is re-routed and paid to the miners that failed 0/5 and 0/3",
+      "evidence": "src/gateway.ts:196-203: any TelegraphError other than 402 on a direct ask clears `direct` and retries through the router. The live node returns 404 miner_not_found for cropcycle-farm-signals. STORM_ALERT_GENERAL and NEWS_SEARCH_GENERAL are SKIP_PAID in scoring/reports/2026-12-01-cropcycle/miners.md (0 of 5 and 0 of 3 usable) but are not in QUOTE_ONLY, so a funded run pays for them. Each such ask also makes one extra failed request first.",
+      "files": [
+        "src/gateway.ts:196",
+        "src/routing.ts:10"
+      ],
+      "fix": "Add a per-intent fallback policy to DIRECT_MINERS: { miner, onRefused: 'route' | 'quote_only' }. Use 'quote_only' for STORM_ALERT_GENERAL and NEWS_SEARCH_GENERAL and 'route' for WEATHER_FORECAST_GENERAL (4 of 5 usable). After a 404 miner_not_found, remember it for the rest of the process, so the direct ask is not tried again.",
+      "acceptance": "test/routing.test.ts with the fake node returning 404 miner_not_found on /engine/v1/ask/cropcycle-farm-signals: a STORM_ALERT_GENERAL buy makes no payment (seen.x402 + seen.escrow = 0) and returns mode 'fallback'; a WEATHER_FORECAST_GENERAL buy is paid through /engine/v1/ask; a second buy makes no further direct request.",
+      "status": "open"
+    },
+    {
+      "id": "R5-05",
+      "severity": "low",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 0.5,
+      "title": "The x402 client signs only for Ethereum Sepolia, so escrow is the only payment rail left",
+      "evidence": "Live unpaid 402 for WEATHER_CHECK_TEMPERATURE: exact eip155:84532 payTo 0xC0A3...6e2e; exact solana; escrow eip155:11155111. src/telegraph.ts:104 x402Networks = ['eip155:11155111']. If escrow runs out, the app cannot pay at all.",
+      "files": [
+        "src/telegraph.ts:104",
+        "src/telegraph.ts:112"
+      ],
+      "fix": "Register ExactEvmScheme for eip155:84532 as well (the Base Sepolia USDC asset comes from the 402 offer). Add it to x402Networks only when an env flag such as TELEGRAPH_X402_NETWORKS includes it, and show the Base Sepolia USDC balance in `wallet status`.",
+      "acceptance": "test/telegraph.test.ts: the fake node offers only exact eip155:84532 and escrow is empty; with TELEGRAPH_X402_NETWORKS=eip155:84532 the client sends PAYMENT-SIGNATURE whose payload network is eip155:84532. Without the flag, the existing error test still passes.",
+      "status": "open"
+    },
+    {
+      "id": "R5-06",
+      "severity": "low",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 0.25,
+      "title": "rawAqi reads only 'AQI [of] [about|around] N'; common phrasings are refused",
+      "evidence": "rawAqi({answer:'AQI: 158'}) -> undefined; 'US AQI is 72' -> undefined; 'AQI=95' -> undefined; 'air quality index of 120' -> undefined (scratch replay of src/gateway.ts:73). Only the one ChainSight phrasing from 2026-11-14 is covered.",
+      "files": [
+        "src/gateway.ts:73"
+      ],
+      "fix": "Widen the pattern to /\\b(?:US\\s+)?(?:AQI|air quality index)\\b\\s*(?:is|of|=|:)?\\s*(?:about|around|approximately)?\\s*(\\d{1,3})\\b/i. Keep explicit aqi:null refused and keep the 0-500 sanity check.",
+      "acceptance": "The rawAqi test in test/telegraph.test.ts also asserts 158, 72, 95 and 120 for the four strings above, and undefined for 'PM2.5 of 99'.",
+      "status": "open"
+    },
+    {
+      "id": "R5-07",
+      "severity": "high",
+      "owner": "human",
+      "criterion": "A1",
+      "points_at_stake": 2,
+      "title": "Ranking still misses each region's staple crop (regional prior not approved)",
+      "evidence": "Live plans with no key: Kano 10 Jun -> Okra, Pigeon pea, Sesame, Cowpea, Soybean, Sweet potato, Chili, Groundnut (maize 91.1 'below the top 8'). Rosario 1 Dec -> Mustard 5th in a Pampas summer, maize 85.2 not in the top 8. Fixture replay: Ludhiana 12 Nov irrigated after rice -> wheat 7th behind field pea, onion, potato; Ames 400 ha after maize -> sunflower 1st.",
+      "files": [
+        "src/engine/cropScore.ts",
+        "STATUS.md:13"
+      ],
+      "fix": "Owner: approve the regional crop prior (STATUS section 13). Then a coding agent can add an area-share bonus from FAOSTAT or a national harvested-area table, with tests: Kano maize in the top 5, Ludhiana wheat in the top 3.",
+      "acceptance": "The owner's yes is recorded in docs/DECISIONS.md; then test/plan.test.ts asserts Ludhiana wheat in the top 3 and Kano maize or sorghum in the top 5.",
+      "status": "open"
+    },
+    {
+      "id": "R5-08",
+      "severity": "low",
+      "owner": "code",
+      "criterion": "A1",
+      "points_at_stake": 0,
+      "title": "One sell report gives two different rules for ranking benchmark-priced markets",
+      "evidence": "src/stages/sell.ts:265: '... so every such market nets the same and they are ranked by ocean freight, transit and risk'. src/engine/netback.ts:654: '... ranked by how much of the crop each imports, then by ocean freight and transit'. Both texts appear in the same report.",
+      "files": [
+        "src/stages/sell.ts:265",
+        "src/engine/netback.ts:654"
+      ],
+      "fix": "Make sell.ts:265 say import share first, then ocean freight and transit, matching netback.ts and docs/decisions/sell.md.",
+      "acceptance": "grep -n 'ranked by ocean freight, transit and risk' apps/cropcycle/src returns nothing.",
+      "status": "open"
+    },
+    {
+      "id": "R5-09",
+      "severity": "medium",
+      "owner": "human",
+      "criterion": "A1",
+      "points_at_stake": 2,
+      "title": "Leaf-photo diagnosis is unreliable on field photos (3 of 26)",
+      "evidence": "STATUS.md section 13 and docs/decisions/monitor.md: 96.5% on lab photos, 3 of 26 on real field photos. Not re-measured this round.",
+      "files": [
+        "src/vision/local.ts",
+        "models/plantvillage-mnv3l/"
+      ],
+      "fix": "Owner decides whether to fund a field-photo dataset or model (for example a PlantDoc-trained model) or to drop photo diagnosis from the pitch.",
+      "acceptance": "A field-photo benchmark of at least 26 images, committed with the script that scores it, reports at least 50% correct.",
+      "status": "open"
+    },
+    {
+      "id": "R5-10",
+      "severity": "medium",
+      "owner": "human",
+      "criterion": "A1",
+      "points_at_stake": 2.25,
+      "title": "No paid run since the redeploy, and no hosted deployment",
+      "evidence": "The only paid ledger is evidence/ledger-paid-2026-11-14.json (x402, retired Diamond era). R4-11: the escrow ask that STATUS reports for 2026-11-30 has no ledger row. rawAqi, the escrow path on 0x72a7... and the direct-ask path have never run with real payment. Localhost only (STATUS section 13).",
+      "files": [
+        "evidence/",
+        "docs/EVIDENCE.md"
+      ],
+      "fix": "Owner: run one escrow-paid `cycle` on a demo farm with MAX_SPEND_USD=0.30, export it with `npm run cc -- evidence evidence/ledger-paid-2026-12-01.json` and add the receipts to EVIDENCE.md.",
+      "acceptance": "A committed evidence/ledger-paid-2026-12-*.json with at least one row rail 'escrow', mode 'paid', trusted true, and its signal_hash resolving at GET /engine/v1/signal/<hash>.",
+      "status": "open"
+    },
+    {
+      "id": "R4-05",
+      "severity": "high",
+      "owner": "human",
+      "criterion": "A2",
+      "points_at_stake": 1,
+      "title": "No paid answer has changed a recommendation (G7 passes only weakly)",
+      "evidence": "Unchanged since R4. Alerts 4 and 5 in the paid ledger cite fallback rows; sell has no paid price.",
+      "files": [
+        "evidence/ledger-paid-2026-11-14.json"
+      ],
+      "fix": "Same as R5-10. Show in EVIDENCE.md one alert or verdict whose ask_id is a trusted paid row (an AQI alert through rawAqi is the most likely).",
+      "acceptance": "A new evidence/ledger-paid-*.json in which some alert's ask_id refers to a row with mode 'paid' and trusted true.",
+      "status": "open"
+    },
+    {
+      "id": "R4-08",
+      "severity": "medium",
+      "owner": "human",
+      "criterion": "A4",
+      "points_at_stake": 1,
+      "title": "The app's own miner is not registered",
+      "evidence": "POST /engine/v1/ask/cropcycle-farm-signals -> 404 miner_not_found. The miner code works locally: the forecast handler for 'Dnipro, Ukraine' gives 200; the storm handler for '-32.95,-60.65' gives 200 HIGH 0.6; an unknown place gives 404; a missing location 400; '95,200' 400.",
+      "files": [
+        "scripts/register-miner.ts",
+        "miner/"
+      ],
+      "fix": "Owner: turn off the Netlify team-login protection, then run `npm run miner:register -- --send`.",
+      "acceptance": "curl -s http://13.237.89.59:7148/engine/v1/intents/WEATHER_FORECAST_GENERAL | grep -c cropcycle-farm-signals >= 1",
+      "status": "open"
+    },
+    {
+      "id": "R4-09",
+      "severity": "medium",
+      "owner": "human",
+      "criterion": "A4",
+      "points_at_stake": 0.5,
+      "title": "Intent proposals are stranded on the retired Diamond",
+      "evidence": "Unchanged; EVIDENCE.md:13 now says so honestly.",
+      "files": [
+        "scripts/propose-intent.ts",
+        "intents/"
+      ],
+      "fix": "Owner: re-send to 0x72a70e94...a08b (about $1 test USDC bond each) or drop the claim.",
+      "acceptance": "getIntentProposal on 0x72a7... returns a non-empty record for at least one name.",
+      "status": "open"
+    },
+    {
+      "id": "R4-12",
+      "severity": "high",
+      "owner": "human",
+      "criterion": "A5",
+      "points_at_stake": 1,
+      "title": "No demo video, the repo is not open to judges, the bounties star is unverified",
+      "evidence": "No video link in README or SUBMISSION; SUBMISSION.md:98-99 unchecked.",
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
+      "fix": "Owner: record a 2-5 minute video, give judges access, star telegraphprotocol/bounties.",
+      "acceptance": "A video URL in README.md and SUBMISSION.md.",
+      "status": "open"
+    },
+    {
+      "id": "R4-13",
+      "severity": "high",
+      "owner": "human",
+      "criterion": "A6",
+      "points_at_stake": 17,
+      "title": "Nothing published",
+      "evidence": "SUBMISSION.md:100 unchecked; drafts only.",
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
+      "fix": "Owner: publish posts, the tutorial and a developer invitation; record the URLs.",
+      "acceptance": "At least 3 public URLs with distinct dates in SUBMISSION.md.",
+      "status": "open"
+    },
+    {
+      "id": "R4-14",
+      "severity": "high",
+      "owner": "human",
+      "criterion": "A2",
+      "points_at_stake": 24,
+      "title": "No buyer, price or outside users (A2 14, A3 10)",
+      "evidence": "The signal checked on the node (0x341c...65c2) carries the app's own wallet 0x87ecAc52...BaFd; there is no third-party activity.",
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
+      "fix": "Owner: one named buyer conversation with a price; 2-3 outside users with their own wallets.",
+      "acceptance": "Signals from a wallet other than 0x87ecAc52...BaFd, documented in EVIDENCE.md.",
+      "status": "open"
+    }
+  ]
+}
