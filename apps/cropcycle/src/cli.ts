@@ -188,7 +188,7 @@ async function main() {
         .all(limit) as any[];
       for (const r of rows.reverse()) {
         const who = r.mode === "paid" || r.mode === "cache" ? `${r.miner_name || r.miner_id || "?"} ${r.rail || ""} receipt ${short(r.receipt_hash)}` : r.provider || "";
-        console.log(`#${String(r.id).padEnd(4)} ${r.at}  ${r.stage.padEnd(7)} ${r.intent.padEnd(36)} ${r.mode.padEnd(11)} ${r.trusted ? "trusted  " : "untrusted"} $${Number(r.cost_usd).toFixed(4)}  ${who}${r.note ? `  (${String(r.note).slice(0, 90)})` : ""}`);
+        console.log(`#${String(r.id).padEnd(4)} ${r.at}  ${r.stage.padEnd(7)} ${r.intent.padEnd(36)} ${r.mode.padEnd(11)} ${r.trusted ? "trusted  " : "untrusted"} $${Number(r.cost_usd).toFixed(4)}  ${who}${r.note ? `  (${clip(String(r.note), 90)})` : ""}`);
       }
       const t = db().prepare("SELECT mode, COUNT(*) n, SUM(cost_usd) usd FROM asks GROUP BY mode").all() as any[];
       console.log("\n" + t.map((x) => `${x.mode}: ${x.n} ($${Number(x.usd).toFixed(4)})`).join("   "));
@@ -349,7 +349,7 @@ function printEvidence(ev: import("./types.js").Bought[], cost: number) {
   console.log(`\nEvidence (${ev.length} data points, $${cost} paid to Telegraph)`);
   for (const b of ev) {
     const src = b.mode === "paid" || b.mode === "cache" ? `Telegraph ${b.mode}: ${b.miner_name || b.miner_id || "?"}, receipt ${short(b.receipt_hash)}` : b.mode === "fallback" ? `fallback: ${b.provider}` : "unavailable";
-    console.log(`  #${b.ask_id} ${b.intent.padEnd(36)} ${src}${b.note ? `  (${b.note.slice(0, 80)})` : ""}`);
+    console.log(`  #${b.ask_id} ${b.intent.padEnd(36)} ${src}${b.note ? `  (${clip(b.note, 80)})` : ""}`);
   }
 }
 
@@ -370,4 +370,12 @@ function short(h?: string | null) {
 }
 function out(v: unknown) {
   console.log(JSON.stringify(v, null, 1));
+}
+
+/** Shortens a note for a one-line listing at a word boundary, marked with "...". */
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 3);
+  const space = cut.lastIndexOf(" ");
+  return (space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s;,:(]+$/, "") + "...";
 }

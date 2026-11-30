@@ -8,7 +8,7 @@
 
 import { addAlert, db, getFarm, latestReport, listAlerts, saveReport } from "../db.js";
 import { cropById, crops as allCrops, diseases as allDiseases } from "../data/index.js";
-import { buy, totalCost } from "../gateway.js";
+import { buy, rawAqi, totalCost } from "../gateway.js";
 import type { Bought, CropRule, DailyReport, DiseaseRule, Farm, PhotoReport } from "../types.js";
 import { dedupeAlerts, evaluateAlerts, type Alert, type DayRecord } from "../engine/alerts.js";
 import { accumulateDev, addDays, boundedStage, dailyGdd, daysBetween, estimateHarvest, PHOTOPERIOD, projectMaturity, upperCutoff } from "../engine/gdd.js";
@@ -119,12 +119,14 @@ export async function runDaily(farmId: number, opts: DailyOptions = {}): Promise
     }),
     // AIR_QUALITY_INDEX_GENERAL publishes no input schema and refuses any params
     // (400 no_input_schema), so it is asked as a free-form query. The answer has no
-    // published shape either: it is trusted only if an `aqi` field comes back ok and
-    // in range (same convention as the plan stage, so the two share the cache).
+    // published shape either, so it always comes back raw: rawAqi reads `aqi` (or
+    // "AQI of about N" in the text) and the value must be in range (same reader and
+    // check as the plan stage, so the two share the cache).
     buy("AIR_QUALITY_INDEX_GENERAL", { location: farm.location }, {
       ...base,
       query: `What is the current air quality index (US AQI), PM2.5 and ozone in ${farm.location}?`,
       need: ["aqi"],
+      raw: rawAqi,
       maxAgeHours: sinceMidnight,
       sanity: (v) => {
         const a = num(v.aqi);

@@ -13,13 +13,17 @@ export const DIRECT_MINERS: Readonly<Record<string, string>> = {
   NEWS_SEARCH_GENERAL: OWN_MINER,
 };
 
-/** Intents where no paid answer passed the app's checks on 2026-11-14 and the leaderboard is no better: quote, then fall back. */
+/**
+ * Intents where no paid answer passed the app's checks on 2026-11-14 and the
+ * leaderboard is no better: quote, then fall back. The counts are paid rows in
+ * evidence/ledger-paid-2026-11-14.json (test/routing.test.ts checks them).
+ */
 export const QUOTE_ONLY: Readonly<Record<string, string>> = {
-  WEB_SEARCH_GENERAL: "0 of 22 paid answers usable on 2026-11-14 (Crossref, risk-intel miners)",
-  LIVE_PORT_CONGESTION_GENERAL: "0 of 16 usable on 2026-11-14; leaderboard top score 0.14",
-  RESEARCH_QUERY_GENERAL: "0 of 11 usable on 2026-11-14 (Federal Register miner)",
-  SATELLITE_IMAGERY_ANALYSIS_GENERAL: "0 of 11 usable on 2026-11-14; no miner reads farm-scale imagery",
-  CHAT_COMPLETION_GENERAL: "0 of 8 usable on 2026-11-14",
+  WEB_SEARCH_GENERAL: "0 of 7 paid answers usable on 2026-11-14 (Crossref, risk-intel miners)",
+  LIVE_PORT_CONGESTION_GENERAL: "0 of 5 paid answers usable on 2026-11-14; leaderboard top score 0.14",
+  RESEARCH_QUERY_GENERAL: "0 of 3 paid answers usable on 2026-11-14 (Federal Register miner)",
+  SATELLITE_IMAGERY_ANALYSIS_GENERAL: "0 of 3 paid answers usable on 2026-11-14; no miner reads farm-scale imagery",
+  CHAT_COMPLETION_GENERAL: "0 of 2 paid answers usable on 2026-11-14",
 };
 
 /** CROPCYCLE_DIRECT=off and CROPCYCLE_QUOTE_ONLY=off restore plain node routing and paying everywhere. */

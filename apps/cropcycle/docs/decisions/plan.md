@@ -74,6 +74,7 @@ The cycle length is the day the crop's GDD total is reached (base `gdd_base_c`, 
 - **Rotation**: every `RotationRule` whose `previous` matches the previous crop and whose `next` matches the candidate adds its `effect`. A side matches when all its given keys (family, id, category, nitrogen_fixer) are equal. If no rule matched and it is the same crop again, a default -5 applies. `rotations.json` did not exist during my runs, so only the default rule was active (the report says so).
 - **Keyword rules** (below).
 - **Nitrogen-fixer bonus** (+8, intermediary crops only) when the main crop is a heavy feeder (cereal, sugar or fibre category).
+- **Large rain-fed farm** (`LARGE_RAINFED_HORT_POINTS`, -15): potato and the horticultural categories (vegetable, spice) on a farm declared or planned as rain-fed and larger than `LARGE_RAINFED_HA` (200 ha). See section 12.
 
 Final score = clamp(weighted 0-100 + points, 0, 100), rounded to 0.1. Ties break by name.
 
@@ -104,8 +105,8 @@ For the top main crop: its listed `intercrops` (scored as if sown with it) plus 
 
 ## 6. Probe findings on the live node (2026-11-12)
 
-- **AIR_QUALITY_INDEX_GENERAL**: every `params` object (`{location}`, `{city}`, `{location:"lat,lon"}`, `{lat,lon}`, `{foo}`) is refused with `400 no_input_schema: send it as a free-form query`. `{}` gives `400 query is required`. The free-form form `{"intent":"AIR_QUALITY_INDEX_GENERAL","query":"Ludhiana, India"}` (and `"air quality index at 30.90,75.85"`) quotes $0.01. Its 21 miners include an EPA-AQI-from-Sensor.Community miner and several Open-Meteo-based ones. **`buy()` only sends `{intent, params}`, so this intent cannot be paid through the gateway today**: the ledger shows a refused quote and the Open-Meteo fallback. Proposed gateway change (not my file): an optional `query` in `BuyOptions`, sent as `{intent, query}`.
-- `QUESTION_ANSWERING_GENERAL` also publishes no schema and behaves the same way, so I used `CHAT_COMPLETION_GENERAL {message}` (schema: `reply`, `verdict`, `brief`) for the summary. During one run its quote failed with "could not route this question now".
+- **AIR_QUALITY_INDEX_GENERAL**: every `params` object (`{location}`, `{city}`, `{location:"lat,lon"}`, `{lat,lon}`, `{foo}`) is refused with `400 no_input_schema: send it as a free-form query`. `{}` gives `400 query is required`. The free-form form `{"intent":"AIR_QUALITY_INDEX_GENERAL","query":"Ludhiana, India"}` (and `"air quality index at 30.90,75.85"`) quotes $0.01. Its 21 miners include an EPA-AQI-from-Sensor.Community miner and several Open-Meteo-based ones. **`buy()` only sends `{intent, params}`, so this intent cannot be paid through the gateway today**: the ledger shows a refused quote and the Open-Meteo fallback. Proposed gateway change (not my file): an optional `query` in `BuyOptions`, sent as `{intent, query}`. (Done since: `buy()` has `query`. It has no response format either, so every answer is raw; since 2026-12-01 the `raw: rawAqi` reader takes `aqi`, or "AQI of about N" from the text, before the 0-500 check. See `docs/decisions/monitor.md`.)
+- `QUESTION_ANSWERING_GENERAL` also publishes no schema and behaves the same way, so I used `CHAT_COMPLETION_GENERAL {message}` (schema: `reply`, `verdict`, `brief`) for the summary. (In the paid run the TxLens miner answered raw with `answer` instead of `reply`, ledger row 154, and the answer was discarded. Since 2026-12-01 `rawReply` accepts `answer` as `reply`, and the reply must name the first-ranked crop, R4-10. The intent is quote-only in `src/routing.ts`, so this applies only with `CROPCYCLE_QUOTE_ONLY=off`.) During one run its quote failed with "could not route this question now".
 - `SOIL_PROPERTY_LOOKUP` and `SEASONAL_CLIMATE_NORMAL` (intents we want, which do not exist) give the same `no_input_schema` 400 for params, but **as a free-form `query` they quote $0.01**: the node would route them to some general miner. We do not use that, because nothing would check the shape of the answer.
 - `STORM_ALERT_GENERAL.risk_level` allows LOW / MODERATE / HIGH / SEVERE.
 - The wallet has a key but no USDC or escrow, so the first ask switches paying off and the rest are quoted. Because the asks run in parallel, several of them try escrow at the same moment (one "escrow refused" line each) before `payingOff` is set. This is harmless.
@@ -329,3 +330,20 @@ This replaces round 1's "unknown = rain-fed with a penalty". The rain-fed list f
 | Flevoland polder; Barisal delta | planned normally (Barley / Ginger first) |
 
 Plans took 3-35 s. Re-runs at the same point reused the cached normals.
+
+## 12. Fixes after the round-4 review (scoring/reports/2026-11-30-cropcycle, R4-04)
+
+The scorer ran two real seasons. Rosario, Santa Fe (-32.95, -60.65), 400 ha, after maize, irrigation not set, sowing 1 Dec: Chickpea, Sunflower, Sesame, Soybean, Potato, Sweet potato. Kano (12.0, 8.52), 5 ha, after sorghum, sowing 10 Jun: an 8-way tie at about 96 with Lentil among them. Both are wrong for the place. Chickpea and lentil are cool-season pulses there: winter crops in the Argentine north-west, dry-season or highland crops in Nigeria. Potato in the Pampas is grown under irrigation. Two changes, without the regional prior (still an open owner decision, see STATUS.md section 13):
+
+- **Chickpea and lentil: `temp_opt_max` 29 -> 25 C** in `src/data/crops.json`. The ECOCROP (Recocrop) optimum of 15-29 C let both score a full temperature fit in seasons whose daily means sit at 25-28 C, which is where they lose pods to heat. 25 C is a calibration against the crop calendars above and in section 11.2, not a value taken from a new source: both crops' main seasons (South Asian rabi, Mediterranean and Argentine winter, Canadian prairie summer) have means below it. 26 C was tried first and left chickpea fifth at Rosario (mean 25 C sits inside a 15-26 C optimum).
+- **Large rain-fed farms: -15 points for potato and horticultural crops** (`LARGE_RAINFED_HA` 200, `LARGE_RAINFED_HORT_POINTS`, `LARGE_RAINFED_EXTRA_CROPS` in `src/engine/cropScore.ts`). This is round 3's N2. At field scale these crops are irrigated, because a dry spell costs yield and tuber or bulb quality on a crop that is too costly to risk on rain alone. The farm-scale factor (section 11.1) already marks vegetables down above 50 ha, but its weight of 0.07 moves a score by at most 4 points, and potato (category `root_tuber`) was not covered. The penalty applies when irrigation is false, which includes "not set" in a plan, because unknown irrigation is planned as rain-fed (section 11.5). The irrigated alternative in the summary is not affected.
+
+Result on the saved normals (`test/fixtures/plan-normals/rosario-dec01.json`, `kano-jun10.json`, 5-year Open-Meteo archive averages 2020-2024, fetched 2026-12-01):
+
+| Farm and start | Top 5 before | Top 5 after |
+|---|---|---|
+| Rosario, 1 Dec, rain-fed, 400 ha, after maize | Chickpea 96.3, Sunflower 96.3, Sesame 96.1, Soybean 95.6, Potato 95.3 | Sunflower 96.3, Sesame 96.1, Soybean 95.6, Sweet potato 94.7, Mustard 94.5 (Chickpea 6th, 93.9) |
+| Kano, 10 Jun, rain-fed, 5 ha, after sorghum | Okra, Pigeon pea, Sesame, Cowpea, Soybean (96.3 each); Lentil 6th, 96.1 | Okra, Pigeon pea, Sesame, Cowpea, Soybean (96.3 each); no lentil or chickpea in the top 10 |
+
+Tests: `test/plan.test.ts`, "calendar: Rosario, 1 December ...", "calendar: Kano, 10 June ...", and "large rain-fed farm: ...". Still wrong, and left for the regional prior: mustard in a Pampas summer, sweet potato on 400 ha, and maize and sorghum absent from Kano's top 8.
+

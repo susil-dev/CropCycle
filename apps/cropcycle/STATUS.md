@@ -1,6 +1,6 @@
 # CropCycle: status and map for coding agents
 
-Read this before opening the code. It says what the app is, where everything lives, the rules the code follows, what is finished and what is not. Last updated 2026-11-14.
+Read this before opening the code. It says what the app is, where everything lives, the rules the code follows, what is finished and what is not. Last updated 2026-12-01.
 
 Keep it current: when you change behaviour, a file's role, a command or the state of the project, update the matching section here in the same change.
 
@@ -22,7 +22,7 @@ The agent buys outside data from Telegraph (a paid marketplace of data and AI an
 
 | Item | State |
 |---|---|
-| Code | Complete and working end to end. 217 tests pass (`npm test`). `npm run typecheck` is clean. |
+| Code | Complete and working end to end. 227 tests pass (`npm test`, 2026-12-01). `npm run typecheck` is clean. |
 | Paid Telegraph run | Done 2026-11-14: 55 paid asks, $0.55 test USDC, all x402 with on-chain settlement. 21 answers usable, 34 billed but rejected. See `docs/EVIDENCE.md`. |
 | Evaluation material | 199 rows uploaded and accepted on six intents (2026-11-12). |
 | Intent proposals | Five sent 2026-11-14 to the **retired** Diamond `0x3624…`, so no node will ever see them. Re-send to the new Diamond is ready and dry-run clean (bond now $1 test USDC each): `npx tsx scripts/propose-intent.ts <NAME> --send`. Not sent yet (2026-11-30). |
@@ -43,7 +43,7 @@ Break these and the app's claims stop being true.
 1. **All outside data goes through `buy()` in `src/gateway.ts`.** No stage calls an API directly. The one exception is the farmer's own photo (`src/vision/image.ts`), which is input, not bought data.
 2. **Every `buy()` call writes one row to the `asks` table**, whether it was paid, reused, a fallback or unavailable. Reports cite ledger row ids.
 3. **Decisions are rules, not model output.** Crop ranking, alerts, growth stage, diagnosis mapping and market verdicts are pure functions in `src/engine/` and `src/vision/match.ts`. A language model may only reword a summary. Text answers (news, satellite, research) affect a score only through the keyword rules in `src/engine/cropScore.ts`.
-4. **A paid answer is used only if every needed field has `field_status` "ok" and it passes the caller's sanity check.** Otherwise it is recorded as billed and untrusted, and the fallback is used.
+4. **A paid answer is used only if every needed field has `field_status` "ok" and it passes the caller's sanity check.** Otherwise it is recorded as billed and untrusted, and the fallback is used. The one exception is an intent with no response format, whose answers are always raw: there the caller passes a `raw` reader that must find every needed field (recorded as `"ok-raw"`), and the sanity check still applies. Two have one: `AIR_QUALITY_INDEX_GENERAL` (`rawAqi`) and `CHAT_COMPLETION_GENERAL` (`rawReply`: `answer` accepted as `reply`, which must name the first crop; this intent is quote-only in `src/routing.ts`, so it matters only with `CROPCYCLE_QUOTE_ONLY=off`).
 5. **Never pay twice.** A timeout or dropped connection during a paid ask is not retried.
 6. **The spend cap is hard.** `MAX_SPEND_USD` per UTC day, reserved before paying, safe under parallel asks.
 7. **Engine functions do no I/O.** Stages gather data; engines compute. Tests rely on this.
@@ -76,7 +76,7 @@ Run from `apps/cropcycle/`.
 
 ```bash
 npm install
-npm test                     # 201 tests, no network, about 4 s
+npm test                     # 227 tests, no network
 npm run typecheck
 npm run serve                # dashboard on http://localhost:8787 (PORT)
 npm run cc -- help
@@ -125,6 +125,7 @@ apps/cropcycle/
     db.ts            schema, migrate(), farms/asks/weather_log/alerts/reports access
     gateway.ts       buy(): cache -> paid ask -> checks -> fallback -> ledger row
     telegraph.ts     Telegraph client: discovery, quote, pay (escrow or x402), spend cap, receipts
+    routing.ts       DIRECT_MINERS (asked of our own miner) and QUOTE_ONLY (never paid) intents
     wallet.ts        burner key, mint test USDC, escrow deposit, balances
     dates.ts         isRealDate, sowingDateProblem, isCountryCode, isCurrencyCode, todayUtc
     cli.ts           all CLI commands
@@ -163,7 +164,8 @@ apps/cropcycle/
       markets.json   24 export markets: country, currency, port, imports, requirements
   public/index.html  the dashboard (one file, no framework): Plan, Monitor, Sell, Requests and receipts
   models/plantvillage-mnv3l/   model.onnx (17 MB, 38 classes), labels.json, model_card.json
-  test/              telegraph, guards, data, plan, monitor, sell, evalpool tests; fixtures/plan-normals
+  test/              telegraph, guards, data, plan, monitor, sell, evalpool, routing, miner tests; fixtures/plan-normals
+  miner/             CropCycle's own Telegraph miner (section 16)
   scripts/           see section 6
   intents/           five proposed intents (JSON spec + .md rationale), truth-sources/*.yaml
   evalpool/          uploaded question pairs, truth sources, upload log, MODIS cache
@@ -175,7 +177,7 @@ apps/cropcycle/
 
 ### buy(intent, params, opts) in `src/gateway.ts`
 
-Options: `need` (fields that must be "ok"), `sanity` (value check), `fallback` (free source), `maxAgeHours` (cache age), `retries`, `quoteOnly`, `query` (plain-language form).
+Options: `need` (fields that must be "ok"), `sanity` (value check), `fallback` (free source), `maxAgeHours` (cache age), `retries`, `quoteOnly`, `query` (plain-language form), `raw` (reads the needed fields from a raw answer of an intent with no response format).
 
 1. Look for a recent trusted paid row with the same intent and params within `maxAgeHours`. If found, reuse it (mode `cache`, cost 0).
 2. Otherwise ask Telegraph. A quote is always requested (free; it also validates params).
@@ -190,7 +192,7 @@ Failure handling: `400 invalid_params` is not retried; 5xx is retried with backo
 `POST /engine/v1/ask {intent, params}` returns `402` with a `PAYMENT-REQUIRED` header (base64 JSON listing `exact` and `escrow` options). The client reserves the amount against the cap, then pays:
 
 - **escrow**: `personal_sign` of the node's template, sent in `X-PAYMENT`. Needs a prior deposit. Settles once per epoch (3 hours).
-- **x402 exact**: an EIP-3009 signed USDC transfer, sent in `PAYMENT-SIGNATURE`. Settles on chain per ask. The paid run used this for all 55 asks; since 2026-11-17 the node offers it only on Base Sepolia and Solana, which this client does not sign for, so asks now pay by escrow.
+- **x402 exact**: an EIP-3009 signed USDC transfer, sent in `PAYMENT-SIGNATURE`. Settles on chain per ask. The paid run used this for all 55 asks; since 2026-11-17 the node offers it only on Base Sepolia and Solana, which this client does not sign for, so asks now pay by escrow. `pay()` keeps only `exact` options on `x402Networks` (Ethereum Sepolia); if none is left and escrow is empty, it throws before signing anything, naming the offered networks and `wallet deposit`.
 
 Routing, in `src/routing.ts`: intents our own miner serves are sent as direct asks (`POST /engine/v1/ask/{miner}`); if the node refuses a direct ask before payment (for example `404 miner_not_found`), the same ask goes to the router. Five intents whose paid answers never passed the checks are quote-only and use their fallback. `CROPCYCLE_DIRECT=off` and `CROPCYCLE_QUOTE_ONLY=off` turn either off.
 
@@ -202,7 +204,7 @@ Gathers: 10-day forecast, storm risk, air quality, satellite findings, pest news
 
 1. Applies hard limits and rejects with a reason (perennial crop, temperature outside the absolute range, too late before winter, winter-kill, frost days for a frost-sensitive crop, rain outside the absolute range, not enough heat to mature).
 2. Scores the rest with weighted factors: temperature 0.24, water 0.21, season use 0.12, cycle 0.11, frost 0.08, farm scale 0.07, pH 0.06, texture 0.06, air 0.03, storm 0.02. A factor with no data is dropped and the rest renormalised.
-3. Adds points: rotation rules, keyword rules, nitrogen-fixer bonus for intermediary crops. Scores above 90 are compressed so they do not pile up at 100.
+3. Adds points: rotation rules, keyword rules, nitrogen-fixer bonus for intermediary crops, and -15 for potato and vegetables on a rain-fed farm over 200 ha. Scores above 90 are compressed so they do not pile up at 100.
 
 Refuses when the place is water or climate data is missing.
 
@@ -247,16 +249,16 @@ Binds 127.0.0.1 only. `guard()` requires a localhost Host header, GET or POST on
 - A direct ask (`POST /engine/v1/ask/{minerId}`) names the miner; a `miner` field on a routed ask is ignored.
 - GDELT reads a lowercase `or` as a boolean and refuses it outside parentheses, and rate-limits to one request per 5 seconds; `miner/core.ts` `gdeltQuery()` rewrites plain phrases.
 - Live intents carry a `_GENERAL` suffix. An ask costs about $0.01.
-- `AIR_QUALITY_INDEX_GENERAL` and `IMAGE_CAPTIONING_GENERAL` have no input schema: typed params get `400 no_input_schema`, so they are sent as `{intent, query}` and their answers have no typed fields.
+- `AIR_QUALITY_INDEX_GENERAL` and `IMAGE_CAPTIONING_GENERAL` have no input schema: typed params get `400 no_input_schema`, so they are sent as `{intent, query}` and their answers have no typed fields. AQI answers are read with `rawAqi` (`src/gateway.ts`); in the paid run the two raw AQI answers (rows 107, 152) matched the fallback but were discarded, because that reader did not exist yet.
 - In the paid run, usable intents were `CURRENCY_EXCHANGE_CONVERT`, `SHIP_RATE_ETA_GENERAL`, `SHIPMENT_DELAY_RISK_GENERAL`, `WEATHER_FORECAST_GENERAL`, `WEATHER_CHECK_TEMPERATURE`. Unusable: web search, news, research, storm alert, air quality, satellite, port congestion, chat completion (missing fields, or a miner on an unrelated subject).
 - Evaluation uploads: `POST /api/evalpool/submissions?intent_id=&submitter=` with an EIP-191 signature over a five-line message (`X-Evalpool-Signature`, `X-Evalpool-Nonce`). No gas. A judgment pool needs five contributors before its rows count.
-- Proposing an intent needs a bond of about $1 in MACHINA (about 0.107) and 2.7M to 5.5M gas.
+- Proposing an intent took a bond of 0.107 MACHINA and 2.7M to 5.5M gas on the retired Diamond (the 2026-11-14 proposals). The new Diamond has no MACHINA: `scripts/propose-intent.ts` pays the bond in test USDC (about $1 each, see section 2).
 
 ## 13. Known gaps
 
 | Gap | Detail |
 |---|---|
-| Crop ranking has no regional knowledge | Climate fit only. Onion ranks first for an 800 ha Saskatchewan farm; wheat is outside Ludhiana's top six; field pea and onion topped the paid runs. Fix: a regional prior from crop-area statistics. Not started; needs the owner's yes. |
+| Crop ranking has no regional knowledge | Climate fit only. Before 2026-12-01, onion ranked first for an 800 ha Saskatchewan farm, chickpea first for a 400 ha rain-fed Rosario farm in December, and lentil sat in Kano's wet-season top 8. Two narrow rules now cover the last two (chickpea and lentil optimum 25 C; -15 points for potato and vegetables on rain-fed farms over 200 ha; `docs/decisions/plan.md` section 12). Still wrong: wheat is outside Ludhiana's top six, mustard ranks in a Pampas summer, and maize is not in Kano's top 8. Fix: a regional prior from crop-area statistics. Not started; needs the owner's yes. |
 | Photo diagnosis is unreliable on field photos | 96.5% on lab photos, 3 of 26 on real field photos. Reports say "uncertain" below a threshold. |
 | Sell prices are usually a world benchmark | Web-search answers were unusable in the paid run, so every market gets the same IMF price and the ranking is mostly freight. Tariffs, bans and grades are not modelled. |
 | `getIntentProposal` read-back | `scripts/propose-intent.ts` decodes it with a guessed layout and prints an empty record. Transaction status is the proof. |

@@ -79,6 +79,19 @@ export const HORTICULTURE_CATEGORIES: CropRule["category"][] = ["vegetable", "sp
 /** farm_scale: 1 up to SMALL_FARM_HA, falling linearly to 0.4 at LARGE_FARM_HA and above, for horticultural crops. */
 export const SMALL_FARM_HA = 5;
 export const LARGE_FARM_HA = 50;
+/**
+ * Rain-fed farms larger than this (ha): potato and horticultural crops are
+ * marked down by LARGE_RAINFED_HORT_POINTS. At field scale they are grown
+ * under irrigation, because yield and tuber or bulb quality do not survive a
+ * dry spell and the crop is too costly to risk on rain alone; a 400 ha rain-fed
+ * Pampas farm plants soybean, maize or sunflower, not potato or onion
+ * (round-4 review, R4-04; docs/decisions/plan.md).
+ */
+export const LARGE_RAINFED_HA = 200;
+/** Points taken off potato and horticultural crops on a rain-fed farm over LARGE_RAINFED_HA. Strong enough to move them below field crops that fit the season. */
+export const LARGE_RAINFED_HORT_POINTS = -15;
+/** Crops outside HORTICULTURE_CATEGORIES that the large rain-fed rule also covers. */
+export const LARGE_RAINFED_EXTRA_CROPS = ["potato"];
 /** A frost-free window ends when the 15-day mean frost probability reaches this (the first autumn frost in about 1 year in 3). */
 export const FROST_WINDOW_PROB = 0.3;
 /** ...or when the 15-day mean temperature falls below this (the usual thermal growing-season limit; reanalysis minimums under-count field frost). */
@@ -691,6 +704,11 @@ export function scoreCrop(crop: CropRule, inp: ScoreInputs, role: CropCandidate[
     if (r.points < 0) risks.push(`Rotation: ${r.why}`);
   }
   points += Math.max(ROTATION_MIN_POINTS, Math.min(ROTATION_MAX_POINTS, rotationPoints));
+  if (inp.irrigated === false && inp.area_ha != null && inp.area_ha > LARGE_RAINFED_HA && (HORTICULTURE_CATEGORIES.includes(crop.category) || LARGE_RAINFED_EXTRA_CROPS.includes(crop.id))) {
+    points += LARGE_RAINFED_HORT_POINTS;
+    factors.push({ factor: "large_rainfed", score: 0, weight: 0, why: `${LARGE_RAINFED_HORT_POINTS} points: ${crop.name} on a ${inp.area_ha} ha rain-fed farm; at this size it is grown under irrigation` });
+    risks.push(`Rain-fed at ${inp.area_ha} ha: ${crop.name} is normally irrigated at this scale`);
+  }
   for (const h of keywordHits(crop, inp.text)) {
     points += h.points;
     factors.push({ factor: `keyword:${h.rule}`, score: 0, weight: 0, why: `${h.points} points: ${h.source} answer (ask #${h.ask_id}) says "${h.sentence}"` });

@@ -13,6 +13,8 @@ import type { AddressInfo } from "node:net";
 import { recoverMessageAddress } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { Telegraph, TelegraphError, fieldsOk } from "../src/telegraph.js";
+import { useMemoryDb } from "../src/db.js";
+import { buy, rawAqi, setTelegraph } from "../src/gateway.js";
 
 const key = generatePrivateKey();
 const wallet = privateKeyToAccount(key).address;
@@ -29,8 +31,19 @@ const challenge = {
   ],
 };
 
+// The live challenge since the 2026-11-17 redeploy (free quote, 2026-12-01):
+// x402 only on Base Sepolia and Solana, escrow on Ethereum Sepolia.
+const challengeBaseOnly = {
+  ...challenge,
+  accepts: [
+    { scheme: "exact", network: "eip155:84532", amount: "10000", asset: "0x036CbD53842c5426634e7929541eC2318f3dCF7e", payTo: "0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e", maxTimeoutSeconds: 60, extra: { name: "USDC", version: "2" } },
+    challenge.accepts[1],
+  ],
+};
+let offer: typeof challenge = challenge;
+
 // What the fake node does on a paid request; each test sets this.
-let mode: "escrow_ok" | "escrow_empty_then_x402" | "all_refused" | "missing_field" | "slow_ok" = "escrow_ok";
+let mode: "escrow_ok" | "escrow_empty_then_x402" | "all_refused" | "missing_field" | "slow_ok" | "raw_aqi" | "raw_aqi_null" = "escrow_ok";
 let delivered = 0;
 let seen: { escrow: number; x402: number; unpaid: number } = { escrow: 0, x402: 0, unpaid: 0 };
 const usedNonces = new Set<string>();
@@ -52,16 +65,25 @@ before(async () => {
     const sig = req.headers["payment-signature"] as string | undefined;
     if (!xPayment && !sig) {
       seen.unpaid++;
-      return send(402, challenge, { "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(challenge)).toString("base64") });
+      return send(402, offer, { "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(offer)).toString("base64") });
     }
 
     const answer = (rail: string) => {
       delivered++;
       const receipt = { receipt_hash: "0x" + String(delivered).padStart(64, "0"), rail, payer: wallet, miner: "m1", intent: ask.intent, amount_uusdc: "10000", epoch_id: 2070 };
       const header = rail === "escrow" ? "X-PAYMENT-RESPONSE" : "X-TELEGRAPH-RECEIPT";
+      const hdr = { [header]: Buffer.from(JSON.stringify(receipt)).toString("base64") };
+      // An intent with no response format (AIR_QUALITY_INDEX_GENERAL): the live
+      // node returns the miner's JSON as-is, result_shape "raw", no field_status.
+      // Shape copied from ledger row 107 of the 2026-11-14 paid run.
+      if (mode === "raw_aqi" || mode === "raw_aqi_null") {
+        const text = "The current air quality in Ludhiana, India is unhealthy with an AQI of about 158: PM2.5 around 99.0 ug/m3.";
+        const result = mode === "raw_aqi" ? { answer: text, aqi: 158, source: "open-meteo-aqi" } : { answer: "No air-quality data for this place.", aqi: null };
+        return send(200, { intent: ask.intent, miner_id: "m1", miner_name: "TestMiner", result, result_shape: "raw", cost_usd: 0.01, signal_hash: "0xabc" }, hdr);
+      }
       const status = mode === "missing_field" ? { temperature_c: "missing" } : { temperature_c: "ok" };
       const result = mode === "missing_field" ? { error: "upstream timeout" } : { temperature_c: 21.5 };
-      send(200, { intent: ask.intent, miner_id: "m1", miner_name: "TestMiner", result, result_shape: "intent", field_status: status, cost_usd: 0.01, signal_hash: "0xabc" }, { [header]: Buffer.from(JSON.stringify(receipt)).toString("base64") });
+      send(200, { intent: ask.intent, miner_id: "m1", miner_name: "TestMiner", result, result_shape: "intent", field_status: status, cost_usd: 0.01, signal_hash: "0xabc" }, hdr);
     };
 
     if (xPayment) {
@@ -95,8 +117,9 @@ before(async () => {
 
 after(() => new Promise<void>((r) => server.close(() => r())));
 
-function reset(m: typeof mode) {
+function reset(m: typeof mode, o: typeof challenge = challenge) {
   mode = m;
+  offer = o;
   delivered = 0;
   seen = { escrow: 0, x402: 0, unpaid: 0 };
 }
@@ -195,4 +218,70 @@ test("without a key the client can quote but refuses to pay", async () => {
   assert.equal(t.canPay, false);
   assert.equal((await t.quote({ intent: "WEATHER_CHECK_TEMPERATURE", params: { location: "Nairobi" } })).priceUsd, 0.01);
   await assert.rejects(t.ask({ intent: "WEATHER_CHECK_TEMPERATURE", params: { location: "Nairobi" } }), /No PRIVATE_KEY/);
+});
+
+// R4-02: AIR_QUALITY_INDEX_GENERAL has no response format, so every answer is
+// "raw". A raw answer whose AQI can be read is used; one without is not.
+async function buyAqi() {
+  useMemoryDb();
+  setTelegraph(new Telegraph(base, key, "auto", 1));
+  try {
+    return await buy("AIR_QUALITY_INDEX_GENERAL", { location: "Ludhiana, Punjab, India" }, {
+      stage: "plan",
+      query: "What is the current air quality index (US AQI) in Ludhiana, Punjab, India?",
+      need: ["aqi"],
+      raw: rawAqi,
+      sanity: (v) => (Number(v.aqi) >= 0 && Number(v.aqi) <= 500 ? undefined : "aqi outside 0-500"),
+      fallback: { provider: "test fallback", fetch: async () => ({ aqi: 157 }) },
+    });
+  } finally {
+    setTelegraph(undefined);
+  }
+}
+
+test("a raw air-quality answer with a readable AQI is a trusted paid answer", async () => {
+  reset("raw_aqi");
+  const b = await buyAqi();
+  assert.equal(b.mode, "paid");
+  assert.equal(b.trusted, true);
+  assert.equal(b.value.aqi, 158);
+  assert.equal(b.field_status?.aqi, "ok-raw");
+  assert.equal(delivered, 1);
+});
+
+test("a raw air-quality answer with aqi null is billed, untrusted, and the fallback is used", async () => {
+  reset("raw_aqi_null");
+  const b = await buyAqi();
+  assert.equal(b.mode, "fallback");
+  assert.equal(b.value.aqi, 157);
+  assert.match(b.note ?? "", /raw/);
+});
+
+test("rawAqi reads a numeric aqi, or the AQI in the answer text, and nothing else", () => {
+  assert.deepEqual(rawAqi({ aqi: 158 }), { aqi: 158 });
+  assert.deepEqual(rawAqi({ answer: "Nakuru is good with an AQI of about 50: PM2.5 around 5.3" }), { aqi: 50 });
+  assert.deepEqual(rawAqi({ answer: "US AQI of 72 today" }), { aqi: 72 });
+  assert.equal(rawAqi({ aqi: null, answer: "AQI of about 50" }), undefined); // the miner said it has no value
+  assert.equal(rawAqi({ answer: "Air is fine today." }), undefined);
+  assert.equal(rawAqi({ aqi: "high" }), undefined);
+});
+
+// R4-07: the node offers x402 only on networks this client does not sign for.
+test("empty escrow and x402 only on another network: no x402 signature, and the error names the networks and escrow", async () => {
+  reset("escrow_empty_then_x402", challengeBaseOnly);
+  const t = new Telegraph(base, key, "auto", 1);
+  await assert.rejects(t.ask({ intent: "WEATHER_CHECK_TEMPERATURE", params: { location: "Nairobi" } }), (e: unknown) => {
+    const m = e instanceof Error ? e.message : "";
+    return e instanceof TelegraphError && m.includes("eip155:84532") && /escrow/.test(m) && /wallet deposit/.test(m);
+  });
+  assert.equal(seen.x402, 0);
+  assert.equal(delivered, 0);
+  assert.equal(t.spentUsd, 0);
+});
+
+test("TELEGRAPH_PAYMENT=x402 with x402 only on another network fails before signing", async () => {
+  reset("escrow_ok", challengeBaseOnly);
+  const t = new Telegraph(base, key, "x402", 1);
+  await assert.rejects(t.ask({ intent: "WEATHER_CHECK_TEMPERATURE", params: { location: "Nairobi" } }), /eip155:84532/);
+  assert.equal(seen.x402 + seen.escrow, 0);
 });

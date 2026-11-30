@@ -54,7 +54,7 @@ npm run cc -- wallet mint 10     # test USDC; the contract lets anyone mint
 npm run cc -- wallet status
 ```
 
-Optional: `npm run cc -- wallet deposit 2` puts 2 USDC in escrow. Escrow asks need no on-chain transaction per request and settle once per epoch (3 hours on this node). Without escrow the client pays each ask by x402.
+Then `npm run cc -- wallet deposit 2` puts 2 USDC in escrow. On Ethereum Sepolia escrow is required: since 2026-11-17 the node offers x402 only on Base Sepolia and Solana, and this client signs x402 only for Ethereum Sepolia. Escrow asks need no on-chain transaction per request and settle once per epoch (3 hours on this node).
 
 ## 4. Make the agent pay
 
@@ -104,3 +104,4 @@ Two things learned the hard way on the test network:
 
 - **A paid answer is not always a good answer.** A miner can reply `200` with an error inside and still be billed. Always check `field_status` for the fields you use.
 - **Some intents publish no input schema** and refuse typed params (`400 no_input_schema`). Ask those with a plain-language `query` instead (`buy(..., { query: "…" })`).
+- **Those intents have no response format either**, so their answers come back raw, with no `field_status`. To use one, pass a reader that pulls out the fields you need (`buy(..., { raw: rawAqi })`); the sanity check still applies.

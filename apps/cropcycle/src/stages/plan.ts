@@ -5,7 +5,7 @@
 // reasons, alerts and a plain-language summary. A language model may reword
 // the summary; it never changes the ranking.
 
-import { buy, payingStatus, totalCost, type Fallback } from "../gateway.js";
+import { buy, payingStatus, rawAqi, rawReply, totalCost, type Fallback } from "../gateway.js";
 import { getFarm, saveReport } from "../db.js";
 import { crops as allCrops, rotations as allRotations } from "../data/index.js";
 import type { Bought, CropCandidate, CropRule, Farm, PlanReport, RotationRule, SoilTexture } from "../types.js";
@@ -114,7 +114,7 @@ export async function runPlan(farmId: number, opts: PlanOptions = {}): Promise<P
     put("soil_silt_pct", num(g.soil.value.silt_pct), g.soil);
     put("soil_organic_carbon_g_kg", num(g.soil.value.soc_g_kg), g.soil);
     assumptions.push("Soil is a 250 m SoilGrids estimate for 0-30 cm, not a field soil test");
-  } else assumptions.push(`Soil data unavailable (${soilNoData ? "SoilGrids has no data at the point or 2 km around it" : (g.soil.note ?? "no answer").slice(0, 140)}): soil pH and texture factors left out and weights renormalised`);
+  } else assumptions.push(`Soil data unavailable (${soilNoData ? "SoilGrids has no data at the point or 2 km around it" : (g.soil.note ?? "no answer")}): soil pH and texture factors left out and weights renormalised`);
 
   let season: NormalDay[] | undefined;
   const nv = g.season.trusted ? g.season.value : undefined;
@@ -141,7 +141,7 @@ export async function runPlan(farmId: number, opts: PlanOptions = {}): Promise<P
     if (t) {
       text[key] = { text: t, ask_id: b.ask_id };
       put(cond, t.length > 600 ? t.slice(0, 597) + "..." : t, b);
-    } else assumptions.push(`${label} unavailable or untrusted (${b.mode}${b.note ? `: ${b.note.slice(0, 120)}` : ""}): left out`);
+    } else assumptions.push(`${label} unavailable or untrusted (${b.mode}${b.note ? `: ${b.note}` : ""}): left out`);
   };
   useText("satellite", g.satellite, ["summary", "findings"], "Satellite findings", "satellite_findings");
   useText("pest", g.pest, ["answer"], "Pest and disease news", "pest_news");
@@ -324,13 +324,15 @@ async function gather(farm: Farm, start: string): Promise<Gathered> {
     }),
     // AIR_QUALITY_INDEX_GENERAL publishes no input schema and the node refuses
     // any params (400 no_input_schema), so it is asked as a free-form query.
-    // The answer may then come back raw rather than in a typed shape; it is
-    // only used if an `aqi` field is present and ok. See docs/decisions/plan.md.
+    // It has no response format either, so every answer comes back raw:
+    // rawAqi reads `aqi` (or "AQI of about N" in the text), then the 0-500
+    // check applies. See docs/decisions/plan.md.
     buy("AIR_QUALITY_INDEX_GENERAL", { location: farm.location }, {
       ...base,
       query: `What is the current air quality index (US AQI), PM2.5 and ozone in ${farm.location}?`,
       sanity: (v) => (Number(v.aqi) >= 0 && Number(v.aqi) <= 500 ? undefined : `aqi ${String(v.aqi)} is outside 0-500`),
       need: ["aqi"],
+      raw: rawAqi,
       maxAgeHours: 3,
       fallback: fb("Open-Meteo air quality", airUrl(lat, lon), async () => (await airQuality(lat, lon)).value),
     }),
@@ -390,7 +392,14 @@ async function explain(farm: Farm, start: string, main: CropCandidate[], inter: 
     alerts: alerts.slice(0, 2),
   };
   const message = `Explain this crop plan to a farmer in exactly 4 short, plain sentences. The ranking is already decided by a rule engine: keep the same order, name ${main[0].name} as the first choice, and do not add crops or numbers that are not given. Plan: ${JSON.stringify(brief)}`;
-  return buy("CHAT_COMPLETION_GENERAL", { message }, { farmId: farm.id, stage: "explain", need: ["reply"] });
+  // Some miners answer raw with `answer` instead of `reply` (rawReply); either
+  // way the text must name the first crop, or the template summary is kept.
+  return buy("CHAT_COMPLETION_GENERAL", { message }, { farmId: farm.id, stage: "explain", need: ["reply"], raw: rawReply, sanity: replyNames(main[0]) });
+}
+
+/** Sanity check for a reworded summary: it must name the crop ranked first. */
+export function replyNames(first: Pick<CropCandidate, "crop" | "name">): (v: Record<string, unknown>) => string | undefined {
+  return (v) => (typeof v.reply === "string" && mentions(v.reply, first) ? undefined : `reply does not name ${first.name}, the crop ranked first`);
 }
 
 // ---------- helpers ----------
@@ -477,7 +486,7 @@ function commonReason(rejected: { why: string }[]): string | undefined {
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
 }
 
-function mentions(text: string, c: CropCandidate): boolean {
+function mentions(text: string, c: Pick<CropCandidate, "crop" | "name">): boolean {
   const t = text.toLowerCase();
   const first = c.name.toLowerCase().split(/[\s(,]+/)[0];
   return t.includes(c.crop.toLowerCase().replace(/_/g, " ")) || (first.length >= 3 && t.includes(first));

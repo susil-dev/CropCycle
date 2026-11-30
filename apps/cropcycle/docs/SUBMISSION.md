@@ -54,7 +54,7 @@ Why: the farm logic is ordinary; what is new is that each input is **bought per 
 
 Before production:
 
-1. **Paid answers that pass the checks.** Most farm intents were unranked on the test network, and two (air quality, image captioning) return untyped answers that the app will not trust. Better miners and response formats on those intents are needed; the evaluation material this project uploaded is a step toward ranking them.
+1. **Paid answers that pass the checks.** Most farm intents were unranked on the test network, and two (air quality, image captioning) return untyped answers. Since 2026-12-01 the app reads the AQI out of an untyped answer and checks its range; image captions are still not trusted. Better miners and response formats on those intents are needed; the evaluation material this project uploaded is a step toward ranking them.
 2. **Local agronomy.** Crop data is species-level; growing-degree-day totals are textbook values. A pilot needs local cultivar calendars and an agronomist's review of the rules.
 3. **The photo model** is reliable on lab photos only (3 of 26 field photos correct). It needs field-photo training data or a better vision provider on Telegraph.
 4. **Prices.** Destination prices come from web-search answers or a world benchmark; a real commodity-price intent is needed (one is among the five proposed).
@@ -93,7 +93,8 @@ The growth criteria want at least three original updates on separate dates, with
 ## Checklist **[you]**
 
 - [x] Fund the wallet, run `cycle`, record receipts in EVIDENCE.md (done 2026-11-14)
-- [x] Send the five intent proposals (done 2026-11-14; transactions in EVIDENCE.md)
+- [x] Send the five intent proposals (done 2026-11-14; transactions in EVIDENCE.md). They went to the Diamond retired on 2026-11-17 and are not seen by any node.
+- [ ] Re-send them to the new Diamond, or drop the claim (owner's decision; needs a test-USDC bond)
 - [ ] Give the judges access to the repo (private for now); star `github.com/telegraphprotocol/bounties`
 - [ ] Record the video
 - [ ] Post three updates on separate dates

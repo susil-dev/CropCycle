@@ -260,7 +260,7 @@ footer{color:var(--muted);font-size:.86rem;padding-block:0 40px}
       <tr><td><button class="t" data-t="escrow">Escrow</button></td><td>The app deposits funds once, then signs a short message per request.</td><td>Once per <button class="t" data-t="epoch">epoch</button> (3 hours), in one batch.</td></tr>
     </tbody>
   </table>
-  <p>CropCycle tries escrow first and uses x402 when there is no deposit. The recorded paid run used x402 for every request.</p>
+  <p>CropCycle tries escrow first. The recorded paid run (14 Nov) used x402 for every request. Since the network's 17 Nov redeploy, x402 is offered only on Base Sepolia and Solana, so on Ethereum Sepolia the app pays by escrow, and it says so if escrow is empty.</p>
 
   <h3>Guards around spending</h3>
   <ul>
@@ -458,7 +458,7 @@ footer{color:var(--muted);font-size:.86rem;padding-block:0 40px}
     <thead><tr><th>Contribution</th><th>What</th><th>State</th></tr></thead>
     <tbody>
       <tr><td><button class="t" data-t="evalpool">Evaluation material</button></td><td>199 rows across six farm-related intents: forecast, storm alert, satellite analysis, image captioning, plus <button class="t" data-t="truthsource">truth sources</button> for temperature and air quality.</td><td>All accepted</td></tr>
-      <tr><td>New intents</td><td>Soil moisture, soil temperature, growing degree days, crop health from satellite, commodity spot price. Each fills a gap the app hit.</td><td>Five proposals on chain, awaiting approval</td></tr>
+      <tr><td>New intents</td><td>Soil moisture, soil temperature, growing degree days, crop health from satellite, commodity spot price. Each fills a gap the app hit.</td><td>Five proposals sent on 14 Nov to the contract retired on 17 Nov, so no node sees them. Not re-sent yet.</td></tr>
     </tbody>
   </table>
   <p>Intents come in two kinds. A <button class="t" data-t="deterministic">deterministic</button> intent has one checkable answer, such as soil temperature at a place. A <button class="t" data-t="judgment">judgment</button> intent is graded against example question-and-answer pairs. Proposing one requires a refundable <button class="t" data-t="bond">bond</button>.</p>

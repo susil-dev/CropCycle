@@ -247,6 +247,9 @@ test("runPlan end to end with stubbed fetch and a fake Telegraph client", async 
     assert.ok(report.main[0].risks.some((r) => /Sowing delayed/.test(r)));
     assert.ok(report.assumptions.some((a) => /Pest and disease news unavailable/.test(a)));
     assert.ok(report.assumptions.some((a) => /free public fallback/.test(a)));
+    // R4-03: routing notes are printed whole, not cut mid-word.
+    assert.ok(report.assumptions.some((a) => /Seasonal outlook .*see src\/routing\.ts\): left out/.test(a)), report.assumptions.join("\n"));
+    assert.ok(!report.assumptions.some((a) => /see src\/\)/.test(a)));
     assert.match(report.summary, /Chickpea/);
     assert.ok(quotes.includes("SOIL_PROPERTY_LOOKUP"));
     assert.ok(latestReport(farm.id, "plan"));
@@ -468,7 +471,7 @@ test("soft cap keeps order above 90 without reaching 100; storm thresholds scale
 
 import { readFileSync } from "node:fs";
 import { crops as realCrops, rotations as realRotations } from "../src/data/index.js";
-import { FODDER_CATEGORIES } from "../src/engine/cropScore.js";
+import { FODDER_CATEGORIES, LARGE_RAINFED_HA, LARGE_RAINFED_HORT_POINTS } from "../src/engine/cropScore.js";
 
 function calendarTop(fixture: string, o: { previous?: string; irrigated: boolean; area_ha: number }, n: number): string[] {
   const f = JSON.parse(readFileSync(new URL(`./fixtures/plan-normals/${fixture}.json`, import.meta.url), "utf8"));
@@ -511,4 +514,42 @@ test("calendar: Nakuru, 25 March (long rains), rain-fed: highland crops, nothing
   const highland = ["maize", "common_bean", "potato", "wheat", "barley", "cabbage", "field_pea", "onion", "oats", "mustard_rapeseed"];
   assert.ok(top.filter((c) => highland.includes(c)).length >= 3, top.join());
   assert.ok(!top.some((c) => ["cassava", "sugarcane", "rice", "banana", "turmeric", "ginger"].includes(c)), top.join());
+});
+
+// Round-4 review (R4-04). Rosario, Santa Fe (-32.95, -60.65), a 400 ha farm
+// after maize, sowing 1 December: the Pampas summer crops are soybean, maize
+// and sunflower; chickpea is a winter crop there and potato is irrigated.
+test("calendar: Rosario, 1 December, rain-fed, 400 ha, after maize: soybean in the top 3; no chickpea or potato in the top 5", { skip: !hasCrops }, () => {
+  assert.ok(calendarTop("rosario-dec01", { previous: "maize", irrigated: false, area_ha: 400 }, 3).includes("soybean"));
+  const top5 = calendarTop("rosario-dec01", { previous: "maize", irrigated: false, area_ha: 400 }, 5);
+  assert.ok(!top5.some((c) => ["chickpea", "potato"].includes(c)), top5.join());
+});
+
+// Kano (12.0, 8.52), 10 June, start of the rains: season means of 26-28 C.
+// Lentil and chickpea are cool-season pulses (dry-season or highland crops in
+// Nigeria), so they must not rank among the wet-season crops.
+test("calendar: Kano, 10 June, rain-fed, after sorghum: lentil and chickpea not in the top 8", { skip: !hasCrops }, () => {
+  const top8 = calendarTop("kano-jun10", { previous: "sorghum", irrigated: false, area_ha: 5 }, 8);
+  assert.ok(!top8.some((c) => ["lentil", "chickpea"].includes(c)), top8.join());
+});
+
+test("large rain-fed farm: potato and vegetables lose LARGE_RAINFED_HORT_POINTS; irrigated, small or field crops do not", () => {
+  const inp = { start: START, season: flat(18, 4) };
+  const score = (o: Partial<CropRule>, extra: Partial<Parameters<typeof scoreCrop>[1]>) => {
+    const r = scoreCrop(crop(o), { ...inp, ...extra });
+    assert.ok(r.ok);
+    return r.candidate;
+  };
+  const potato = { id: "potato", category: "root_tuber" as const };
+  const onion = { id: "onion", category: "vegetable" as const };
+  for (const c of [potato, onion]) {
+    const big = score(c, { irrigated: false, area_ha: 400 });
+    assert.ok(big.factors.some((f) => f.factor === "large_rainfed"), c.id);
+    assert.ok(big.risks.some((r) => /normally irrigated/.test(r)), c.id);
+    assert.ok(!score(c, { irrigated: true, area_ha: 400 }).factors.some((f) => f.factor === "large_rainfed"), c.id);
+    assert.ok(!score(c, { irrigated: false, area_ha: 200 }).factors.some((f) => f.factor === "large_rainfed"), c.id);
+  }
+  assert.ok(!score({ id: "soybean", category: "pulse" }, { irrigated: false, area_ha: 400 }).factors.some((f) => f.factor === "large_rainfed"));
+  assert.equal(LARGE_RAINFED_HA, 200);
+  assert.ok(LARGE_RAINFED_HORT_POINTS <= -10);
 });

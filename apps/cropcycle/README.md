@@ -34,7 +34,7 @@ To pay Telegraph for real (about $0.01 per ask):
 npm run cc -- wallet new       # writes a burner testnet key to .env
 # send that address a little Sepolia ETH for gas, from any Sepolia faucet
 npm run cc -- wallet mint 10   # 10 test USDC (anyone can mint it)
-npm run cc -- wallet deposit 2 # optional: escrow, so asks settle once per epoch
+npm run cc -- wallet deposit 2 # escrow: required on Ethereum Sepolia since 2026-11-17 (x402 there is gone)
 npm run cc -- cycle 1          # plan -> sow the top crop -> daily check -> sell, paying as it goes
 npm run cc -- ledger --paid    # every paid request with its receipt
 ```
@@ -109,7 +109,7 @@ Most intents a farm app needs were unranked when this was built, because their e
 - **It is decision support, not agronomy advice.** Crop requirements are species-level ranges with no cultivar data; remedies name product classes and never doses. Check with a local agronomist and the product label.
 - **Prices are benchmarks unless Telegraph returns a clear local price.** The fallback is the IMF world price, the same for every market, so the ranking is then mostly a freight ranking. Tariffs, export bans, quality grades and contracts are not modelled.
 - **The photo classifier is not reliable on real field photos.** It knows 14 crops (the PlantVillage set) and was trained on lab photos: 96.5 % correct on held-out lab photos, but 3 of 26 on field photos we tried. It reports "uncertain" below a confidence threshold and declines for crops it does not cover. Treat a diagnosis as a prompt to look closer, not as a finding. The model ships in `models/` (17 MB, CC BY-SA 3.0, derived from the PlantVillage dataset).
-- **Most paid answers were not usable.** In the paid run of 2026-11-14 (55 asks, $0.55, receipts in [docs/EVIDENCE.md](docs/EVIDENCE.md)), 21 answers passed the checks and 34 were billed but rejected, so those values came from the fallback. Currency, freight, delay risk and weather answers were good; web search, news, research, storm, air quality, satellite and port congestion were not.
+- **Most paid answers were not usable.** In the paid run of 2026-11-14 (55 asks, $0.55, receipts in [docs/EVIDENCE.md](docs/EVIDENCE.md)), 21 answers passed the checks and 34 were billed but rejected, so those values came from the fallback. Currency, freight, delay risk and weather answers were good; web search, news, research, storm, satellite and port congestion were not. Air quality was mixed: 2 of 5 answers held the same AQI as the free fallback (158 and 50) but were rejected because the app could not yet read the intent's raw answer format. It can since 2026-12-01 (`rawAqi`), but that has not been tested in a paid run.
 - **Satellite input is text.** `SATELLITE_IMAGERY_ANALYSIS_GENERAL` returns written findings, used only through keyword rules.
 - **Most farm intents were unranked** on the test network, so paid answers can come from weak miners. The field and sanity checks exist for that reason.
 

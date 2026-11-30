@@ -100,6 +100,9 @@ export class Telegraph {
   private capDay = new Date().toISOString().slice(0, 10);
   private escrowEmpty = false;
 
+  /** Networks this client signs x402 "exact" payments for. */
+  readonly x402Networks = [`eip155:${config.chainId}`];
+
   constructor(
     readonly baseUrl = config.nodeUrl,
     privateKey = config.privateKey,
@@ -224,8 +227,20 @@ export class Telegraph {
     }
 
     // 2) x402 "exact": an EIP-3009 USDC transfer, settled on-chain per call
-    const exact = required.accepts.filter((a) => a.scheme === "exact");
-    if (exact.length === 0) throw new Error("The node offered no x402 payment option");
+    // Only options on a network this client signs for. Since the 2026-11-17
+    // redeploy the node offers x402 only on Base Sepolia and Solana, so on
+    // Ethereum Sepolia escrow is the only rail; say so instead of letting the
+    // x402 library fail with a generic error.
+    const offered = required.accepts.filter((a) => a.scheme === "exact");
+    const exact = offered.filter((a) => this.x402Networks.includes(a.network));
+    if (exact.length === 0) {
+      const where = offered.length ? `the node offers x402 only on ${offered.map((a) => a.network).join(", ")}` : "the node offered no x402 option";
+      throw new TelegraphError(
+        `No payment this wallet can make: escrow ${!escrow ? "was not offered" : this.payment === "x402" ? "is skipped (TELEGRAPH_PAYMENT=x402)" : "is empty or was refused"}, and ${where}, while this client signs x402 for ${this.x402Networks.join(", ")}. Fund escrow: npm run cc -- wallet deposit <usdc>`,
+        402,
+        undefined,
+      );
+    }
     const amount = Number(exact[0]!.amount);
     const payload = await this.x402!.createPaymentPayload({ ...required, accepts: exact });
     const res = await this.post(path, req, this.x402!.encodePaymentSignatureHeader(payload));

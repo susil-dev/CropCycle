@@ -1,9 +1,11 @@
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { useMemoryDb } from "../src/db.js";
-import { buy, setTelegraph } from "../src/gateway.js";
+import { buy, rawReply, setTelegraph } from "../src/gateway.js";
+import { replyNames } from "../src/stages/plan.js";
 import { TelegraphError } from "../src/telegraph.js";
-import { OWN_MINER } from "../src/routing.js";
+import { OWN_MINER, QUOTE_ONLY } from "../src/routing.js";
+import { readFileSync } from "node:fs";
 
 type Call = { intent: string; miner?: string };
 
@@ -90,4 +92,46 @@ test("CROPCYCLE_QUOTE_ONLY=off and CROPCYCLE_DIRECT=off restore plain routed pay
   await buy("WEB_SEARCH_GENERAL", { query: "q" }, { stage: "sell", need: ["answer"] });
   await buy("STORM_ALERT_GENERAL", { location: "x" }, { stage: "monitor", need: ["risk_score"] });
   assert.deepEqual(f.calls, [{ intent: "WEB_SEARCH_GENERAL", miner: undefined }, { intent: "STORM_ALERT_GENERAL", miner: undefined }]);
+});
+
+// R4-03: each quote-only reason quotes the paid run's own numbers: "N of M paid
+// answers usable", M = paid rows for the intent, N = the trusted ones.
+test("QUOTE_ONLY reasons match the paid ledger of 2026-11-14", () => {
+  const ledger = JSON.parse(readFileSync(new URL("../evidence/ledger-paid-2026-11-14.json", import.meta.url), "utf8"));
+  for (const [intent, reason] of Object.entries(QUOTE_ONLY)) {
+    const m = /(\d+) of (\d+) paid answers usable/.exec(reason);
+    assert.ok(m, `${intent}: ${reason}`);
+    const paid = ledger.asks.filter((r: any) => r.intent === intent && r.mode === "paid");
+    assert.equal(Number(m[2]), paid.length, intent);
+    assert.equal(Number(m[1]), paid.filter((r: any) => r.trusted).length, intent);
+  }
+});
+
+// R4-10: CHAT_COMPLETION_GENERAL answered raw with `answer` instead of `reply`
+// (ledger row 154). With paying on for it, such an answer is used as the reply
+// if it names the first crop; an empty one is not.
+function fakeRaw(result: Record<string, unknown>) {
+  setTelegraph({
+    canPay: true, spentUsd: 0, maxSpendUsd: 1,
+    quote: async () => ({ amountUusdc: 10000, priceUsd: 0.01, schemes: ["escrow"] }),
+    ask: async (r: { intent: string }) => ({ intent: r.intent, miner_id: "154", miner_name: "TxLens", result, result_shape: "raw", cost_usd: 0.01, rail: "escrow" }),
+  } as any);
+}
+
+test("a raw chat answer under `answer` is the reply when it names the first crop; an empty one is rejected", async (t) => {
+  process.env.CROPCYCLE_QUOTE_ONLY = "off";
+  t.after(() => delete process.env.CROPCYCLE_QUOTE_ONLY);
+  const opts = { stage: "explain" as const, need: ["reply"], raw: rawReply, sanity: replyNames({ crop: "onion", name: "Onion" }) };
+  fakeRaw({ answer: "The plan for Nakuru, Kenya starts with Onion, which fits the season." });
+  const ok = await buy("CHAT_COMPLETION_GENERAL", { message: "m1" }, opts);
+  assert.equal(ok.mode, "paid");
+  assert.equal(ok.trusted, true);
+  assert.match(String(ok.value.reply), /starts with Onion/);
+  fakeRaw({ answer: "" });
+  const empty = await buy("CHAT_COMPLETION_GENERAL", { message: "m2" }, opts);
+  assert.equal(empty.trusted, false);
+  fakeRaw({ answer: "Plant maize first." });
+  const wrong = await buy("CHAT_COMPLETION_GENERAL", { message: "m3" }, opts);
+  assert.equal(wrong.trusted, false);
+  assert.match(wrong.note ?? "", /Onion/);
 });

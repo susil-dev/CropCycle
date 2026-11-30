@@ -54,6 +54,48 @@ export interface BuyOptions {
    * is still stored in the ledger and used as the cache key.
    */
   query?: string;
+  /**
+   * For intents that publish no response format (the node returns the miner's
+   * JSON as-is, `result_shape: "raw"`, no field_status): reads the needed
+   * fields out of the raw answer, or returns undefined if they are not there.
+   * Fields read this way are recorded with field_status "ok-raw" and still go
+   * through `sanity`. Without this option a raw answer is never trusted.
+   */
+  raw?: (result: Record<string, unknown>) => Record<string, unknown> | undefined;
+}
+
+/** field_status recorded for a field read out of a raw answer by a `raw` reader. */
+export const RAW_OK = "ok-raw";
+
+// The phrasing the AQI miners use ("... with an AQI of about 158: ...", ledger
+// rows 107 and 152 of the 2026-11-14 paid run). One to three digits: US AQI
+// runs 0-500, and the caller's sanity check enforces that range.
+const AQI_IN_TEXT = /\bAQI(?: of)?(?: about| around)? (\d{1,3})\b/i;
+
+/**
+ * Raw reader for CHAT_COMPLETION_GENERAL: the schema's `reply`, or `answer`,
+ * which some miners use instead (ledger row 154, 2026-11-14). Empty text is not a reply.
+ */
+export function rawReply(result: Record<string, unknown>): Record<string, unknown> | undefined {
+  for (const k of ["reply", "answer"]) {
+    const v = result[k];
+    if (typeof v === "string" && v.trim()) return { reply: v.trim() };
+  }
+  return undefined;
+}
+
+/**
+ * Raw reader for AIR_QUALITY_INDEX_GENERAL: a numeric `aqi` field, else the AQI
+ * stated in the answer text. An explicit `aqi: null` means the miner has no
+ * value, and the text is not used to second-guess it.
+ */
+export function rawAqi(result: Record<string, unknown>): Record<string, unknown> | undefined {
+  const a = result.aqi;
+  if (typeof a === "number" && Number.isFinite(a)) return { aqi: a };
+  if (a !== undefined) return undefined;
+  const text = typeof result.answer === "string" ? result.answer : typeof result.signal === "string" ? result.signal : "";
+  const m = AQI_IN_TEXT.exec(text);
+  return m ? { aqi: Number(m[1]) } : undefined;
 }
 
 let client: Telegraph | undefined;
@@ -143,9 +185,9 @@ export async function buy(intent: string, params: Record<string, unknown>, opts:
     for (let i = 0; i < tries; i++) {
       try {
         const r = await t.ask(request, direct);
-        const problem = judge(r, need, opts.sanity);
+        const { problem, value, field_status } = judge(r, need, opts.sanity, opts.raw);
         if (!problem) {
-          return record(opts, started, { ...base, ...fromAsk(r), mode: "paid", trusted: true, value: r.result ?? {} }, r);
+          return record(opts, started, { ...base, ...fromAsk(r), field_status, mode: "paid", trusted: true, value }, r);
         }
         // Delivered and billed, but not usable. Keep the row: it is evidence of
         // a quality gap on this intent. Then fall through to the fallback.
@@ -174,7 +216,7 @@ export async function buy(intent: string, params: Record<string, unknown>, opts:
           // No funds (or the per-run cap is reached): stop trying to pay this run.
           payingOff = /Budget cap/.test(msg) ? CAP_REACHED : "wallet has no test USDC or escrow balance";
           payingOffAt = Date.now();
-          note = `Telegraph not paid: ${payingOff}`;
+          note = `Telegraph not paid: ${payingOff} (${msg.slice(0, 240)})`;
           break;
         }
         if (i < tries - 1) await sleep(800 * (i + 1));
@@ -234,12 +276,28 @@ export function totalCost(evidence: Bought[]): number {
 
 // ---------- internals ----------
 
-function judge(r: AskResult, need: string[], sanity?: (v: Record<string, unknown>) => string | undefined): string | undefined {
+function judge(
+  r: AskResult,
+  need: string[],
+  sanity?: (v: Record<string, unknown>) => string | undefined,
+  raw?: BuyOptions["raw"],
+): { problem?: string; value: Record<string, unknown>; field_status?: Record<string, string> } {
+  const result = r.result ?? {};
+  if (r.result_shape !== "intent" && raw) {
+    const read = raw(result);
+    const missing = need.filter((f) => read?.[f] == null);
+    if (!read || missing.length) return { problem: `answer came back raw with no readable ${missing.join(", ") || "value"}`, value: result };
+    const value = { ...result, ...read };
+    const field_status = Object.fromEntries(Object.keys(read).map((k) => [k, RAW_OK]));
+    return { problem: sanity?.(value), value, field_status };
+  }
+  const field_status = r.field_status as Record<string, string> | undefined;
   if (need.length && !fieldsOk(r, need)) {
     const bad = need.filter((f) => r.field_status?.[f] !== "ok" || r.result?.[f] == null);
-    return r.result_shape !== "intent" ? `answer came back raw, not in the intent's shape` : `fields not ok: ${bad.map((f) => `${f}=${r.field_status?.[f] ?? "absent"}`).join(", ")}`;
+    const problem = r.result_shape !== "intent" ? `answer came back raw, not in the intent's shape` : `fields not ok: ${bad.map((f) => `${f}=${r.field_status?.[f] ?? "absent"}`).join(", ")}`;
+    return { problem, value: result, field_status };
   }
-  return sanity?.(r.result ?? {});
+  return { problem: sanity?.(result), value: result, field_status };
 }
 
 function fromAsk(r: AskResult) {

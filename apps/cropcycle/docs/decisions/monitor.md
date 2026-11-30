@@ -170,8 +170,13 @@ All thresholds are in the exported `THRESHOLDS` table, each with its reason in a
 So the only accepted form is `{intent, query}` with **no** `params`. `buy()` now has a `query` option
 (gateway change made during this work); runDaily uses it with the same question and params as the plan
 stage (so both share the cache), `need: ["aqi"]` and a 0-500 sanity check. The answer has no response
-format, so a raw answer (`result_shape: "raw"`) fails the field check and the Open-Meteo value is used;
-only an answer the node could shape with an `aqi` field marked ok is trusted. Not exercised paid. The miners are mostly
+format, so every answer is raw (`result_shape: "raw"`, no field_status). Until 2026-12-01 that meant no
+paid AQI answer could be trusted: in the 2026-11-14 paid run, rows 107 and 152 held AQI 158 and 50, the
+same values the Open-Meteo fallback returned a second later (rows 109 and 153), and both were discarded.
+Since R4-02 (round-4 review) `buy()` takes a `raw` reader: `rawAqi` (in `src/gateway.ts`) uses a numeric
+`aqi` field, or the "AQI of about N" phrase in the answer text; an explicit `aqi: null` is refused. The
+value then goes through the same 0-500 check and is recorded with field_status `aqi: "ok-raw"`. Tests:
+`test/telegraph.test.ts` ("a raw air-quality answer ..."). The miners are mostly
 single-city Open-Meteo/PM2.5 feeds (Delhi, NYC, Paris, Tokyo...), plus "MetricWire" (EPA AQI from
 Sensor.Community) and general oracles; the leaderboard top is `aq-metar` (METAR visibility proxy).
 Conclusion: the Open-Meteo CAMS value is the honest source for an Indian farm today.
@@ -371,8 +376,8 @@ Also done: `DailyReport.notes` and `crop_stage.est_harvest_basis / gdd_to_next_s
 `types.ts`; `src/dates.ts` and date validation in the CLI/API; the server should call `farmLocalDate()`.
 
 Still open:
-1. A reader for raw answers of schema-less intents (`AIR_QUALITY_INDEX_GENERAL`, `IMAGE_CAPTIONING_GENERAL`):
-   without a response format the node cannot mark an `aqi` field ok, so a raw AQI answer is never trusted.
+1. A reader for raw answers of `IMAGE_CAPTIONING_GENERAL`. (Done for `AIR_QUALITY_INDEX_GENERAL`: the
+   `raw` option of `buy()` and `rawAqi`, 2026-12-01.)
 2. `crops.json`: wheat's 1800 degree days (base 0) is a spring-wheat textbook value; with a regional value
    the photoperiod sensitivity would not have to carry the whole correction.
 

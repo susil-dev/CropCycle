@@ -2,7 +2,18 @@
   "app": "apps/cropcycle",
   "round": 4,
   "date": "2026-11-30",
-  "score": {"total": 44.5, "technical": 25, "by_criterion": {"A1": 25, "A2": 10, "A3": 0, "A4": 3, "A5": 3.5, "A6": 3}},
+  "score": {
+    "total": 44.5,
+    "technical": 25,
+    "by_criterion": {
+      "A1": 25,
+      "A2": 10,
+      "A3": 0,
+      "A4": 3,
+      "A5": 3.5,
+      "A6": 3
+    }
+  },
   "findings": [
     {
       "id": "R4-01",
@@ -12,10 +23,18 @@
       "points_at_stake": 1.0,
       "title": "Gate G5: stale or wrong claims in EVIDENCE, TUTORIAL, README and STATUS",
       "evidence": "EVIDENCE.md:13 and :83 say the 5 proposals are 'Waiting for admin approval', but eth_getTransactionByHash 0x7e22eb8c...378c has to=0x3624eb01...b99b (retired 17 Nov per telegraph-docs protocol/addresses-and-params.md: 'a registration ... sent there is never seen'). EVIDENCE.md:14 says '201 pass'; npm test gives 217 pass. TUTORIAL.md:57 says 'Without escrow the client pays each ask by x402'; the live 402 for WEATHER_CHECK_TEMPERATURE offers exact only on eip155:84532 and solana, escrow on eip155:11155111. README.md:112 says air-quality answers were not good; ledger rows 107/152 held aqi 158/50, equal to fallback rows 109/153. STATUS.md section 12 last bullet says the proposal bond is paid in MACHINA, next to a bullet saying the new Diamond has no MACHINA.",
-      "files": ["docs/EVIDENCE.md:13", "docs/EVIDENCE.md:14", "docs/EVIDENCE.md:83", "docs/TUTORIAL.md:57", "README.md:112", "STATUS.md:253"],
+      "files": [
+        "docs/EVIDENCE.md:13",
+        "docs/EVIDENCE.md:14",
+        "docs/EVIDENCE.md:83",
+        "docs/TUTORIAL.md:57",
+        "README.md:112",
+        "STATUS.md:253"
+      ],
       "fix": "EVIDENCE: mark the 5 proposals as sent to the retired Diamond and not seen by any node; update the test count to the current figure; add a 'Payment rail since 2026-11-17' note (escrow on Ethereum Sepolia to 0x72a7..., x402 only on Base Sepolia/Solana). TUTORIAL:57: say escrow is required on Ethereum Sepolia. README:112: say 2 of 5 air-quality answers held the right value but were rejected by the app's parser (until R4-02 is fixed). STATUS section 12: delete or correct the MACHINA bond bullet.",
       "acceptance": "grep -nE 'Waiting for admin approval|awaiting approval|201 pass|pays each ask by x402|about \\$1 in MACHINA' apps/cropcycle/README.md apps/cropcycle/STATUS.md apps/cropcycle/docs/*.md returns nothing, and the test count in EVIDENCE.md equals the 'pass' line of npm test.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "EVIDENCE.md: proposals marked as sent to the retired Diamond 0x3624...b99b and not seen by any node, not re-sent; test row now '227 pass' (= npm test); new row 'Payment rail since 2026-11-17' (x402 exact only on eip155:84532 and Solana, escrow on eip155:11155111 to 0x72a7...a08b, re-checked with a free unpaid quote on 2026-12-01); the air-quality paragraph now gives the ledger facts (rows 107/152 matched the fallback, 127 differed, 116/158 had aqi null). TUTORIAL.md:57: escrow is required on Ethereum Sepolia; new note on raw answers. README.md: wallet deposit is no longer 'optional'; the air-quality sentence now says 2 of 5 held the fallback value. STATUS.md section 12: MACHINA bond bullet rewritten as history plus a USDC bond on the new Diamond; test counts 227; 'Last updated 2026-12-01'; file map adds routing.ts, miner/, routing and miner tests (stale since 1c0e08d). SUBMISSION.md: AQI claim and proposals checklist corrected. docs/explainer/index.html: payment rail and 'awaiting approval' corrected. The acceptance grep returns nothing."
     },
     {
       "id": "R4-02",
@@ -25,10 +44,17 @@
       "points_at_stake": 1.5,
       "title": "Correct paid AQI answers are rejected by construction ('came back raw') and then re-fetched free",
       "evidence": "fieldsOk requires result_shape==='intent' (src/telegraph.ts:326); AIR_QUALITY_INDEX_GENERAL has no response format (GET /engine/v1/intents/AIR_QUALITY_INDEX_GENERAL lifecycle: 'output schema: it has no response format'), so no answer can pass. Ledger evidence/ledger-paid-2026-11-14.json: paid row 107 value {aqi:158, source:'open-meteo-aqi'}, fallback row 109 one second later aqi 158; paid row 152 aqi 50, fallback row 153 aqi 50. Alert 4 ('Poor air: US AQI 158') cites fallback row 117, not the paid row. routing.ts does not skip this intent, so every AQI ask is billed and discarded.",
-      "files": ["src/telegraph.ts:326", "src/gateway.ts:237", "src/stages/plan.ts:329", "src/stages/monitor.ts:124", "src/routing.ts"],
+      "files": [
+        "src/telegraph.ts:326",
+        "src/gateway.ts:237",
+        "src/stages/plan.ts:329",
+        "src/stages/monitor.ts:124",
+        "src/routing.ts"
+      ],
       "fix": "Add a buy() option (e.g. acceptRaw: (result) => Record|undefined) or a RAW_OK map in routing.ts for schemaless intents. For AIR_QUALITY_INDEX_GENERAL: use result.aqi if it is a finite number; else parse /AQI of (?:about )?(\\d{1,3})/i from result.answer; then run the existing 0-500 sanity check and record field_status {aqi:'ok-raw'}. Keep rejecting aqi null. Reuse it in plan and monitor.",
       "acceptance": "A new test in test/telegraph.test.ts or test/guards.test.ts: the fake node returns 200 result_shape 'raw' with {aqi:158} for AIR_QUALITY_INDEX_GENERAL, and buy() returns mode 'paid', trusted true, value.aqi 158; with {aqi:null} it returns mode 'fallback'. npm test passes.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "buy() takes a `raw` reader for intents with no response format; fields it reads are recorded as field_status 'ok-raw' and still go through `sanity`. New exported `rawAqi` (src/gateway.ts) uses a finite `aqi`, else /AQI of about N/ in the answer text; explicit aqi:null is refused. Wired into the AIR_QUALITY_INDEX_GENERAL buys in src/stages/plan.ts and src/stages/monitor.ts. Tests (test/telegraph.test.ts, real client against the fake node): 'a raw air-quality answer with a readable AQI is a trusted paid answer' (mode paid, trusted, aqi 158, field_status ok-raw), 'a raw air-quality answer with aqi null is billed, untrusted, and the fallback is used', 'rawAqi reads a numeric aqi, or the AQI in the answer text, and nothing else'. Docs: STATUS.md sections 3, 9, 12; docs/decisions/monitor.md, plan.md. Not exercised in a paid run."
     },
     {
       "id": "R4-03",
@@ -38,10 +64,14 @@
       "points_at_stake": 0.5,
       "title": "Routing notes printed in every report overstate paid counts and are cut mid-word",
       "evidence": "src/routing.ts QUOTE_ONLY: '0 of 22 paid answers usable' (WEB_SEARCH), '0 of 16' (port), '0 of 11' (research, satellite), '0 of 8' (chat). Paid rows in evidence/ledger-paid-2026-11-14.json: 7, 5, 3, 3, 2 (the larger numbers include fallback rows). `npm run cc -- plan 2 --start 2026-12-01` prints '...(Federal Register miner)); see src/): left out'.",
-      "files": ["src/routing.ts:17", "src/stages/plan.ts"],
+      "files": [
+        "src/routing.ts:17",
+        "src/stages/plan.ts"
+      ],
       "fix": "Change the strings to the paid counts (7, 5, 3, 3, 2) or to 'ledger rows'. Truncate notes at a word or sentence boundary, or not at all in the Assumptions list.",
       "acceptance": "test/routing.test.ts asserts that each QUOTE_ONLY reason's 'N of M' equals the count of mode=='paid' rows for that intent in evidence/ledger-paid-2026-11-14.json; plan output contains no 'see src/)'.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "src/routing.ts QUOTE_ONLY reasons now give paid rows: 0 of 7 (web search), 0 of 5 (port), 0 of 3 (research), 0 of 3 (satellite), 0 of 2 (chat), each 'paid answers usable'. src/stages/plan.ts no longer cuts notes in the Assumptions list (satellite/pest/outlook and soil). src/cli.ts listings clip at a word boundary with '...'. Tests: test/routing.test.ts 'QUOTE_ONLY reasons match the paid ledger of 2026-11-14' (N and M checked against evidence/ledger-paid-2026-11-14.json); test/plan.test.ts end-to-end runPlan now asserts the full routing note and no 'see src/)'. The leaderboard figure 0.14 was left unverified."
     },
     {
       "id": "R4-04",
@@ -51,10 +81,15 @@
       "points_at_stake": 1.5,
       "title": "Crop ranking still wrong in real seasons (cool-season pulses in hot seasons, potato on 400 ha rain-fed)",
       "evidence": "Judge farm Rosario (-32.95,-60.65, AR, 400 ha, previous maize, irrigation unset), `plan 2 --start 2026-12-01`: Chickpea 95.7, Sunflower 95.7, Sesame 95.5, Soybean 95.1, Potato 94.7, Sweet potato 94. Kano (12.0,8.52, NG, 5 ha, previous sorghum), `plan 1 --start 2027-06-10`: 8-way tie at ~96 with Lentil 95.9; maize 91 only as intermediary; sorghum absent. Lentil temp_opt_max 29 (src/data/crops.json:774).",
-      "files": ["src/data/crops.json:774", "src/engine/cropScore.ts:30", "test/plan.test.ts"],
+      "files": [
+        "src/data/crops.json:774",
+        "src/engine/cropScore.ts:30",
+        "test/plan.test.ts"
+      ],
       "fix": "Without waiting for the regional prior: set lentil and chickpea temp_opt_max to about 25-27 C, with sources; add a hard limit or a strong penalty for horticulture/tuber crops (potato, onion, cabbage, carrot) on rain-fed farms over 200 ha (N2 from round 3). Add calendar tests using these exact farm settings.",
       "acceptance": "New tests in test/plan.test.ts with fixtures: Rosario 1 Dec rain-fed 400 ha -> soybean in the top 3 and no chickpea or potato in the top 5; Kano 10 Jun rain-fed -> lentil and chickpea not in the top 8. npm test passes.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "Reproduced on new fixtures (test/fixtures/plan-normals/rosario-dec01.json, kano-jun10.json: 5-year Open-Meteo archive normals 2020-2024, fetched free 2026-12-01). src/data/crops.json: chickpea and lentil temp_opt_max 29 -> 25 C (26 tried first; chickpea stayed 5th at Rosario). This is a calibration against crop calendars, not a new literature source, and docs say so. src/engine/cropScore.ts: LARGE_RAINFED_HA=200, LARGE_RAINFED_HORT_POINTS=-15, LARGE_RAINFED_EXTRA_CROPS=['potato']. Vegetable/spice categories and potato on a rain-fed farm (irrigated false, including unknown, which a plan treats as rain-fed) over 200 ha lose 15 points, shown as factor 'large_rainfed' plus a risk. Rosario after: Sunflower 96.3, Sesame 96.1, Soybean 95.6, Sweet potato 94.7, Mustard 94.5 (Chickpea 6th). Kano: no lentil or chickpea in the top 10. Tests in test/plan.test.ts: 'calendar: Rosario, 1 December ...', 'calendar: Kano, 10 June ...', 'large rain-fed farm: ...' (all 3 fail on the old rules). Regional prior not started. Docs: docs/decisions/plan.md section 12; STATUS.md sections 9 and 13."
     },
     {
       "id": "R4-05",
@@ -64,7 +99,9 @@
       "points_at_stake": 1.0,
       "title": "No paid answer has changed a recommendation (G7 passes only weakly)",
       "evidence": "Paid weather rows 115/120/157/161 became weather_log records and GDD (22.15, 14), but the plan rankings come from free normals; the Nakuru sell report says 'Not enough price data to decide'; both alerts (ids 4, 5) cite fallback rows 117 and 156.",
-      "files": ["evidence/ledger-paid-2026-11-14.json"],
+      "files": [
+        "evidence/ledger-paid-2026-11-14.json"
+      ],
       "fix": "After R4-02 lands, run one paid escrow `cycle` on the new Diamond (owner's spend), export the ledger to evidence/, and show in EVIDENCE.md one alert or verdict whose ask_id is a paid row.",
       "acceptance": "A new evidence/ledger-paid-*.json in which some alert's ask_id refers to a row with mode 'paid' and trusted true.",
       "status": "open"
@@ -77,10 +114,14 @@
       "points_at_stake": 0.5,
       "title": "Every sell market gets the same netback, so the ranking says nothing and the report does not say so",
       "evidence": "`sell 2 soybean 400000` (Rosario): China, Egypt, Japan, Mexico all 'net 688.37 ARS/kg'. Ocean freight is not subtracted on the FOB-parity basis and the price is one IMF world benchmark.",
-      "files": ["src/engine/netback.ts", "src/stages/sell.ts"],
+      "files": [
+        "src/engine/netback.ts",
+        "src/stages/sell.ts"
+      ],
       "fix": "When every candidate's price comes from the same benchmark, add a recommendation line saying the markets cannot be told apart on price. Rank by freight and transit (or a CFR-parity basis) with that label instead of returning identical netbacks.",
       "acceptance": "A test in test/sell.test.ts: all candidates on one benchmark -> the recommendation says so, and the ordering is by freight or transit (asserted).",
-      "status": "open"
+      "status": "not_reproduced",
+      "resolution": "Ran the scorer's case without paying (PRIVATE_KEY=none, MAX_SPEND_USD=0, scratch DB): farm Rosario 400 ha, `sell 1 soybean 400000`. All 5 markets net 688.37 ARS/kg as reported, but the recommendation already begins: 'On the world benchmark price every destination nets the same before ocean freight (FOB-parity netback about 688.37 ARS/kg ...), so markets are ranked by how much of the crop each imports, then by ocean freight and transit'. The assumptions repeat it. That text has existed since the first commit, and test/sell.test.ts 'unfunded wheat ...' asserts it. The order (import share first, then freight, then transit) is a documented choice from an earlier review (docs/decisions/sell.md, 'revised after review: import share first'; line 133). Ranking by freight first, or a CFR-parity basis, would reverse that decision: a product decision for the owner. Code left alone."
     },
     {
       "id": "R4-07",
@@ -90,10 +131,15 @@
       "points_at_stake": 0.5,
       "title": "x402 client registered only for eip155:11155111; the node offers x402 only on Base Sepolia/Solana; the error message is misleading",
       "evidence": "Unpaid POST /engine/v1/ask {intent:'WEATHER_CHECK_TEMPERATURE'} -> 402, PAYMENT-REQUIRED accepts: exact eip155:84532, exact solana:EtWT..., escrow eip155:11155111 payTo 0x72a7.... src/telegraph.ts:112,116 register only eip155:${config.chainId}. With escrow empty or TELEGRAPH_PAYMENT=x402, pay() throws 'x402 payment not accepted: is there test USDC in the wallet?'.",
-      "files": ["src/telegraph.ts:112", "src/telegraph.ts:116", "src/telegraph.ts:226"],
+      "files": [
+        "src/telegraph.ts:112",
+        "src/telegraph.ts:116",
+        "src/telegraph.ts:226"
+      ],
       "fix": "In pay(), filter accepts[] by the registered networks before choosing exact. If none match, throw a TelegraphError naming the offered networks and telling the user to deposit escrow (`npm run cc -- wallet deposit`). Optionally register eip155:84532.",
       "acceptance": "A test with the fake node offering only exact eip155:84532 + escrow: with escrowEmpty, the error message contains 'eip155:84532' and 'escrow', and no payment header is sent.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "Reproduced: live free quote on 2026-12-01 offers exact eip155:84532, exact solana, escrow eip155:11155111. With escrow empty, @x402 threw a generic 'No network/scheme registered' Error. src/telegraph.ts: new `x402Networks`; pay() keeps only exact options on those networks; if none, it throws TelegraphError(402) before signing, naming the offered networks, the escrow state and 'npm run cc -- wallet deposit <usdc>'. src/gateway.ts keeps that reason in the ledger note. Tests in test/telegraph.test.ts: 'empty escrow and x402 only on another network: no x402 signature, and the error names the networks and escrow' (seen.x402 0, nothing spent) and 'TELEGRAPH_PAYMENT=x402 with x402 only on another network fails before signing'. Base Sepolia not registered (it would need funds on another chain). Docs: STATUS.md section 9."
     },
     {
       "id": "R4-08",
@@ -103,7 +149,11 @@
       "points_at_stake": 0.5,
       "title": "The app's own miner is not registered; direct asks 404 on every forecast, storm and news ask",
       "evidence": "POST /engine/v1/ask/cropcycle-farm-signals -> 404 {error:'miner_not_found'}; https://cropcycle-miner.netlify.app/health did not answer from here; none of the 29/22/22 miners on those intents has a cropcycle slug. gateway.ts:158-166 then retries through routing (safe, before payment).",
-      "files": ["src/routing.ts:11", "scripts/register-miner.ts", "miner/"],
+      "files": [
+        "src/routing.ts:11",
+        "scripts/register-miner.ts",
+        "miner/"
+      ],
       "fix": "Owner: remove the Netlify protection and run `npm run miner:register -- --send` (bond). Until then a coding agent may empty DIRECT_MINERS or gate it on GET /engine/v1/intents/<I> listing the slug.",
       "acceptance": "curl -s http://13.237.89.59:7148/engine/v1/intents/WEATHER_FORECAST_GENERAL | grep -c cropcycle-farm-signals is 1 or more, or DIRECT_MINERS is empty.",
       "status": "open"
@@ -116,7 +166,10 @@
       "points_at_stake": 0.5,
       "title": "Intent proposals are stranded on the retired Diamond",
       "evidence": "All 5 proposeIntent txs (e.g. 0x7e22eb8c...378c, block 12134067) have to=0x3624eb01...b99b.",
-      "files": ["scripts/propose-intent.ts", "intents/"],
+      "files": [
+        "scripts/propose-intent.ts",
+        "intents/"
+      ],
       "fix": "Owner decides: re-send to 0x72a70e94...a08b (about $1 test USDC bond each) or withdraw the claim from the submission.",
       "acceptance": "getIntentProposal on 0x72a7... returns a non-empty record for at least one name, or the docs no longer list the proposals as pending.",
       "status": "open"
@@ -129,10 +182,14 @@
       "points_at_stake": 0.25,
       "title": "A billed chat answer was rejected for a field-name mismatch (answer vs reply)",
       "evidence": "Ledger row 154 CHAT_COMPLETION_GENERAL (TxLens) value {answer:'The plan for Nakuru, Kenya starts with Onion...'}; need ['reply'] (src/stages/plan.ts:393) -> 'answer came back raw'.",
-      "files": ["src/stages/plan.ts:393", "src/gateway.ts:237"],
+      "files": [
+        "src/stages/plan.ts:393",
+        "src/gateway.ts:237"
+      ],
       "fix": "For CHAT_COMPLETION_GENERAL, accept a raw result whose `answer` is a non-empty string as `reply`. Keep a sanity check that the first crop name appears in it.",
       "acceptance": "Unit test: raw {answer:'... Onion ...'} with main[0]=Onion -> trusted paid; raw {answer:''} -> rejected.",
-      "status": "open"
+      "status": "fixed",
+      "resolution": "New `rawReply` reader (src/gateway.ts): a non-empty `reply`, else `answer`, becomes `reply`. explain() in src/stages/plan.ts passes raw: rawReply and sanity: replyNames(main[0]) (exported; the reply must name the first-ranked crop). Test in test/routing.test.ts: 'a raw chat answer under `answer` is the reply when it names the first crop; an empty one is rejected' (also rejects one naming another crop). CHAT_COMPLETION_GENERAL is still QUOTE_ONLY in routing.ts since 1c0e08d, so this applies only with CROPCYCLE_QUOTE_ONLY=off. Docs: STATUS.md section 3; docs/decisions/plan.md section 6."
     },
     {
       "id": "R4-12",
@@ -142,7 +199,9 @@
       "points_at_stake": 1.5,
       "title": "No demo video, the repo is not open to judges, the bounties star is unverified",
       "evidence": "No video file or link in README/SUBMISSION. STATUS.md says the repo is private at the owner's request. G6 cannot be checked.",
-      "files": ["docs/SUBMISSION.md"],
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
       "fix": "Owner: record a 2-5 min video of `cycle` plus receipt verification, give judges repo access, star telegraphprotocol/bounties.",
       "acceptance": "A video URL in README.md and SUBMISSION.md, and judge access confirmed by the owner.",
       "status": "open"
@@ -155,7 +214,9 @@
       "points_at_stake": 17,
       "title": "Nothing published: no public posts, no shared tutorial, no developer invitation",
       "evidence": "Drafts only, in docs/SUBMISSION.md; no public URLs.",
-      "files": ["docs/SUBMISSION.md"],
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
       "fix": "Owner: publish 3 updates on separate dates, a public tutorial on Telegraph's role, and a specific invitation to developers. Record the URLs.",
       "acceptance": "At least 3 public URLs with distinct dates listed in SUBMISSION.md.",
       "status": "open"
@@ -168,7 +229,9 @@
       "points_at_stake": 25,
       "title": "No buyer, price or outside users (A2 15 lost, A3 10 lost)",
       "evidence": "No buyer conversation, price, or third-party ledger activity in docs or on the node (all signals carry the app's own wallet).",
-      "files": ["docs/SUBMISSION.md"],
+      "files": [
+        "docs/SUBMISSION.md"
+      ],
       "fix": "Owner: one named buyer conversation with a price, and 2-3 farmers or advisers who run it with their own wallets.",
       "acceptance": "Signals on the node from a wallet other than 0x87ecAc52...BaFd that call the app's intents, documented in EVIDENCE.md.",
       "status": "open"
