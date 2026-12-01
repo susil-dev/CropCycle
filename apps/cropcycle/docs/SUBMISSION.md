@@ -2,6 +2,16 @@
 
 Draft answers for the Season II submission form, Apps & Agents track, mission 06 (Resources and Agriculture). Every figure here is either measured from this repo's ledger or marked as an estimate. Items marked **[you]** need the team to fill in or do.
 
+
+## Links
+
+| What | Link |
+|---|---|
+| Repository | https://github.com/susil-dev/CropCycle |
+| Demo video (4:04) | https://drive.google.com/drive/folders/1xNe19wod1ZBI5dyHn7LX2wT3wzl1uIoF?usp=sharing |
+| Miner (Miners track) | https://cropcycle-miner.netlify.app, on-chain registration 6308 |
+| Evidence | [EVIDENCE.md](EVIDENCE.md), [MINER_AND_EVALUATOR.md](MINER_AND_EVALUATOR.md) |
+
 ## The five questions
 
 ### 1. Who is it for?
@@ -96,7 +106,7 @@ The growth criteria want at least three original updates on separate dates, with
 - [x] Send the five intent proposals (done 2026-11-14; transactions in EVIDENCE.md). They went to the Diamond retired on 2026-11-17 and are not seen by any node.
 - [ ] Re-send them to the new Diamond, or drop the claim (owner's decision; needs a test-USDC bond)
 - [ ] Give the judges access to the repo (private for now); star `github.com/telegraphprotocol/bounties`
-- [ ] Record the video
+- [x] Record the video (done 2026-12-01: https://drive.google.com/drive/folders/1xNe19wod1ZBI5dyHn7LX2wT3wzl1uIoF?usp=sharing)
 - [ ] Post three updates on separate dates
 - [ ] One outside developer reproduces a paid request
 - [ ] Two or three farmers or advisers try a plan; note what they said
