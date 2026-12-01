@@ -27,7 +27,7 @@ The agent buys outside data from Telegraph (a paid marketplace of data and AI an
 | Evaluation material | 199 rows uploaded and accepted on six intents (2026-11-12). |
 | Intent proposals | Five sent 2026-11-14 to the **retired** Diamond `0x3624…`, so no node will ever see them. Re-send to the new Diamond is ready and dry-run clean (bond now $1 test USDC each): `npx tsx scripts/propose-intent.ts <NAME> --send`. Not sent yet (2026-11-30). |
 | Payment rail | Since the 2026-11-17 redeploy the node offers x402 only on Base Sepolia and Solana devnet; Ethereum Sepolia is escrow only. Escrow funded with 2 test USDC on the new Diamond on 2026-11-30 (deposit tx `0x41af2286…`); a paid escrow ask was verified the same day. |
-| Own miner | `miner/` (CropCycle Farm Signals: weather forecast, storm alert, news search), deployed to https://cropcycle-miner.netlify.app on 2026-11-30. **Not registered on chain yet**: the Netlify site still has team-login protection on, which the node cannot pass. Once it is off: `npm run miner:register` (dry run), then `npm run miner:register -- --send`. See section 16. |
+| Own miner | `miner/` (CropCycle Farm Signals: forecast, storm alert, news search, current temperature, recorded weather), deployed to https://cropcycle-miner.netlify.app (public) and **registered on chain 2026-12-01 as registration 6308** with 5 intents. See section 16 and `docs/MINER_AND_EVALUATOR.md`. |
 | Independent rubric score | 34, 40, 41 out of 100 over three rounds, before the paid run (`docs/review/`). Winning needs 70, with 24 of 35 on technical quality. |
 | Git | Repo root is two levels up (`Telegraph-Hackathon/`), remote `github.com/susil-dev/CropCycle`. **The repo is private at the owner's request. Do not make it public or suggest it.** |
 | Wallet | Burner address `0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd`, funded with Sepolia ETH, test USDC (11.19 on 2026-11-30) and 2 USDC escrow on the new Diamond. MACHINA is no longer used. |
@@ -289,7 +289,7 @@ Binds 127.0.0.1 only. `guard()` requires a localhost Host header, GET or POST on
 
 ## 16. Own miner (`miner/`)
 
-CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL`, `NEWS_SEARCH_GENERAL`, `WEATHER_CHECK_TEMPERATURE` and `WEATHER_FORECAST_VERIFY_GENERAL` (the last two added and deployed 2026-12-01, in `miner/records.ts`; deploy `6b0f08f2356aba3a78425df2`). Forecast, storm and news use the same code the app uses for its fallbacks (`src/fallback/weather.ts`, `src/fallback/current.ts`), so the paid answer and the fallback cannot disagree. Places may be names (geocoded by Open-Meteo) or `lat,lon`.
+CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL`, `NEWS_SEARCH_GENERAL`, `WEATHER_CHECK_TEMPERATURE` and `WEATHER_FORECAST_VERIFY_GENERAL` (the last two added and deployed 2026-12-01, in `miner/records.ts`; deploy `6b0f08f2356aba3a78425df2`). **Registered on chain 2026-12-01: registration 6308** (register tx `0xe38a7fad…2181`). Do not run `miner:register -- --send` again: it would register a duplicate; use `--update 6308` after a YAML change. Forecast, storm and news use the same code the app uses for its fallbacks (`src/fallback/weather.ts`, `src/fallback/current.ts`), so the paid answer and the fallback cannot disagree. Places may be names (geocoded by Open-Meteo) or `lat,lon`.
 
 | File | Role |
 |---|---|

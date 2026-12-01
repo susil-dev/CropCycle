@@ -46,8 +46,8 @@ Measured on 1 Dec 2026, live sources, from this machine: storm 2.4 s, forecast 1
 |---|---|
 | Code, YAML, tests | Done. 235 tests pass across the app (`npm test`), typecheck clean. |
 | Deploy to `cropcycle-miner.netlify.app` | Done 2026-12-01 (deploy `6b0f08f2356aba3a78425df2`): 6 functions, including `/v1/temperature` and `/v1/verify`. Not checked from outside, because the site still has team-login protection on and this machine cannot open `*.netlify.app`. |
-| Turn off Netlify team-login protection | **Owner.** The node cannot reach a protected site. |
-| Register on chain | **Owner.** `npm run miner:register` (dry run), then `-- --send`. The bond now covers 5 intents. |
+| Site visibility | Public (production and previews). Endpoints checked from outside on 2026-12-01: all 5 answer 200. |
+| Register on chain | Done 2026-12-01 by the owner: registration **6308**, 5 intents, bond 1.40 test USDC. Approve tx `0xca2f1f3449fc3a090c588fde855c702b722cd737068b572ad77c2bac3580287b`, register tx `0xe38a7faddec122367aebea067078c69b6d5e0b58aa6503077be8bb0bf2ac2181`. Node activation: check `curl http://13.237.89.59:7148/api/miners/6308`. |
 
 ## Evaluation material: pairs built from real failures
 

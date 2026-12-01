@@ -88,7 +88,8 @@ try {
   const sim = await pc.simulateContract({ address: D, abi, account, ...call } as any);
   console.log(`dry run  ok, registrationId would be ${sim.result}`);
 } catch (e) {
-  const msg = (e as Error).message.split("\n").find((l) => /reverted|reason|Error/.test(l)) ?? (e as Error).message;
+  // viem puts the revert reason on the line after "reverted with the following reason:", so keep the first few lines.
+  const msg = (e as Error).message.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3).join(" ");
   if (send || !/allowance/i.test(msg)) throw new Error(`dry run reverted: ${msg}`);
   console.log(`dry run  stops at the bond allowance, as expected before --send: ${msg.trim()}`);
 }
