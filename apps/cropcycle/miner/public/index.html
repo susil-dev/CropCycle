@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CropCycle Farm Signals</title>
@@ -7,21 +8,36 @@
   :root { --bg: #fbfaf6; --fg: #1d2a1f; --muted: #5a6b5d; --line: #d9dfd6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #141a15; --fg: #e6ece4; --muted: #9fb0a2; --line: #2c372e; } }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
   code { font-size: 0.92em; }
+  table { border-collapse: collapse; width: 100%; }
   td, th { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  p.note, li { color: var(--fg); }
   p.note { color: var(--muted); }
 </style>
+</head>
+<body>
 <main>
-  <h1>CropCycle Farm Signals</h1>
-  <p>A Telegraph miner for farming agents. It answers three intents from free public sources and returns the upstream URL with every answer.</p>
-  <table>
-    <tr><th>Intent</th><th>Endpoint</th><th>Source</th></tr>
-    <tr><td><code>WEATHER_FORECAST_GENERAL</code></td><td><code>/v1/forecast?location=&amp;window_hours=</code></td><td>Open-Meteo forecast</td></tr>
-    <tr><td><code>STORM_ALERT_GENERAL</code></td><td><code>/v1/storm?location=&amp;window_hours=</code></td><td>Derived from Open-Meteo gusts, rain and thunderstorm codes</td></tr>
-    <tr><td><code>NEWS_SEARCH_GENERAL</code></td><td><code>/v1/news?query=</code></td><td>GDELT DOC 2.0, last 14 days</td></tr>
-  </table>
-  <p>Configuration: <a href="/miner.yaml">miner.yaml</a>. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). News by <a href="https://www.gdeltproject.org/">GDELT</a>.</p>
-  <p class="note">Part of CropCycle, a Telegraph Hackathon Season II entry.</p>
+<h1>CropCycle Farm Signals</h1>
+<p>A Telegraph miner for farming agents. Five intents, free public sources, and the upstream URL in every answer.</p>
+
+<table>
+  <tr><th>Intent</th><th>Endpoint</th><th>How the answer is made</th></tr>
+  <tr><td><code>WEATHER_FORECAST_GENERAL</code></td><td><code>/v1/forecast?location=&amp;window_hours=</code></td><td>Open-Meteo forecast, plus farm notes (frost, heat, first calm and dry spray day) and the ECMWF–GFS spread as a confidence signal</td></tr>
+  <tr><td><code>STORM_ALERT_GENERAL</code></td><td><code>/v1/storm?location=&amp;window_hours=</code></td><td>Risk from this place's own gusts, rain and thunderstorm codes, never a global event feed</td></tr>
+  <tr><td><code>WEATHER_CHECK_TEMPERATURE</code></td><td><code>/v1/temperature?location=</code></td><td>Median of Open-Meteo, ECMWF and the nearest airport METAR (within 50 km and 3 h)</td></tr>
+  <tr><td><code>WEATHER_FORECAST_VERIFY_GENERAL</code></td><td><code>/v1/verify?location=&amp;date=</code></td><td>A past day's record from ERA5, cross-checked with NASA POWER. Today and future days are refused: a forecast is not a record.</td></tr>
+  <tr><td><code>NEWS_SEARCH_GENERAL</code></td><td><code>/v1/news?query=</code></td><td>GDELT DOC 2.0, last 14 days, titles and links only</td></tr>
+</table>
+
+<h2>What makes it different</h2>
+<ul>
+  <li><b>It says which place it answered for.</b> Other storm feeds on this network answered "Kerman" in California with Kerman in Iran (bounties issue #211). Every answer here names the resolved place and its coordinates, and lists other places with the same name and how to choose one.</li>
+  <li><b>It shows its working.</b> The temperature answer lists each reading and their spread; the recorded-weather answer says whether NASA POWER agrees.</li>
+  <li><b>It refuses rather than guesses.</b> Unknown places are a 404, future dates a 400, so the caller is not charged for a non-answer.</li>
+</ul>
+
+<p class="note">Configuration: <a href="miner.yaml">miner.yaml</a>. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), ERA5 by ECMWF/Copernicus, <a href="https://power.larc.nasa.gov/">NASA POWER</a>, METAR by the NOAA Aviation Weather Center. News by <a href="https://www.gdeltproject.org/">GDELT</a>. Part of CropCycle, a Telegraph Hackathon Season II entry; CropCycle is also this miner's first buyer, which it discloses.</p>
 </main>
+</body>
 </html>

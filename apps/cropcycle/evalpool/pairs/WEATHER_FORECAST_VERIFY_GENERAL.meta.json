@@ -1,0 +1,1044 @@
+{
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "built_at": "2026-11-30T20:13:20.586Z",
+  "generator": "scripts/evalpool-build-failure-modes.ts",
+  "rows": 60,
+  "most_similar_prompts": {
+    "a": 20,
+    "b": 55,
+    "similarity": 0.7671232876712328
+  },
+  "validation_ok": true,
+  "warnings": 0,
+  "source": "ERA5 reanalysis via the Open-Meteo archive API (CC BY 4.0), cross-checked with NASA POWER daily (public domain)",
+  "agreement_rule": "kept only where high and low agree within 3 C and rain is under 1 mm in both or within max(3 mm, 50%)",
+  "dropped_disagreeing_or_missing": 44,
+  "rejected_modes": {
+    "homonym": 20,
+    "unit": 29,
+    "date_shift": 4,
+    "empty_shape": 7
+  },
+  "rows_detail": [
+    {
+      "row": 0,
+      "mode": "unit",
+      "place": "Kerman, California, United States",
+      "date": "2026-07-10",
+      "era5": {
+        "tmax": 40.9,
+        "tmin": 21.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 42.98,
+        "tmin": 20.16,
+        "precip": 0.02
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-120.06&latitude=36.72&start=20260710&end=20260710&format=JSON"
+    },
+    {
+      "row": 1,
+      "mode": "unit",
+      "place": "Kerman, California, United States",
+      "date": "2024-11-20",
+      "era5": {
+        "tmax": 20.4,
+        "tmin": 8,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 21.88,
+        "tmin": 7.33,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-120.06&latitude=36.72&start=20241120&end=20241120&format=JSON"
+    },
+    {
+      "row": 2,
+      "mode": "unit",
+      "place": "Kerman, Kerman Province, Iran",
+      "date": "2026-07-18",
+      "era5": {
+        "tmax": 38.9,
+        "tmin": 22.9,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 37.7,
+        "tmin": 20.52,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=57.08&latitude=30.28&start=20260718&end=20260718&format=JSON"
+    },
+    {
+      "row": 3,
+      "mode": "unit",
+      "place": "Kerman, Kerman Province, Iran",
+      "date": "2026-10-29",
+      "era5": {
+        "tmax": 22.3,
+        "tmin": 9.1,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 20.77,
+        "tmin": 7.95,
+        "precip": 0.01
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=57.08&latitude=30.28&start=20261029&end=20261029&format=JSON"
+    },
+    {
+      "row": 4,
+      "mode": "homonym",
+      "place": "Paris, Texas, United States",
+      "date": "2025-12-05",
+      "era5": {
+        "tmax": 8.5,
+        "tmin": 2.8,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 11,
+        "tmin": 0.86,
+        "precip": 0.05
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-95.56&latitude=33.66&start=20251205&end=20251205&format=JSON"
+    },
+    {
+      "row": 5,
+      "mode": "unit",
+      "place": "Paris, Texas, United States",
+      "date": "2025-05-22",
+      "era5": {
+        "tmax": 27.4,
+        "tmin": 16.7,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 29.64,
+        "tmin": 15.13,
+        "precip": 0.17
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-95.56&latitude=33.66&start=20250522&end=20250522&format=JSON"
+    },
+    {
+      "row": 6,
+      "mode": "empty_shape",
+      "place": "Paris, Ile-de-France, France",
+      "date": "2024-05-27",
+      "era5": {
+        "tmax": 16.7,
+        "tmin": 9.6,
+        "precip": 1.2
+      },
+      "nasa_power": {
+        "tmax": 16.71,
+        "tmin": 9.17,
+        "precip": 1.69
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=2.35&latitude=48.86&start=20240527&end=20240527&format=JSON"
+    },
+    {
+      "row": 7,
+      "mode": "unit",
+      "place": "Paris, Ile-de-France, France",
+      "date": "2026-03-27",
+      "era5": {
+        "tmax": 10.3,
+        "tmin": 0.3,
+        "precip": 0.6
+      },
+      "nasa_power": {
+        "tmax": 12.48,
+        "tmin": -0.23,
+        "precip": 0.44
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=2.35&latitude=48.86&start=20260327&end=20260327&format=JSON"
+    },
+    {
+      "row": 8,
+      "mode": "unit",
+      "place": "Hyderabad, Sindh, Pakistan",
+      "date": "2025-01-14",
+      "era5": {
+        "tmax": 22,
+        "tmin": 9.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 23.38,
+        "tmin": 8.29,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=68.37&latitude=25.4&start=20250114&end=20250114&format=JSON"
+    },
+    {
+      "row": 9,
+      "mode": "homonym",
+      "place": "Hyderabad, Sindh, Pakistan",
+      "date": "2025-04-13",
+      "era5": {
+        "tmax": 41.2,
+        "tmin": 25.4,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 40.9,
+        "tmin": 23.66,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=68.37&latitude=25.4&start=20250413&end=20250413&format=JSON"
+    },
+    {
+      "row": 10,
+      "mode": "homonym",
+      "place": "Perth, Western Australia, Australia",
+      "date": "2026-11-08",
+      "era5": {
+        "tmax": 21.8,
+        "tmin": 15.4,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 19.5,
+        "tmin": 17.41,
+        "precip": 0.01
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=115.86&latitude=-31.95&start=20261108&end=20261108&format=JSON"
+    },
+    {
+      "row": 11,
+      "mode": "date_shift",
+      "place": "Perth, Western Australia, Australia",
+      "date": "2026-08-27",
+      "era5": {
+        "tmax": 14.8,
+        "tmin": 11.2,
+        "precip": 3.3
+      },
+      "nasa_power": {
+        "tmax": 17.13,
+        "tmin": 12.46,
+        "precip": 3.68
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=115.86&latitude=-31.95&start=20260827&end=20260827&format=JSON"
+    },
+    {
+      "row": 12,
+      "mode": "unit",
+      "place": "Perth, Scotland, United Kingdom",
+      "date": "2026-02-03",
+      "era5": {
+        "tmax": 4,
+        "tmin": 2.5,
+        "precip": 6.5
+      },
+      "nasa_power": {
+        "tmax": 2.99,
+        "tmin": 2.05,
+        "precip": 3.89
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-3.43&latitude=56.4&start=20260203&end=20260203&format=JSON"
+    },
+    {
+      "row": 13,
+      "mode": "date_shift",
+      "place": "Perth, Scotland, United Kingdom",
+      "date": "2026-09-06",
+      "era5": {
+        "tmax": 20.2,
+        "tmin": 11.9,
+        "precip": 3.1
+      },
+      "nasa_power": {
+        "tmax": 17.92,
+        "tmin": 11.41,
+        "precip": 1.94
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-3.43&latitude=56.4&start=20260906&end=20260906&format=JSON"
+    },
+    {
+      "row": 14,
+      "mode": "homonym",
+      "place": "London, Ontario, Canada",
+      "date": "2025-11-19",
+      "era5": {
+        "tmax": 4.7,
+        "tmin": -2.9,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 6.28,
+        "tmin": -3.58,
+        "precip": 0.53
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-81.25&latitude=42.98&start=20251119&end=20251119&format=JSON"
+    },
+    {
+      "row": 15,
+      "mode": "unit",
+      "place": "London, Ontario, Canada",
+      "date": "2026-01-22",
+      "era5": {
+        "tmax": -4.3,
+        "tmin": -9.8,
+        "precip": 2.3
+      },
+      "nasa_power": {
+        "tmax": -4.13,
+        "tmin": -8.24,
+        "precip": 0.39
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-81.25&latitude=42.98&start=20260122&end=20260122&format=JSON"
+    },
+    {
+      "row": 16,
+      "mode": "empty_shape",
+      "place": "London, England, United Kingdom",
+      "date": "2024-02-03",
+      "era5": {
+        "tmax": 12.8,
+        "tmin": 10.2,
+        "precip": 0.7
+      },
+      "nasa_power": {
+        "tmax": 13.49,
+        "tmin": 8.96,
+        "precip": 0.3
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-0.13&latitude=51.51&start=20240203&end=20240203&format=JSON"
+    },
+    {
+      "row": 17,
+      "mode": "homonym",
+      "place": "London, England, United Kingdom",
+      "date": "2024-06-15",
+      "era5": {
+        "tmax": 17.3,
+        "tmin": 9.6,
+        "precip": 2.5
+      },
+      "nasa_power": {
+        "tmax": 18.05,
+        "tmin": 9.07,
+        "precip": 3.01
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-0.13&latitude=51.51&start=20240615&end=20240615&format=JSON"
+    },
+    {
+      "row": 18,
+      "mode": "unit",
+      "place": "Cordoba, Cordoba Province, Argentina",
+      "date": "2026-08-09",
+      "era5": {
+        "tmax": 15.2,
+        "tmin": 1.8,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 14.31,
+        "tmin": -0.79,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-64.18&latitude=-31.42&start=20260809&end=20260809&format=JSON"
+    },
+    {
+      "row": 19,
+      "mode": "unit",
+      "place": "Cordoba, Andalusia, Spain",
+      "date": "2026-07-04",
+      "era5": {
+        "tmax": 39.5,
+        "tmin": 23,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 39.4,
+        "tmin": 21.86,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-4.78&latitude=37.88&start=20260704&end=20260704&format=JSON"
+    },
+    {
+      "row": 20,
+      "mode": "empty_shape",
+      "place": "Cordoba, Andalusia, Spain",
+      "date": "2025-03-16",
+      "era5": {
+        "tmax": 15.6,
+        "tmin": 7.3,
+        "precip": 3
+      },
+      "nasa_power": {
+        "tmax": 14.41,
+        "tmin": 6.54,
+        "precip": 5.68
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-4.78&latitude=37.88&start=20250316&end=20250316&format=JSON"
+    },
+    {
+      "row": 21,
+      "mode": "homonym",
+      "place": "Valencia, Carabobo, Venezuela",
+      "date": "2025-09-25",
+      "era5": {
+        "tmax": 31.2,
+        "tmin": 22.6,
+        "precip": 0.7
+      },
+      "nasa_power": {
+        "tmax": 32.73,
+        "tmin": 23.02,
+        "precip": 0.06
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-68&latitude=10.16&start=20250925&end=20250925&format=JSON"
+    },
+    {
+      "row": 22,
+      "mode": "unit",
+      "place": "Valencia, Carabobo, Venezuela",
+      "date": "2026-03-08",
+      "era5": {
+        "tmax": 33.3,
+        "tmin": 22.1,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 33.83,
+        "tmin": 20.16,
+        "precip": 0.23
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-68&latitude=10.16&start=20260308&end=20260308&format=JSON"
+    },
+    {
+      "row": 23,
+      "mode": "homonym",
+      "place": "Valencia, Valencian Community, Spain",
+      "date": "2024-05-08",
+      "era5": {
+        "tmax": 24.2,
+        "tmin": 12.4,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 26.22,
+        "tmin": 10.21,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-0.38&latitude=39.47&start=20240508&end=20240508&format=JSON"
+    },
+    {
+      "row": 24,
+      "mode": "homonym",
+      "place": "Santiago, Santiago Metropolitan Region, Chile",
+      "date": "2025-04-20",
+      "era5": {
+        "tmax": 24.2,
+        "tmin": 10.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 26.33,
+        "tmin": 11.17,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-70.67&latitude=-33.45&start=20250420&end=20250420&format=JSON"
+    },
+    {
+      "row": 25,
+      "mode": "homonym",
+      "place": "Santiago, Santiago Metropolitan Region, Chile",
+      "date": "2024-03-25",
+      "era5": {
+        "tmax": 28.4,
+        "tmin": 15.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 30.9,
+        "tmin": 16.76,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-70.67&latitude=-33.45&start=20240325&end=20240325&format=JSON"
+    },
+    {
+      "row": 26,
+      "mode": "homonym",
+      "place": "Santiago de los Caballeros, Dominican Republic",
+      "date": "2024-07-05",
+      "era5": {
+        "tmax": 31.8,
+        "tmin": 23.1,
+        "precip": 1.1
+      },
+      "nasa_power": {
+        "tmax": 30.89,
+        "tmin": 23.83,
+        "precip": 4
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-70.69&latitude=19.45&start=20240705&end=20240705&format=JSON"
+    },
+    {
+      "row": 27,
+      "mode": "unit",
+      "place": "Santiago de los Caballeros, Dominican Republic",
+      "date": "2025-10-23",
+      "era5": {
+        "tmax": 25.8,
+        "tmin": 21,
+        "precip": 16.1
+      },
+      "nasa_power": {
+        "tmax": 26.7,
+        "tmin": 22.96,
+        "precip": 28.53
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-70.69&latitude=19.45&start=20251023&end=20251023&format=JSON"
+    },
+    {
+      "row": 28,
+      "mode": "unit",
+      "place": "Lagos, Lagos State, Nigeria",
+      "date": "2026-07-27",
+      "era5": {
+        "tmax": 26,
+        "tmin": 25,
+        "precip": 15.5
+      },
+      "nasa_power": {
+        "tmax": 27.27,
+        "tmin": 24.52,
+        "precip": 8.35
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=3.38&latitude=6.52&start=20260727&end=20260727&format=JSON"
+    },
+    {
+      "row": 29,
+      "mode": "homonym",
+      "place": "Lagos, Lagos State, Nigeria",
+      "date": "2024-11-11",
+      "era5": {
+        "tmax": 30,
+        "tmin": 24.4,
+        "precip": 0.8
+      },
+      "nasa_power": {
+        "tmax": 29.79,
+        "tmin": 25.69,
+        "precip": 2.38
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=3.38&latitude=6.52&start=20241111&end=20241111&format=JSON"
+    },
+    {
+      "row": 30,
+      "mode": "homonym",
+      "place": "Lagos, Faro District, Portugal",
+      "date": "2024-05-21",
+      "era5": {
+        "tmax": 20.9,
+        "tmin": 13.1,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 18.26,
+        "tmin": 14.89,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-8.67&latitude=37.1&start=20240521&end=20240521&format=JSON"
+    },
+    {
+      "row": 31,
+      "mode": "homonym",
+      "place": "Lagos, Faro District, Portugal",
+      "date": "2024-09-21",
+      "era5": {
+        "tmax": 23.9,
+        "tmin": 17.6,
+        "precip": 2.4
+      },
+      "nasa_power": {
+        "tmax": 21.59,
+        "tmin": 19.16,
+        "precip": 0.22
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-8.67&latitude=37.1&start=20240921&end=20240921&format=JSON"
+    },
+    {
+      "row": 32,
+      "mode": "homonym",
+      "place": "Florence, Alabama, United States",
+      "date": "2025-04-10",
+      "era5": {
+        "tmax": 23.7,
+        "tmin": 10.1,
+        "precip": 3.1
+      },
+      "nasa_power": {
+        "tmax": 24.06,
+        "tmin": 8.31,
+        "precip": 1.23
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-87.68&latitude=34.8&start=20250410&end=20250410&format=JSON"
+    },
+    {
+      "row": 33,
+      "mode": "unit",
+      "place": "Florence, Alabama, United States",
+      "date": "2024-02-16",
+      "era5": {
+        "tmax": 18.5,
+        "tmin": 3.3,
+        "precip": 4.5
+      },
+      "nasa_power": {
+        "tmax": 16.72,
+        "tmin": 1.37,
+        "precip": 5.22
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-87.68&latitude=34.8&start=20240216&end=20240216&format=JSON"
+    },
+    {
+      "row": 34,
+      "mode": "unit",
+      "place": "Florence, Tuscany, Italy",
+      "date": "2024-05-10",
+      "era5": {
+        "tmax": 23.2,
+        "tmin": 10.3,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 20.44,
+        "tmin": 8.27,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=11.26&latitude=43.77&start=20240510&end=20240510&format=JSON"
+    },
+    {
+      "row": 35,
+      "mode": "unit",
+      "place": "Florence, Tuscany, Italy",
+      "date": "2026-08-31",
+      "era5": {
+        "tmax": 31.6,
+        "tmin": 18.2,
+        "precip": 0.1
+      },
+      "nasa_power": {
+        "tmax": 30.63,
+        "tmin": 17.23,
+        "precip": 0.03
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=11.26&latitude=43.77&start=20260831&end=20260831&format=JSON"
+    },
+    {
+      "row": 36,
+      "mode": "unit",
+      "place": "Toledo, Ohio, United States",
+      "date": "2025-11-17",
+      "era5": {
+        "tmax": 7.2,
+        "tmin": -1.4,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 8.61,
+        "tmin": -4.35,
+        "precip": 0.01
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-83.54&latitude=41.65&start=20251117&end=20251117&format=JSON"
+    },
+    {
+      "row": 37,
+      "mode": "unit",
+      "place": "Toledo, Ohio, United States",
+      "date": "2026-05-18",
+      "era5": {
+        "tmax": 30.3,
+        "tmin": 20.1,
+        "precip": 6.5
+      },
+      "nasa_power": {
+        "tmax": 28.98,
+        "tmin": 17.2,
+        "precip": 9.49
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-83.54&latitude=41.65&start=20260518&end=20260518&format=JSON"
+    },
+    {
+      "row": 38,
+      "mode": "unit",
+      "place": "Toledo, Castile-La Mancha, Spain",
+      "date": "2024-12-06",
+      "era5": {
+        "tmax": 17.2,
+        "tmin": 6.8,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 16.86,
+        "tmin": 5.56,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-4.02&latitude=39.86&start=20241206&end=20241206&format=JSON"
+    },
+    {
+      "row": 39,
+      "mode": "unit",
+      "place": "Toledo, Castile-La Mancha, Spain",
+      "date": "2024-10-21",
+      "era5": {
+        "tmax": 22.9,
+        "tmin": 10.9,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 24.73,
+        "tmin": 11.35,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-4.02&latitude=39.86&start=20241021&end=20241021&format=JSON"
+    },
+    {
+      "row": 40,
+      "mode": "unit",
+      "place": "Durango, Colorado, United States",
+      "date": "2026-11-05",
+      "era5": {
+        "tmax": 12,
+        "tmin": -1.6,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 9.28,
+        "tmin": -3.55,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-107.88&latitude=37.28&start=20261105&end=20261105&format=JSON"
+    },
+    {
+      "row": 41,
+      "mode": "empty_shape",
+      "place": "Durango, Colorado, United States",
+      "date": "2025-10-19",
+      "era5": {
+        "tmax": 17.8,
+        "tmin": 0.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 14.95,
+        "tmin": -0.27,
+        "precip": 0.04
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-107.88&latitude=37.28&start=20251019&end=20251019&format=JSON"
+    },
+    {
+      "row": 42,
+      "mode": "homonym",
+      "place": "Durango, Durango State, Mexico",
+      "date": "2025-03-17",
+      "era5": {
+        "tmax": 30.3,
+        "tmin": 7.4,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 30.73,
+        "tmin": 6.07,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-104.65&latitude=24.02&start=20250317&end=20250317&format=JSON"
+    },
+    {
+      "row": 43,
+      "mode": "homonym",
+      "place": "Durango, Durango State, Mexico",
+      "date": "2024-07-23",
+      "era5": {
+        "tmax": 26.3,
+        "tmin": 14.6,
+        "precip": 22.3
+      },
+      "nasa_power": {
+        "tmax": 27.64,
+        "tmin": 15.89,
+        "precip": 13.64
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-104.65&latitude=24.02&start=20240723&end=20240723&format=JSON"
+    },
+    {
+      "row": 44,
+      "mode": "empty_shape",
+      "place": "San Jose, California, United States",
+      "date": "2025-03-21",
+      "era5": {
+        "tmax": 16.9,
+        "tmin": 6.7,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 16.46,
+        "tmin": 4.67,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-121.89&latitude=37.34&start=20250321&end=20250321&format=JSON"
+    },
+    {
+      "row": 45,
+      "mode": "unit",
+      "place": "San Jose, California, United States",
+      "date": "2024-03-25",
+      "era5": {
+        "tmax": 16.8,
+        "tmin": 9.6,
+        "precip": 0.4
+      },
+      "nasa_power": {
+        "tmax": 13.87,
+        "tmin": 7.28,
+        "precip": 0.14
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-121.89&latitude=37.34&start=20240325&end=20240325&format=JSON"
+    },
+    {
+      "row": 46,
+      "mode": "unit",
+      "place": "San Jose, San Jose Province, Costa Rica",
+      "date": "2026-09-08",
+      "era5": {
+        "tmax": 27.2,
+        "tmin": 19.9,
+        "precip": 1.1
+      },
+      "nasa_power": {
+        "tmax": 28.88,
+        "tmin": 20.93,
+        "precip": 2.41
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-84.08&latitude=9.93&start=20260908&end=20260908&format=JSON"
+    },
+    {
+      "row": 47,
+      "mode": "unit",
+      "place": "San Jose, San Jose Province, Costa Rica",
+      "date": "2025-04-17",
+      "era5": {
+        "tmax": 29,
+        "tmin": 18,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 30.24,
+        "tmin": 20.5,
+        "precip": 0.27
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-84.08&latitude=9.93&start=20250417&end=20250417&format=JSON"
+    },
+    {
+      "row": 48,
+      "mode": "unit",
+      "place": "Birmingham, Alabama, United States",
+      "date": "2025-01-11",
+      "era5": {
+        "tmax": 5.2,
+        "tmin": -1.5,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 4.3,
+        "tmin": -3.03,
+        "precip": 0.09
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-86.8&latitude=33.52&start=20250111&end=20250111&format=JSON"
+    },
+    {
+      "row": 49,
+      "mode": "homonym",
+      "place": "Birmingham, Alabama, United States",
+      "date": "2024-05-01",
+      "era5": {
+        "tmax": 27.5,
+        "tmin": 14.9,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 29.3,
+        "tmin": 13.62,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-86.8&latitude=33.52&start=20240501&end=20240501&format=JSON"
+    },
+    {
+      "row": 50,
+      "mode": "unit",
+      "place": "Birmingham, England, United Kingdom",
+      "date": "2026-03-31",
+      "era5": {
+        "tmax": 16.1,
+        "tmin": 7.2,
+        "precip": 0.8
+      },
+      "nasa_power": {
+        "tmax": 16.75,
+        "tmin": 5.63,
+        "precip": 0.15
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-1.89&latitude=52.49&start=20260331&end=20260331&format=JSON"
+    },
+    {
+      "row": 51,
+      "mode": "empty_shape",
+      "place": "Birmingham, England, United Kingdom",
+      "date": "2024-08-22",
+      "era5": {
+        "tmax": 21,
+        "tmin": 14.2,
+        "precip": 1.8
+      },
+      "nasa_power": {
+        "tmax": 22.37,
+        "tmin": 13.06,
+        "precip": 1.79
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-1.89&latitude=52.49&start=20240822&end=20240822&format=JSON"
+    },
+    {
+      "row": 52,
+      "mode": "unit",
+      "place": "Salem, Tamil Nadu, India",
+      "date": "2024-01-13",
+      "era5": {
+        "tmax": 30.9,
+        "tmin": 18.2,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 32.17,
+        "tmin": 18.25,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=78.15&latitude=11.66&start=20240113&end=20240113&format=JSON"
+    },
+    {
+      "row": 53,
+      "mode": "homonym",
+      "place": "Salem, Tamil Nadu, India",
+      "date": "2025-11-25",
+      "era5": {
+        "tmax": 31.5,
+        "tmin": 21.4,
+        "precip": 1
+      },
+      "nasa_power": {
+        "tmax": 30.1,
+        "tmin": 20.4,
+        "precip": 0.31
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=78.15&latitude=11.66&start=20251125&end=20251125&format=JSON"
+    },
+    {
+      "row": 54,
+      "mode": "date_shift",
+      "place": "Salem, Oregon, United States",
+      "date": "2025-03-20",
+      "era5": {
+        "tmax": 7.5,
+        "tmin": 4.9,
+        "precip": 16.2
+      },
+      "nasa_power": {
+        "tmax": 7.55,
+        "tmin": 4.36,
+        "precip": 15.57
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-123.04&latitude=44.94&start=20250320&end=20250320&format=JSON"
+    },
+    {
+      "row": 55,
+      "mode": "empty_shape",
+      "place": "Salem, Oregon, United States",
+      "date": "2025-03-25",
+      "era5": {
+        "tmax": 21.7,
+        "tmin": 9.1,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 21.95,
+        "tmin": 8.29,
+        "precip": 0.1
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-123.04&latitude=44.94&start=20250325&end=20250325&format=JSON"
+    },
+    {
+      "row": 56,
+      "mode": "date_shift",
+      "place": "Victoria, British Columbia, Canada",
+      "date": "2026-09-30",
+      "era5": {
+        "tmax": 15.4,
+        "tmin": 7.1,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 12.6,
+        "tmin": 9.07,
+        "precip": 2.06
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-123.37&latitude=48.43&start=20260930&end=20260930&format=JSON"
+    },
+    {
+      "row": 57,
+      "mode": "homonym",
+      "place": "Victoria, British Columbia, Canada",
+      "date": "2025-02-12",
+      "era5": {
+        "tmax": 2.4,
+        "tmin": -2,
+        "precip": 0
+      },
+      "nasa_power": {
+        "tmax": 3.77,
+        "tmin": -2.25,
+        "precip": 0
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=-123.37&latitude=48.43&start=20250212&end=20250212&format=JSON"
+    },
+    {
+      "row": 58,
+      "mode": "unit",
+      "place": "Victoria, Mahe, Seychelles",
+      "date": "2026-09-28",
+      "era5": {
+        "tmax": 27.7,
+        "tmin": 25.1,
+        "precip": 6.9
+      },
+      "nasa_power": {
+        "tmax": 28.45,
+        "tmin": 27.15,
+        "precip": 4.34
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=55.45&latitude=-4.62&start=20260928&end=20260928&format=JSON"
+    },
+    {
+      "row": 59,
+      "mode": "homonym",
+      "place": "Victoria, Mahe, Seychelles",
+      "date": "2026-10-29",
+      "era5": {
+        "tmax": 28.2,
+        "tmin": 25.8,
+        "precip": 1
+      },
+      "nasa_power": {
+        "tmax": 28.24,
+        "tmin": 27.57,
+        "precip": 2.45
+      },
+      "nasa_power_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&longitude=55.45&latitude=-4.62&start=20261029&end=20261029&format=JSON"
+    }
+  ]
+}

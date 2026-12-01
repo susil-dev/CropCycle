@@ -5,13 +5,17 @@ slug: cropcycle-farm-signals
 protocol: generic
 name: CropCycle Farm Signals
 description: >-
-  Farm weather and pest-news signals for any place on earth, built for farming
-  agents. Weather forecast and storm risk come from the Open-Meteo forecast
-  (no key, CC BY 4.0); storm risk is the worst of gusts, daily rain and
-  thunderstorm or hail codes over the window. Pest and crop news comes from
-  GDELT DOC 2.0 article lists over the last 14 days, titles and links only,
-  nothing summarised or invented. Places may be a name ("Nakuru, Kenya") or
-  "lat,lon". Every answer carries the upstream URL it was computed from.
+  Farm weather, recorded weather and pest-news signals for any place on earth,
+  built for farming agents. Every answer names the exact place it was computed
+  for, with coordinates, and lists other places with the same name, so a
+  "Kerman" meant for California cannot silently become Iran. Forecast and
+  storm risk come from the Open-Meteo forecast (no key, CC BY 4.0), with farm
+  notes (frost, heat, the first calm and dry day to spray) and the ECMWF-GFS
+  spread as a confidence signal. Current temperature is the median of
+  Open-Meteo, ECMWF and the nearest airport METAR. A past day's record comes
+  from ERA5, cross-checked against NASA POWER, and a future day is refused:
+  a forecast is not a record. Pest and crop news comes from GDELT DOC 2.0,
+  titles and links only. Every answer carries the upstream URL it used.
 base_url: https://cropcycle-miner.netlify.app
 
 docs:
@@ -94,10 +98,43 @@ endpoints:
             type: string
             intents: ["*"]
             description: "What to search the news for, as plain words, for example 'fall armyworm or locust outbreaks in Kenya'. Place names are kept as search terms."
-  - path: /health
-    external_path: /v1/health
+  - path: /temperature
+    external_path: /v1/temperature
     method: GET
-    description: Liveness check. Returns ok true.
+    description: >-
+      Current air temperature in degrees Celsius at a named place or lat,lon:
+      the median of three independent readings (Open-Meteo best match,
+      Open-Meteo ECMWF IFS 0.25 and the nearest airport METAR within 50 km and
+      3 hours), with each reading and the spread in the summary.
+    intents: [WEATHER_CHECK_TEMPERATURE]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "A city or place name, optionally with region or country after commas (for example 'London, United Kingdom'), or decimal 'lat,lon'."
+  - path: /verify
+    external_path: /v1/verify
+    method: GET
+    description: >-
+      Recorded weather for a past day at a named place or lat,lon: highest and
+      lowest temperature in degrees Celsius, total precipitation in mm and the
+      day's condition in plain words, from ERA5 reanalysis (Open-Meteo
+      archive; the last 6 days from Open-Meteo's analysis), cross-checked with
+      NASA POWER. Today and future dates are refused with a 400.
+    intents: [WEATHER_FORECAST_VERIFY_GENERAL]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "A place name, optionally with region or country after commas, or decimal 'lat,lon'."
+          - name: date
+            type: string
+            intents: ["*"]
+            description: "The past day to verify, as YYYY-MM-DD (for example 2025-06-14)."
 
 intent_mapping:
   WEATHER_FORECAST_GENERAL:
@@ -133,6 +170,24 @@ intent_mapping:
       result_count: { path: result_count }
       sources: { path: sources }
       brief: { path: brief }
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /temperature
+    input:
+      location: { from: location }
+    output:
+      temperature_c: { path: temperature_c }
+  WEATHER_FORECAST_VERIFY_GENERAL:
+    endpoint: /verify
+    input:
+      location: { from: location }
+      date: { from: date }
+    output:
+      location: { path: location }
+      date: { path: date }
+      temp_max_c: { path: temp_max_c }
+      temp_min_c: { path: temp_min_c }
+      precipitation_mm: { path: precipitation_mm }
+      condition: { path: condition }
 
 semantics:
   signal_mapping:
@@ -141,3 +196,5 @@ semantics:
     - WEATHER_FORECAST_GENERAL
     - STORM_ALERT_GENERAL
     - NEWS_SEARCH_GENERAL
+    - WEATHER_CHECK_TEMPERATURE
+    - WEATHER_FORECAST_VERIFY_GENERAL

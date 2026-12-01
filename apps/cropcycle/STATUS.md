@@ -289,11 +289,12 @@ Binds 127.0.0.1 only. `guard()` requires a localhost Host header, GET or POST on
 
 ## 16. Own miner (`miner/`)
 
-CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL` and `NEWS_SEARCH_GENERAL` with the same code the app uses for its fallbacks (`src/fallback/weather.ts`, `src/fallback/current.ts`), so the paid answer and the fallback cannot disagree. Places may be names (geocoded by Open-Meteo) or `lat,lon`.
+CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL`, `NEWS_SEARCH_GENERAL`, `WEATHER_CHECK_TEMPERATURE` and `WEATHER_FORECAST_VERIFY_GENERAL` (the last two added and deployed 2026-12-01, in `miner/records.ts`; deploy `6b0f08f2356aba3a78425df2`). Forecast, storm and news use the same code the app uses for its fallbacks (`src/fallback/weather.ts`, `src/fallback/current.ts`), so the paid answer and the fallback cannot disagree. Places may be names (geocoded by Open-Meteo) or `lat,lon`.
 
 | File | Role |
 |---|---|
-| `miner/core.ts` | Place resolution, window sizing, forecast, storm, GDELT query rewrite and news |
+| `miner/core.ts` | Place resolution with the place guard (`placeNote`: resolved place, coordinates, same-named alternatives), window sizing, forecast with farm notes and ECMWF-GFS spread, storm, GDELT query rewrite and news, `fetchRetry` |
+| `miner/records.ts` | `WEATHER_CHECK_TEMPERATURE` (median of Open-Meteo, ECMWF and nearest METAR) and `WEATHER_FORECAST_VERIFY_GENERAL` (ERA5 or recent analysis, NASA POWER cross-check, refuses today and future days) |
 | `miner/http.ts` | GET handler: intent fields as JSON, or a real HTTP error (so the caller is not charged) |
 | `miner/netlify/functions/*.mts` | `/v1/forecast`, `/v1/storm`, `/v1/news`, `/v1/health` |
 | `miner/public/miner.yaml` | The registered YAML (id 7311202, slug `cropcycle-farm-signals`); its SHA-256 goes on chain |
@@ -303,3 +304,5 @@ CropCycle Farm Signals answers `WEATHER_FORECAST_GENERAL`, `STORM_ALERT_GENERAL`
 Netlify project `cropcycle-miner` (site id `ca6ba2bb-99ac-4a2e-a59e-f142410a68cb`). After any change to `miner/` or the two fallback files: stage, deploy, and if `miner.yaml` changed, `--update <registrationId>`.
 
 New miners get routed traffic only after the epoch tournament scores them, so the app asks this miner directly.
+
+Miners-track and Evaluators-track write-up, research and failure-mode evaluation material: `docs/MINER_AND_EVALUATOR.md`. Generator: `scripts/evalpool-build-failure-modes.ts` (pairs for `NEWS_SEARCH_GENERAL`, whose pool has 4 of the 5 contributors it needs, and `WEATHER_FORECAST_VERIFY_GENERAL`).

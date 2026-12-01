@@ -1,0 +1,152 @@
+{
+  "intent": "NEWS_SEARCH_GENERAL",
+  "built_at": "2026-11-30T22:19:25.426Z",
+  "generator": "scripts/evalpool-build-failure-modes.ts",
+  "rows": 26,
+  "most_similar_prompts": {
+    "a": 6,
+    "b": 16,
+    "similarity": 0.7203065134099617
+  },
+  "validation_ok": true,
+  "warnings": 0,
+  "source": "GDELT DOC 2.0 article lists, last 3 months, newest first (titles, outlets, dates and links only)",
+  "note": "Correct as of built_at: news searches age. A row is a question with a known-good answer at that moment.",
+  "rejected_modes": {
+    "off_topic": 11,
+    "empty_shape": 9,
+    "wrong_subject": 6
+  },
+  "rows_detail": [
+    {
+      "row": 0,
+      "mode": "off_topic",
+      "query": "\"avian influenza\" poultry"
+    },
+    {
+      "row": 1,
+      "mode": "wrong_subject",
+      "query": "\"bird flu\" dairy cattle"
+    },
+    {
+      "row": 2,
+      "mode": "off_topic",
+      "query": "\"foot and mouth disease\""
+    },
+    {
+      "row": 3,
+      "mode": "off_topic",
+      "query": "bluetongue sheep"
+    },
+    {
+      "row": 4,
+      "mode": "empty_shape",
+      "query": "\"late blight\" potato"
+    },
+    {
+      "row": 5,
+      "mode": "empty_shape",
+      "query": "drought maize Zimbabwe"
+    },
+    {
+      "row": 6,
+      "mode": "empty_shape",
+      "query": "drought soybean Argentina"
+    },
+    {
+      "row": 7,
+      "mode": "empty_shape",
+      "query": "monsoon kharif crops"
+    },
+    {
+      "row": 8,
+      "mode": "wrong_subject",
+      "query": "frost coffee Brazil"
+    },
+    {
+      "row": 9,
+      "mode": "wrong_subject",
+      "query": "\"cocoa prices\""
+    },
+    {
+      "row": 10,
+      "mode": "off_topic",
+      "query": "\"coffee prices\""
+    },
+    {
+      "row": 11,
+      "mode": "empty_shape",
+      "query": "\"rice prices\" Philippines"
+    },
+    {
+      "row": 12,
+      "mode": "empty_shape",
+      "query": "\"onion prices\" India"
+    },
+    {
+      "row": 13,
+      "mode": "off_topic",
+      "query": "\"palm oil\" Malaysia"
+    },
+    {
+      "row": 14,
+      "mode": "off_topic",
+      "query": "\"sugarcane\" harvest Brazil"
+    },
+    {
+      "row": 15,
+      "mode": "wrong_subject",
+      "query": "cattle drought Texas"
+    },
+    {
+      "row": 16,
+      "mode": "off_topic",
+      "query": "\"La Nina\" crops"
+    },
+    {
+      "row": 17,
+      "mode": "empty_shape",
+      "query": "\"crop insurance\" farmers"
+    },
+    {
+      "row": 18,
+      "mode": "wrong_subject",
+      "query": "\"food prices\" FAO"
+    },
+    {
+      "row": 19,
+      "mode": "off_topic",
+      "query": "\"grain prices\""
+    },
+    {
+      "row": 20,
+      "mode": "wrong_subject",
+      "query": "cyclone crops Bangladesh"
+    },
+    {
+      "row": 21,
+      "mode": "empty_shape",
+      "query": "\"banana\" fusarium"
+    },
+    {
+      "row": 22,
+      "mode": "empty_shape",
+      "query": "\"aphids\" crops"
+    },
+    {
+      "row": 23,
+      "mode": "off_topic",
+      "query": "irrigation water farmers drought"
+    },
+    {
+      "row": 24,
+      "mode": "off_topic",
+      "query": "\"maize prices\" Kenya"
+    },
+    {
+      "row": 25,
+      "mode": "off_topic",
+      "query": "\"wheat\" sowing India"
+    }
+  ]
+}

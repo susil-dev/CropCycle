@@ -20,7 +20,7 @@ import { publicClient } from "./propose-intent.js";
 
 const SITE = "https://cropcycle-miner.netlify.app";
 const YAML_URL = `${SITE}/miner.yaml`;
-const INTENTS = ["WEATHER_FORECAST_GENERAL", "STORM_ALERT_GENERAL", "NEWS_SEARCH_GENERAL"];
+const INTENTS = ["WEATHER_FORECAST_GENERAL", "STORM_ALERT_GENERAL", "NEWS_SEARCH_GENERAL", "WEATHER_CHECK_TEMPERATURE", "WEATHER_FORECAST_VERIFY_GENERAL"]; // must match miner.yaml supported_intents
 const MIN_PRICE = 10_000n; // $0.01, the floor
 
 const abi = parseAbi([
@@ -54,7 +54,7 @@ if (!served.equals(local)) throw new Error("served miner.yaml differs from miner
 console.log(`yaml     ${YAML_URL}\nsha256   ${hash}`);
 
 // 2) The endpoints answer.
-for (const p of ["/v1/health", "/v1/forecast?location=Nakuru%2C%20Kenya", "/v1/storm?location=-0.28%2C36.07"]) {
+for (const p of ["/v1/health", "/v1/forecast?location=Nakuru%2C%20Kenya", "/v1/storm?location=-0.28%2C36.07", "/v1/temperature?location=London", "/v1/verify?location=Kerman%2C%20California&date=2025-06-14"]) {
   const r = await fetch(SITE + p, { signal: AbortSignal.timeout(60_000) });
   console.log(`check    ${p} -> ${r.status}`);
   if (!r.ok) throw new Error(`${p} answered ${r.status}`);
