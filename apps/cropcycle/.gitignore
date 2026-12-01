@@ -6,3 +6,4 @@ data/uploads
 models/*/*.pt
 data/cache
 .miner-stage/
+.snapshot-site/

@@ -8,6 +8,7 @@ Draft answers for the Season II submission form, Apps & Agents track, mission 06
 | What | Link |
 |---|---|
 | Repository | https://github.com/susil-dev/CropCycle |
+| App (read-only live snapshot) | https://cropcycle-app.netlify.app |
 | Demo video (4:04) | https://drive.google.com/drive/folders/1xNe19wod1ZBI5dyHn7LX2wT3wzl1uIoF?usp=sharing |
 | Miner (Miners track) | https://cropcycle-miner.netlify.app, on-chain registration 6308 |
 | Evidence | [EVIDENCE.md](EVIDENCE.md), [MINER_AND_EVALUATOR.md](MINER_AND_EVALUATOR.md) |

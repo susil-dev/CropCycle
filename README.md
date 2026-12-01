@@ -11,6 +11,7 @@ CropCycle runs one farm through a crop cycle: **plan** what to grow, **monitor**
 | What | Link |
 |---|---|
 | Repository | https://github.com/susil-dev/CropCycle (private; judges are given access) |
+| **App (read-only live snapshot)** | https://cropcycle-app.netlify.app: the real dashboard and database from the paid run; receipt links are checked live on the node; buttons that would plan or pay are disabled (rebuild: `node apps/cropcycle/scripts/build-snapshot.mjs`) |
 | Demo video (4:04, narrated) | https://drive.google.com/drive/folders/1xNe19wod1ZBI5dyHn7LX2wT3wzl1uIoF?usp=sharing |
 | Our miner, CropCycle Farm Signals | https://cropcycle-miner.netlify.app (YAML: https://cropcycle-miner.netlify.app/miner.yaml) |
 | Miner on chain | Registration **6308**, 5 intents. Register tx [`0xe38a7fad…2181`](https://sepolia.etherscan.io/tx/0xe38a7faddec122367aebea067078c69b6d5e0b58aa6503077be8bb0bf2ac2181). Node record: `curl http://13.237.89.59:7148/api/miners/6308` |
@@ -18,7 +19,7 @@ CropCycle runs one farm through a crop cycle: **plan** what to grow, **monitor**
 | App wallet (burner) | [`0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd`](https://sepolia.etherscan.io/address/0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd) |
 | Mission thread | https://github.com/telegraphprotocol/bounties/issues/194 |
 
-The dashboard is not hosted. It runs locally (`npm run serve`), on purpose: its API can spend the wallet. Judges run it from this repository.
+The full interactive dashboard runs locally (`npm run serve`), on purpose: its API can spend the wallet. The hosted app link is a read-only snapshot of it.
 
 ## The three entries
 
