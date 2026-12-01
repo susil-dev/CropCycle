@@ -12,7 +12,7 @@ Two entries that come out of building CropCycle (Apps & Agents, Mission 06). Net
 | Ranked miners on our intents score low, and off-topic feeds rank. | `/api/miners?status=active`, epoch 89: the top `STORM_ALERT_GENERAL` score is 0.19, and "USGS Significant Quakes" ranks 5th; the top `NEWS_SEARCH_GENERAL` scores are 0.19, and "Spaceflight Article Search" ranks 2nd. |
 | Apps buying weather get answers for the wrong place. | bounties #211: storm checks for Makassar answered with a cyclone in India; "Kerman, California" answered as Kerman, Iran. |
 | Schema-shaped empty answers are billed. | bounties #234 (FACT_CHECK). |
-| `NEWS_SEARCH_GENERAL`'s evaluation pool has 4 contributors and is not used until it has 5. | `GET /api/evalpool/status?intent_id=NEWS_SEARCH_GENERAL`: `submitters: 4`. |
+| `NEWS_SEARCH_GENERAL`'s evaluation pool is thin: 132 rows from 4 contributors, against 1006 rows from 9 on `WEATHER_FORECAST_VERIFY_GENERAL`. (The node reports `min_submitters: 3`, so the pool was already in use; older docs said 5.) | `GET /api/evalpool/status?intent_id=<intent>` on 30 Nov 2026. |
 | Comparator modules are no longer accepted; deterministic intents are scored by the node's checker against truth sources. | bounties #229. |
 
 So the useful work is: a miner that cannot be wrong about *where*, and evaluation material that teaches the ranking model the failures above.
@@ -55,7 +55,7 @@ Generator: `scripts/evalpool-build-failure-modes.ts`. Output: `evalpool/pairs/NE
 
 The better and worse answers in a pair use one template. The only difference between them is the mistake, so a model cannot learn a style shortcut.
 
-### `NEWS_SEARCH_GENERAL`: fills the pool's 5th contributor slot
+### `NEWS_SEARCH_GENERAL`: the thinnest pool among our intents
 
 Better answer: the GDELT DOC 2.0 article list for a farm-news query, newest first, over the last 3 months (40 queries: pests, livestock disease, prices, weather impacts, six continents). A query is kept only if it returns at least 3 articles. GDELT was throttling on 30 Nov 2026 (429s and empty answers on a 14-day window), so the builder widens the window, retries, does not cache empty answers, and skips a query that keeps failing.
 
@@ -83,7 +83,14 @@ Better answer: the ERA5 daily record (Open-Meteo archive), **kept only where NAS
 | `NEWS_SEARCH_GENERAL.jsonl` | 26 | off_topic 11, empty_shape 9, wrong_subject 6 | 20 distinct worse answers; the only repeats are the 3 empty shapes. Most similar prompts 72% (node limit 85%). 14 of 40 queries were skipped because GDELT kept answering 429 from this network. |
 | `WEATHER_FORECAST_VERIFY_GENERAL.jsonl` | 60 | homonym 20, unit 29, date_shift 4, empty_shape 7 | 44 candidate days dropped because ERA5 and NASA POWER disagreed or one was missing. Most similar prompts 77%. |
 
-Both pass local validation and an upload dry run (`--dry-run`: nothing sent). Uploading is the owner's decision.
+Both pass local validation. **Uploaded 2026-12-01, signed by the wallet above (no gas):**
+
+| Intent | Received | Accepted | Rejected | Pool after |
+|---|---:|---:|---:|---|
+| `NEWS_SEARCH_GENERAL` | 26 | 26 | 0 | 5 submitters (was 4); 132 eligible + 26 admitted rows |
+| `WEATHER_FORECAST_VERIFY_GENERAL` | 60 | 60 | 0 | 10 submitters (was 9); 1006 eligible + 60 admitted rows |
+
+The node's responses are logged verbatim in `evalpool/uploads.log.jsonl`. Admitted rows become eligible at an epoch rollover; check with `GET /api/evalpool/submissions/mine?submitter=0x87ecAc52bd59eD101845fF85cA2c005c5c4AbaFd`.
 
 ### Reproduce
 

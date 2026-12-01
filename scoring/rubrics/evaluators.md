@@ -12,7 +12,7 @@ Source: H2 rules client bundle, summarised in `apps/cropcycle/docs/research/anjo
 | E6 | Growth | 20 | – | Same four parts as Apps A6. |
 
 Protocol facts that bound the score:
-- A judgment pool is used only once it has **5 contributors**.
+- A judgment pool is used only once it has enough contributors. The docs said **5**; the live node reported `min_submitters: 3` on 2026-12-01 (`GET /api/evalpool/status`). Trust the node.
 - At most half of a pool can come from one contributor, once the pool passes 200 rows.
 - Material is frozen at each epoch rollover.
 - Adapter promotion needs the current module's win rate + 2 points, at least 70% overall and 60% per child with ≥ 10 pairs, on 30-pair hidden samples.

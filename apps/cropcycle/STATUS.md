@@ -305,4 +305,4 @@ Netlify project `cropcycle-miner` (site id `ca6ba2bb-99ac-4a2e-a59e-f142410a68cb
 
 New miners get routed traffic only after the epoch tournament scores them, so the app asks this miner directly.
 
-Miners-track and Evaluators-track write-up, research and failure-mode evaluation material: `docs/MINER_AND_EVALUATOR.md`. Generator: `scripts/evalpool-build-failure-modes.ts` (pairs for `NEWS_SEARCH_GENERAL`, whose pool has 4 of the 5 contributors it needs, and `WEATHER_FORECAST_VERIFY_GENERAL`).
+Miners-track and Evaluators-track write-up, research and failure-mode evaluation material: `docs/MINER_AND_EVALUATOR.md`. Generator: `scripts/evalpool-build-failure-modes.ts` (pairs for `NEWS_SEARCH_GENERAL` and `WEATHER_FORECAST_VERIFY_GENERAL`, uploaded 2026-12-01: 26 and 60 rows, all accepted).
