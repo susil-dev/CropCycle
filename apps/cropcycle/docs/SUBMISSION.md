@@ -41,9 +41,9 @@ Each number in each report carries its source (Telegraph paid, reused, a named p
 
 **Today, honestly:**
 
-- Works end to end on three demo farms and any farm a user adds, on the CLI and a local dashboard. 160+ tests.
+- Works end to end on three demo farms and any farm a user adds, on the CLI and a local dashboard (read-only hosted snapshot: https://cropcycle-app.netlify.app). 235 tests pass.
 - **Telegraph use:** every data request is first sent to the live H2 node as a quote (free; it also validates the request). Paid asks: **55 on 2026-11-14, $0.55 in test USDC, all settled on chain by x402** (receipts in [EVIDENCE.md](EVIDENCE.md)). 21 answers passed the app's checks and were used; 34 were billed, rejected and replaced by a free public API, and every report says which is which.
-- **Contribution back to the network:** 199 evaluation rows for six intents a farm app needs, signed by the app's wallet and accepted (eligible) by the node; five new farm intents designed and simulated on-chain (not yet sent: need gas). Details: [EVIDENCE.md](EVIDENCE.md).
+- **Contribution back to the network:** 199 evaluation rows for six intents a farm app needs, signed by the app's wallet and accepted (eligible) by the node; five new farm intents proposed on chain on 14 Nov, but to the contract retired on 17 Nov, so they are stranded; a re-send is ready. Since 1 Dec: our own miner (registration 6308, 5 intents) and 86 more evaluation rows (all accepted). Details: [EVIDENCE.md](EVIDENCE.md).
 
 **Spending (measured asks per report, at the H2 price of $0.01 per ask):**
 
@@ -74,7 +74,7 @@ Before production:
 ### 5. How can someone try it, and who maintains it?
 
 ```bash
-git clone [you: repo URL] && cd cropcycle/apps/cropcycle
+git clone https://github.com/susil-dev/CropCycle && cd CropCycle/apps/cropcycle
 npm install
 npm run cc -- farm demo && npm run cc -- plan 1
 npm run serve        # http://localhost:8787
